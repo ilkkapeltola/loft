@@ -965,7 +965,7 @@ B(HALL_X+0.1, W-0.1, 0, 0.012, 0.2, 0.95, mat.rugJute, scene, {cast:false});   /
 /* ---------- The living room ---------- */
 // industrial armchair: black steel tube frame with sled runners, oak arms, cognac leather seat and back; faces local -z
 // Artwood Sinclair lounge chair, 75 w x 79 d x 69 h, seat 36: black iron frame, plywood + cold-foam seat and back in matt light-brown buffalo leather; faces local -z
-const leatherLB = M({color:'#6e4a2e', roughness:0.7});
+const leatherLB = M({color:'#86603f', roughness:0.7}); leatherLB.color.convertSRGBToLinear();   // matt light brown, sRGB like the rest of mat
 function armchair(x, z, rot){
   const g = place(group(scene), x, z, rot), t = 0.011, hw = 0.375, hd = 0.395, ah = 0.52;
   [-1, 1].forEach(k => { const s = k*(hw-t);
@@ -977,7 +977,7 @@ function armchair(x, z, rot){
   });
   B(-hw+0.02, hw-0.02, 0.2, 0.22, -hd+0.03, -hd+0.05, mat.black, g); B(-hw+0.02, hw-0.02, 0.2, 0.22, hd-0.1, hd-0.08, mat.black, g);
   B(-hw+0.03, hw-0.03, 0.22, 0.36, -hd+0.02, hd-0.12, leatherLB, g);  // seat cushion, 36 high
-  const bk = group(g); bk.position.set(0, 0.3, hd-0.12); bk.rotation.x = -0.3;
+  const bk = group(g); bk.position.set(0, 0.3, hd-0.22); bk.rotation.x = 0.3;   // positive x-rotation leans the top back (+z)
   B(-hw+0.03, hw-0.03, 0, 0.42, -0.02, 0.1, leatherLB, bk);              // reclined back, top at ~69
   return g;
 }
