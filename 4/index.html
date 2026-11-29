@@ -115,7 +115,7 @@ a{color:var(--oak)}
     <header>
       <div class="eyebrow">Vanha talvitie 31 A33 · 6th floor · version 18 · version 14 with a work parvi</div>
       <h1>Artus A33 Work Parvi</h1>
-      <p class="lede">Version 14 (/6) with the kitchen as it is: coat wardrobes left of the front door and a galley kitchen behind them. The bedroom is now closed off: a grey wall rises behind its wardrobes from the floor to the ceiling. In the open space in front of the bathroom, west of the hall, there is a compact work parvi in the spirit of /1. It leaves the hall line open, has exactly 1.6 m of clear height under it and a desk facing the big south window. Under the deck, four rolling shelf units sized for IKEA boxes roll out into the living room behind a plain run of handleless oak doors. The downstairs workstation and its mesh wall are gone, and the sofa group is hidden: the dining place and the living room come next.</p>
+      <p class="lede">Version 14 (/6) with the kitchen as it is: coat wardrobes left of the front door and a galley kitchen behind them. The bedroom is now closed off: a grey wall rises behind its wardrobes from the floor to the ceiling. In the open space in front of the bathroom, west of the hall, there is a compact work parvi in the spirit of /1. It leaves the hall line open, has exactly 1.6 m of clear height under it and a full-length desk along its hall-side railing. Under the deck, four rolling shelf units sized for IKEA boxes roll out into the living room behind a plain run of handleless oak doors. The downstairs workstation and its mesh wall are gone, and the sofa group is hidden: the dining place and the living room come next.</p>
       <div class="stats">
         <div class="stat"><b>~13 m²</b><span>bedroom</span></div>
         <div class="stat"><b>2.7 m</b><span>coat wardrobes</span></div>
@@ -183,7 +183,7 @@ a{color:var(--oak)}
         
         <li>The parvi deck is 2.25 × 2.6 m, its south edge in line with the open shelves across the hall, plus an 85 cm deep strip along the grey wall that runs over the top of the stair, so you step off the last tread straight ahead onto a full-width floor. It is steel with an oak floor, 15 cm thick. Its underside is at exactly 1.60 m and its floor at 1.75 m, so there is 2.25 m of headroom above it: you can stand up on it. Under the 1.6 m limit, the space below the deck doesn't count as floor area, while the deck itself does, so the total stays about the same. Check this reading with the housing company and the building inspection before building; it differs from the usual rule of at most 1.6 m above the deck.</li>
 <li>The stair is against the west wall, 70 cm wide. It has 9 risers of 19.4 cm and 8 oak treads with a 22 cm going (about 41°) on black plate stringers, with a handrail on the wall. Its foot is at the deck's south edge, and it climbs north under the open ceiling to the strip along the grey wall. The deck's east edge stays on the hall line with a railing, so the hall below is fully open.</li>
-<li>The rolling shelves: four units lying east–west under the deck, one behind the other, each 2.05 m long, 61 cm deep and 1.56 m high on 10 cm locking castors. Each has four levels with 34 cm clear height. A level takes five boxes in a row, open on both long sides: SAMLA 45 l (57 × 39 × 28) through the full depth, KUGGIS 37 × 54 × 21, or two SAMLA 22 l or 11 l (39 × 28) back to back, or DRÖNA. That is up to 20 large or 40 small boxes per unit, 80 large in all. Each unit rolls out south into the living room between the front posts (2.13 m clear), like archive shelving. Pull the front one out about 70 cm and the middle one\'s front is open; and so on back to the last one. The front unit carries a run of four handleless oak doors from the floor to just under the deck, push-to-open, so from the living room the space under the parvi reads as one plain panel. The unit ends towards the hall are plain oak panels too. The deck stands on four steel posts, so the grey wall carries no load. The desk is 2.0 × 0.75 m, with an oak drawer pedestal (three drawers) under its east end.</li>
+<li>The rolling shelves: four units lying east–west under the deck, one behind the other, each 2.05 m long, 61 cm deep and 1.56 m high on 10 cm locking castors. Each has four levels with 34 cm clear height. A level takes five boxes in a row, open on both long sides: SAMLA 45 l (57 × 39 × 28) through the full depth, KUGGIS 37 × 54 × 21, or two SAMLA 22 l or 11 l (39 × 28) back to back, or DRÖNA. That is up to 20 large or 40 small boxes per unit, 80 large in all. Each unit rolls out south into the living room between the front posts (2.13 m clear), like archive shelving. Pull the front one out about 70 cm and the middle one\'s front is open; and so on back to the last one. The front unit carries a run of four handleless oak doors from the floor to just under the deck, push-to-open, so from the living room the space under the parvi reads as one plain panel. The unit ends towards the hall are plain oak panels too. The deck stands on four steel posts, so the grey wall carries no load. The desk runs the full length of the deck along the hall-side railing, 2.5 × 0.75 m. You sit facing east with the big window to your right, so the screen no longer blocks the view. An oak drawer pedestal (three drawers) is under its north end. Along the stair opening there is a low open oak shelf, 25 cm deep and 80 cm high, which leaves about 1.15 m for the chair.</li>
 <li>All the joinery stays dark oak. To make the many cabinet doors less busy, the coat wardrobes, the bathroom-wall cabinets, the shelf doors and the bedroom wardrobes are all handleless (push-to-open), with only thin dark joints; so are the bedroom wardrobes.</li>
 
         <li>The entry is 1.15 m wide. The front door opens outwards, so the full width stays clear.</li>
@@ -317,7 +317,7 @@ function planSVG(){
   ROLL.z.forEach(z => R(ROLL.x[0],z,ROLL.x[1],z+ROLL.d,'plan-thin')); R(ROLL.x[0],P1-0.02,ROLL.x[1],P1,'plan-fix'); L((PX0+PX1)/2,P1+0.05,(PX0+PX1)/2,P1+0.45,'plan-thin');
   for(let i=0;i<=TREADS;i++){ const z = STAIR_BOT - i*RUN; L(STAIR_X[0],z,STAIR_X[1],z,'plan-thin'); }
   s.push(`<path d="M0 ${P0} H${PX1} V${P1} H${PX0} V${STAIR_TOP} H0 Z" class="plan-parvi"/>`);
-  Tx((PX0+PX1)/2,P1-0.35,'work parvi','plan-ts'); Tx((PX0+PX1)/2,P1-0.15,'desk ↓ window','plan-ts'); Tx((STAIR_X[0]+STAIR_X[1])/2,STAIR_BOT+0.22,'stair','plan-ts');
+  Tx((PX0+PX1)/2,P1-0.35,'work parvi','plan-ts'); Tx((PX0+PX1)/2,P1-0.15,'desk → hall side','plan-ts'); Tx((STAIR_X[0]+STAIR_X[1])/2,STAIR_BOT+0.22,'stair','plan-ts');
   if(LIV_TV) Tx(0.55,LIV_ZC+0.05,'TV 65"','plan-ts','start'); if(LOUNGE) Tx(2.7,9.5,'sofa','plan-ts'); Tx(1.2,7.0,'LOUNGE','plan-ts');
     Tx(W+0.16,DOOR1+0.5,'entry','plan-ts','start');
   L(0,-0.55,W,-0.55,'plan-thin'); Tx(W/2,-0.65,'6.90');
@@ -967,29 +967,37 @@ B(0, BW[1], 0, H, GW[0], GW[1], mat.wall);
   railing('x', PX0, PX1, P1-0.02);                     // towards the window
   railing('z', STAIR_TOP+0.02, P1-0.02, PX0+0.02);      // beside the stair opening
   railing('z', P0+0.02, P1-0.02, PX1-0.02);             // along the hall
-  // the desk: 1.8 x 0.75 m oak top against the south railing, so you sit facing the big window over the living room
-  const dx0 = PX0+0.12, dx1 = PX0+2.12, dz1 = P1 - 0.04, dz0 = dz1 - 0.75, xc = (dx0+dx1)/2;
+  // the desk: full length of the deck along the hall-side railing, 75 cm deep; you sit facing east, the window to your right
+  const dz0 = P0+0.03, dz1 = P1-0.04, dx1 = PX1-0.04, dx0 = dx1-0.75, zc = (P0+P1)/2 + 0.15;
   B(dx0,dx1,y+0.71,y+0.74,dz0,dz1,mat.oak,P);
-  [dx0+0.04, dx1-0.08].forEach(x => { B(x,x+0.04,y,y+0.71,dz0+0.04,dz0+0.08,mat.steel,P); B(x,x+0.04,y,y+0.71,dz1-0.08,dz1-0.04,mat.steel,P); B(x,x+0.04,y+0.66,y+0.71,dz0+0.04,dz1-0.04,mat.steel,P); });
-  // 49" curved ultra-wide on a low arm, three panels angled to the chair
-  const scr = group(P); place(scr, xc, dz1-0.22, Math.PI/2, y+0.74);
+  [dz0+0.04, (dz0+dz1)/2-0.02, dz1-0.08].forEach(z => { B(dx0+0.04,dx0+0.08,y,y+0.71,z,z+0.04,mat.steel,P); B(dx1-0.08,dx1-0.04,y,y+0.71,z,z+0.04,mat.steel,P); B(dx0+0.04,dx1-0.04,y+0.66,y+0.71,z,z+0.04,mat.steel,P); });
+  // 49" curved ultra-wide on a low arm, three panels angled to the chair (west)
+  const scr = group(P); place(scr, dx1-0.22, zc, Math.PI, y+0.74);
   B(-0.015,0.015,0.12,0.48,-0.3,0.3,mat.screen,scr);
   [-1,1].forEach(sd => { const g = group(scr); g.position.set(0, 0, sd*0.3); g.rotation.y = sd*0.32; B(-0.015,0.015,0.12,0.48,sd>0?0:-0.31,sd>0?0.31:0,mat.screen,g); });
   B(-0.02,0.02,0.02,0.12,-0.03,0.03,mat.steel,scr); B(-0.12,0.08,0,0.012,-0.12,0.12,mat.steel,scr);
-  B(xc-0.24,xc+0.24,y+0.74,y+0.755,dz0+0.16,dz0+0.3,mat.black,P);
-  const ch = group(P); place(ch, xc, dz0-0.28, Math.PI, y);
+  B(dx0+0.16,dx0+0.3,y+0.74,y+0.755,zc-0.24,zc+0.24,mat.black,P);
+  const ch = group(P); place(ch, dx0-0.28, zc, -Math.PI/2, y);
   B(-0.25,0.25,0.44,0.51,-0.24,0.24,mat.leather,ch); B(-0.23,0.23,0.53,1.05,0.2,0.25,mat.leather,ch);
   cyl(0.03,0.03,0.4,mat.chrome,0,0.22,0,ch);
   for(let k=0;k<5;k++){ const a = k*2*Math.PI/5; B(-0.015,0.015,0.03,0.06,0,0.3,mat.black,group(ch)).parent.rotation.y = a; }
-  cyl(0.06,0.07,0.02,mat.steel,dx0+0.15,y+0.75,dz1-0.15,P);
-  rod(V(dx0+0.15,y+0.75,dz1-0.15),V(dx0+0.25,y+1.15,dz1-0.25),0.008,mat.steel,P);
-  const dl = cyl(0.02,0.07,0.1,mat.steel,dx0+0.3,y+1.12,dz1-0.3,P); dl.rotation.x = -0.5;
-  lamps.push({pos:V(dx0+0.3,y+1.0,dz1-0.3), i:0.7, d:3.5});
-  B(PX0+0.12,PX1-0.12,y,y+0.01,P0+0.15,dz1,mat.rugJute,P,{cast:false});
-  // drawer pedestal under the east end of the desk: 45 x 65 x 62, three drawers, push-to-open
-  const px0 = dx1-0.56, px1 = dx1-0.11, pz0 = dz0+0.05, pz1 = dz1-0.05;
-  B(px0, px1, y+0.02, y+0.64, pz0, pz1, mat.oak, P); B(px0+0.02, px1-0.02, y, y+0.02, pz0+0.02, pz1-0.02, mat.black, P);
-  [0.22, 0.42].forEach(h => B(px0+0.01, px1-0.01, y+h-0.002, y+h+0.002, pz0-0.002, pz0, mat.oakDark, P, {cast:false}));
+  const lz = dz1-0.2;
+  cyl(0.06,0.07,0.02,mat.steel,dx1-0.15,y+0.75,lz,P);
+  rod(V(dx1-0.15,y+0.75,lz),V(dx1-0.25,y+1.15,lz-0.1),0.008,mat.steel,P);
+  const dl = cyl(0.02,0.07,0.1,mat.steel,dx1-0.3,y+1.12,lz-0.15,P); dl.rotation.z = 0.5;
+  lamps.push({pos:V(dx1-0.35,y+1.0,lz-0.15), i:0.7, d:3.5});
+  B(PX0+0.32,dx0,y,y+0.01,P0+0.15,P1-0.15,mat.rugJute,P,{cast:false});
+  // drawer pedestal under the north end of the desk: 45 x 65 x 62, three drawers, push-to-open
+  const pz0 = dz0+0.1, pz1 = dz0+0.55, qx0 = dx0+0.05, qx1 = dx1-0.05;
+  B(qx0, qx1, y+0.02, y+0.64, pz0, pz1, mat.oak, P); B(qx0+0.02, qx1-0.02, y, y+0.02, pz0+0.02, pz1-0.02, mat.black, P);
+  [0.22, 0.42].forEach(h => B(qx0-0.002, qx0, y+h-0.002, y+h+0.002, pz0+0.01, pz1-0.01, mat.oakDark, P, {cast:false}));
+  // low open oak shelf along the stair opening, 25 cm deep, 80 cm high, three levels; a few books and a plant
+  const sx0 = PX0+0.04, sx1 = PX0+0.29, sz0 = STAIR_TOP+0.1, sz1 = P1-0.1;
+  [0, 0.27, 0.53, 0.78].forEach(h => B(sx0, sx1, y+h, y+h+0.02, sz0, sz1, mat.oak, P));
+  [sz0, (sz0+sz1)/2-0.01, sz1-0.02].forEach(z => B(sx0, sx1, y, y+0.8, z, z+0.02, mat.oak, P));
+  for(let i=0;i<9;i++) B(sx0+0.03, sx1-0.03, y+0.29, y+0.29+0.18+(i%3)*0.03, sz0+0.1+i*0.035, sz0+0.13+i*0.035, [mat.book1, mat.art, mat.leather2][i%3], P);
+  for(let i=0;i<6;i++) B(sx0+0.03, sx1-0.03, y+0.02, y+0.02+0.2+(i%2)*0.03, sz1-0.6+i*0.04, sz1-0.57+i*0.04, [mat.art, mat.book1][i%2], P);
+  plant(sx0+0.12, sz1-0.25, 0.55, P, y+0.8);
 })();
 // rolling shelves under the deck: black steel frame, oak shelves, castors; IKEA boxes (SAMLA clear, KUGGIS white), open on both long sides
 const rollUnits = [];
@@ -1227,7 +1235,7 @@ const views = {
   wardrobes:{p:[1.6, 1.5, 1.4],    t:[1.5, 1.6, 4.6], open:'wr'},
   meshwall: {p:[2.0, 1.6, 10.9],    t:[6.9, 1.4, 9.4], ind:true},
   parvi:    {p:[3.3, 2.4, 10.4],    t:[1.2, 1.5, 6.2]},
-pdesk:    {p:[1.9, PF+1.2, P0+0.35], t:[1.9, PF+0.6, 11.0]},
+pdesk:    {p:[1.05, PF+1.55, 7.3],  t:[3.2, PF+0.55, 6.2]},
 roll:     {p:[3.9, 1.5, 10.3],    t:[1.8, 0.7, 6.6], open:'roll'},
 sdoor:    {p:[3.0, 1.4, 10.2],    t:[1.8, 0.8, 6.8], open:'sdoor'},
 living:   {p:[5.6, 1.9, 11.0],    t:[1.4, 1.0, 5.6]},
@@ -1368,7 +1376,7 @@ function snapTurn(a){
   rig.position.sub(head).applyAxisAngle(UP, a).add(head); rig.rotation.y += a;
 }
 const heading = () => { const d = new THREE.Vector3(); camera.getWorldDirection(d); return Math.atan2(-d.x, -d.z); };
-const UPSTAIRS = V(1.9, PF, 5.9), DOWNSTAIRS = V(3.6, 0, 9.6);
+const UPSTAIRS = V(1.2, PF, 6.9), DOWNSTAIRS = V(3.6, 0, 9.6);
 function jumpLevel(){
   const up = rig.position.y < PF/2;
   teleport(up ? UPSTAIRS : DOWNSTAIRS);
