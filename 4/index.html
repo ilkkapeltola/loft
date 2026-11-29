@@ -1,7 +1,7 @@
 <!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Loft · 4 · A21</title>
+<title>A33 · 4 · Work parvi</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -108,17 +108,18 @@ a{color:var(--oak)}
     <div class="loading" id="loading">Building the model…</div>
     <button type="button" class="vrbtn" id="vrbtn" disabled>Checking for VR…</button>
     <div class="hint">VR: point at any floor, step, bed or sofa and pull the trigger to teleport · A/X jumps up to the parvi and back · thumbstick left/right to turn</div>
+    <div id="m-labels" style="position:absolute;inset:0;pointer-events:none;overflow:hidden"></div>
   </div>
 
   <aside class="panel">
     <header>
-      <div class="eyebrow">Vanha talvitie 31 A21 · 4th floor · 68.5 m² · version 4</div>
-      <h1>Artus A21 Loft</h1>
-      <p class="lede">Version 3 turned around. The working end is by the front door: the kitchen in the north-west corner under its window, and the eteinen with an oak dining nook under the north-east window. The core with the parvi office stays in the middle. The whole balcony end is for sleeping and living: the bed on the west, the sofa and TV on the east by the balcony door, and between them only a curtain, no wall.</p>
+      <div class="eyebrow">Vanha talvitie 31 A33 · 6th floor · version 18 · version 14 with a work parvi</div>
+      <h1>Artus A33 Work Parvi</h1>
+      <p class="lede">Version 14 (/6) with the kitchen as it is: coat wardrobes left of the front door and a galley kitchen behind them. The bedroom is now closed off: a grey wall rises behind its wardrobes from the floor to the ceiling. In the open space in front of the bathroom, west of the hall, there is a compact work parvi in the spirit of /1. It leaves the hall line open, has exactly 1.6 m of clear height under it and a desk facing the big south window. Under the deck, three rolling shelf units sized for IKEA boxes pull out into the living room. The dining place and the living room come next.</p>
       <div class="stats">
-        <div class="stat"><b>~10.7 m²</b><span>bedroom</span></div>
-        <div class="stat"><b>2.10 / 1.78 m</b><span>clear below / above</span></div>
-        <div class="stat"><b>~12 m²</b><span>parvi office</span></div>
+        <div class="stat"><b>~10 m²</b><span>bedroom</span></div>
+        <div class="stat"><b>2.7 m</b><span>coat wardrobes</span></div>
+        <div class="stat"><b>1.60 m</b><span>under the parvi</span></div>
       </div>
     </header>
 
@@ -128,21 +129,25 @@ a{color:var(--oak)}
         <button type="button" id="v-overview" data-view="overview" aria-pressed="true">Overview</button>
         <button type="button" id="v-entry" data-view="entry">From the front door</button>
         <button type="button" id="v-kitchen" data-view="kitchen">Kitchen</button>
-        <button type="button" id="v-dining" data-view="dining">Eteinen + dining</button>
-        <button type="button" id="v-office" data-view="office">Parvi office</button>
-        <button type="button" id="v-down" data-view="down">Bedroom from the parvi</button>
-        <button type="button" id="v-living" data-view="living">Living</button>
-        <button type="button" id="v-sofa" data-view="sofa">Living, curtain drawn</button>
+        <button type="button" id="v-hall" data-view="hall">Hall, looking north</button>
+        <button type="button" id="v-doorway" data-view="doorway">Hall → bedroom</button>
         <button type="button" id="v-bedroom" data-view="bedroom">Bedroom</button>
-        <button type="button" id="v-passage" data-view="passage">Passage to the door</button>
-        <button type="button" id="v-storage" data-view="storage">The two wardrobes</button>
+        <button type="button" id="v-wardrobes" data-view="wardrobes">Bedroom wardrobes</button>
+        <button type="button" id="v-meshwall" data-view="meshwall">Mesh wall, evening</button>
+        <button type="button" id="v-desk" data-view="desk">Workstation</button>
+<button type="button" id="v-parvi" data-view="parvi">Work parvi</button>
+<button type="button" id="v-pdesk" data-view="pdesk">At the parvi desk</button>
+<button type="button" id="v-roll" data-view="roll">Rolling shelves</button>
+<button type="button" id="v-living" data-view="living">Lounge corner</button>
+<button type="button" id="v-tvwall" data-view="tvwall">Lounge, evening</button>
+<button type="button" id="v-sofa" data-view="sofa">Sofa from the west wall</button>
         <button type="button" id="v-plan" data-view="plan">Plan from above</button>
       </div>
       <div class="toggles">
-        <label><input type="checkbox" id="t-parvi" checked> Parvi</label>
-        <label><input type="checkbox" id="t-curtain"> Draw the curtain</label>
-        <label><input type="checkbox" id="t-wdoor"> Open walk-in door</label>
-        <label><input type="checkbox" id="t-sdoor"> Open the store</label>
+        <label><input type="checkbox" id="t-bdoor"> Open bedroom door</label>
+        <label><input type="checkbox" id="t-wr"> Open the wardrobes</label>
+<label><input type="checkbox" id="t-roll"> Pull out a shelf</label>
+        <label><input type="checkbox" id="t-measure"> Measure: click two points</label>
         <label><input type="checkbox" id="t-evening"> Evening light</label>
         <label><input type="checkbox" id="t-indirect"> Evening, indirect</label>
       </div>
@@ -152,36 +157,39 @@ a{color:var(--oak)}
     <section>
       <h2>Plan</h2>
       <div class="sheet" id="plan"></div>
-      <p class="src" style="margin-top:6px">Click a zone to move the camera there. The olive dashed line is the parvi above; the solid olive line is the curtain track.</p>
+      <p class="src" style="margin-top:6px">Click a zone to move the camera there. The heavy line is the new concrete bedroom wall. Solid oak = wardrobes; dark = tall kitchen columns.</p>
     </section>
 
     <section>
       <h2>Spaces</h2>
       <table>
-        <tr><td><span class="sw" style="background:var(--zone-kit)"></span>Kitchen<small>In EKE's northern kitchen reservation. A 2.8 m run along the north wall with the sink under the window and the hob at the door end. Opposite, against the bathroom, a 2.7 m wall of tall units: fridge, pantry and two ovens. 1.3 m between them. It is open to the front door, so it's the first thing you see on the left as you come in.</small></td><td class="n">≈ 7 m²</td></tr>
-        <tr><td><span class="sw" style="background:var(--zone-core)"></span>Eteinen + dining<small>The full 4 m high. Two oak wardrobes on the north wall, 3.4 m tall, stand either side of the north-east window: one right beside the front door for coats and shoes, one in the corner. Between them, an oak table for four sits in the niche with a bench under the window and two chairs. A tall mirror hangs on the oak core by the stair. The stair starts here, so the office is reached from the hall, not through the bedroom.</small></td><td class="n">≈ 13 m²</td></tr>
-        <tr><td><span class="sw" style="background:var(--zone-kit)"></span>Under the parvi<small>2.10 m clear. A 1.25 m passage runs straight from the front door to the living room, with 40 cm cabinets on the bathroom side that break for the bathroom door. East of it are two wardrobes back to back. The store (≈ 3 m²) opens to the eteinen through an oak pocket door: steel shelving, a cleaning cupboard, suitcases. The walk-in (≈ 3 m²) opens off the end of the passage through a sliding oak door, a step from the bedroom: a 1.5 m double rail and drawers.</small></td><td class="n">≈ 14 m²</td></tr>
-        <tr><td><span class="sw" style="background:var(--zone-live)"></span>Living<small>The east side of the balcony end, with the balcony door and the eastern 3 m of glazing. The 3-seater sits with its back to the glass and faces north to the TV on the oak face of the core, 2.5 m away. The passage arrives at the living room's west edge, and the walk from there to the balcony door stays clear. The office desk is right above the TV.</small></td><td class="n">≈ 17 m²</td></tr>
-        <tr><td><span class="sw" style="background:var(--zone-bed)"></span>Bedroom<small>The west side, 3.0 × 3.6 m, south of the bathroom, with the western 2 m of glazing. It is out of the way: nobody walks through it to get anywhere. The 180 × 200 bed has its headboard on the west wall: 0.8 m clear on each side and 0.8 m at the foot. No wall: a heavy curtain on one ceiling track runs floor to ceiling from the bathroom corner to the glass. Drawn back, it parks in two bunches at the ends and the whole end is one room. The parvi doesn't reach over the bedroom, so there's no curtain up there.</small></td><td class="n">≈ 10.7 m²</td></tr>
-        <tr><td><span class="sw" style="border:1.5px dashed var(--olive)"></span>Parvi office<small>Over the passage and the wardrobes. The 2 × 1 m desk faces south against the railing, over the TV, and looks out to the balcony. A low bookshelf stands beside the stair opening. 1.78 m headroom: at 1.80 m you stoop slightly when standing, and sitting at the desk is unaffected.</small></td><td class="n">≈ 12 m²</td></tr>
+        <tr><td><span class="sw" style="background:var(--zone-core)"></span>Entry + coat wardrobes<small>You come in through the east wall, by the north-east window. Straight away on the left is a 2.7 m run of dark-wood wardrobes, out to the same front line as the cabinets on the bathroom wall: 60 cm deep, 3.42 m tall to just under the duct, five doors with black bar pulls, and ladder-height top cupboards above 2.4 m. The entry between them and the window wall is 1.15 m wide, the front door's width.</small></td><td class="n">≈ 2.5 m²</td></tr>
+        <tr><td><span class="sw" style="background:var(--zone-kit)"></span>Kitchen<small>Behind the wardrobes, between their back and the bathroom's north shaft: two matt anthracite runs facing each other across a 1.3 m aisle, 2.7 m long and open at both ends. Nothing turns a corner, so there are no blind corner cupboards. On the wardrobes' back: the hob under a slatted hood box, about 1.5 m of worktop, wall units up to the same 3.42 m top, and the integrated fridge-freezer column in the east corner. On the shaft: the sink and tap, about 1.5 m of worktop, wall units to 2.4 m, and a column in the east corner with an oven-microwave combi at eye level, drawers under it and a cupboard over it. The east wall between the two columns is left clear. Satin dark-grey worktop and splashback, stainless sink.</small></td><td class="n">≈ 5.5 m²</td></tr>
+        <tr><td><span class="sw" style="background:var(--zone-core)"></span>Hall<small>1.25 m wide, centred on the French balcony: 15 cm of wall either side of the glass, the bedroom wall on the west and the line of the kitchen and cabinets on the east. Full height. It leads south past the bathroom door, which sits in a 55 cm niche between two blocks of dark-wood cabinets on the bathroom wall: three doors north of it, two south. The south block runs on to the grey shaft's face, and the 95 cm gap between it and the shaft, south of the bathroom, is open shelving to the living area.</small></td><td class="n">≈ 5 m²</td></tr>
+        <tr><td><span class="sw" style="background:var(--zone-bed)"></span>Bedroom<small>As in A21 /9, mirrored. The north-west corner with the west window, 2.83 × 3.5 m. The 180 × 200 bed has its low headboard against the north window, kept under the 0.7 m sill, with 40 cm nightstands either side. That leaves 1.26 m between the foot and the wardrobes, so all six doors open freely. A concrete wall separates it from the hall, set 15 cm back from the French balcony's glass so it doesn't start right at the window, with a flush concrete door that opens into the room, hinged at its south end, so open it folds back over the wardrobes. Its south wall is six oak wardrobe doors, 3.4 m tall: long hanging, a double rail, and shelves over drawers. All six doors open into the bedroom; the open bedroom door covers the east two, which is fine. The hall between the bedroom wall and the kitchen is 1.8 m wide.</small></td><td class="n">≈ 10 m²</td></tr>
+        <tr><td><span class="sw" style="background:var(--zone-live)"></span>Living + work<small>About 6.9 × 7.3 m round the bathroom, from the bedroom wardrobes to the balcony glass: a floating lounge group in the south-west window corner, workstation on the east, open floor north of it.</small></td><td class="n">≈ 43 m²</td></tr>
       </table>
     </section>
 
     <section>
       <h2>Check before building</h2>
       <ul class="notes">
-        <li>Dimensions are read off A21's 1:100 sales plan: 7.30 × 9.70 m inside, with the bathroom 2.34 m wide from 2.53 to 6.13 m back from the north wall. That gives about 71 m², against the 68.5 m² listed, so expect up to 10–15 cm less in places. The bed's clearances and the kitchen aisle have the least slack; a 160 bed gives 1 m each side.</li>
-        <li>The kitchen goes in the northern kitchen reservation (KT-varaus), where the sales plan shows one. The sink sits under the north-west window; confirm with EKE where the water and drain points are and whether the sill height allows a tap there.</li>
-        <li>A curtain stops light and sight, not sound. The TV and the bed share one room acoustically. A heavy, lined curtain on a ceiling track helps a bit; it's the trade-off for having no wall.</li>
-        <li>The bedroom's only window is its part of the south glazing. The sheers alone won't darken it; a blackout blind on that part would.</li>
-        <li>Cooking smells reach the eteinen and the wardrobes by the door. A good extractor matters more here than in version 3.</li>
-        <li>The parvi floor is at 2.22 m: 2.10 m below and 1.78 m above. Anything carried in from the front door goes down the passage under the parvi, so it has to stay under 2.10 m. The tall eteinen is where a sofa can be turned upright.</li>
-        <li>A21 is on the 4th floor, two floors lower than A33.</li>
+        <li>The palette is the dark "Rouhea" one used in versions 6 and 12: raw grey concrete walls, ceiling and floor, dark brown wood for all the joinery, a matt anthracite kitchen with a stainless sink, black steel and a moss-green jute rug. The bathroom box stays white.</li>
+        <li>The kitchen isn't in EKE's kitchen reservation, but it backs onto the bathroom's north shaft, so the water, the drain and the hood duct have the shortest possible run. Check with EKE that the shaft can take them.</li>
+        <li>The bedroom wall stands just west of the French balcony, so the balcony door and its light belong to the hall, not the bedroom. Moving the wall east past it would leave the hall too narrow to reach the kitchen.</li>
+        <li>The bedroom is 2.83 m wide, so the wall stands 15 cm clear of the French balcony window. With the bed against the window there is about 47 cm on each side of a 180 bed: enough for slim nightstands, but tight to walk past. A 160 bed would give about 57 cm each side.</li>
+        <li>The TV, its bench and the TV-side mesh sheets are left out while the seating is worked out. The sofa faces the west wall, so the TV can go back there, about 2.6 m from the seats. Every mesh sheet in the flat is cut from the same 1500 × 3000 stock of 30 × 30 × 3.0 mm; the desk's piece is 1.26 × 2.85 m with the grid turned 5°.</li>
+        <li>The parvi deck is 2.25 × 2.2 m plus a 0.7 × 0.4 m landing, steel with an oak floor 15 cm thick. Its underside is at exactly 1.60 m and its floor at 1.75 m, so there is 2.25 m of headroom above it: you can stand up on it. Under the 1.6 m limit, the space below the deck doesn't count as floor area, while the deck itself does, so the total stays about the same. Check this reading with the housing company and the building inspection before building; it differs from the usual rule of at most 1.6 m above the deck.</li>
+<li>The stair runs along the parvi's east edge, outside the hall line (x 2.25–2.95 m). It has 9 risers of 19.4 cm and 8 oak treads of 23 cm on black plate stringers, like the stair on /1. It starts at the deck's south edge, next to the bathroom door, and climbs north to the landing by the grey wall.</li>
+<li>The rolling shelves: three units, each 66 cm wide, 2.10 m long and 1.56 m high on 10 cm locking castors, with 4 cm clear under the deck. Each has four levels with 34 cm clear height and an inner width of 62 cm. A level takes five boxes in a row: SAMLA 45 l (57 × 39 × 28), KUGGIS 37 × 54 × 21, two SAMLA 22 l or 11 l side by side (39 × 28), or DRÖNA/KUGGIS small. That is up to 20 large or 40 small boxes per unit. They pull out south into the living room and run the full depth of the deck, so you reach every box from the side once a unit is out. A unit needs 2.1 m of free floor to come all the way out. The two western ones can do that now; the third hits the coffee table after 1.9 m, which the new living room will fix. If that is too long to pull, the same lane takes two 1.05 m units one behind the other.</li>
+<li>The sofa is modelled on Kave Home's Blok corner sofa, 290 × 230 cm in green corduroy: 69 cm high with the arms as high as the back, a 41 cm seat 70 cm deep. The long leg's back faces the room at x 3.35, so it floats off the walls with about 2 m of free floor behind it to the desk chair; the 2.3 m short leg runs along the window with its low back about 60 cm off the glass, so the balcony door stays reachable. The coffee table is 120 × 60 cm, about 35 cm from both seat fronts.</li>
+        <li>The entry is 1.15 m wide. The front door opens outwards, so the full width stays clear.</li>
+        <li>Dimensions come from A33's 1:100 sales plan, good to about 10 cm.</li>
         <li>"Evening, indirect" shows hidden warm-white LED lighting, each part on its own switch. The strips are drawn as soft area lights, so you can see where the glow lands. Light bouncing on from the lit ceiling isn't calculated: a warm fill stands in for it, so treat the overall brightness as indicative.</li>
       </ul>
     </section>
 
-    <p class="src">Source: <a href="https://www.ekerakennus.fi/asunnot/vanha-talvitie-31-a21/?apartment=Vanha+talvitie+31+A21" target="_blank" rel="noopener">A21 listing and floor plan</a>. Parvi, wardrobes, materials and lighting carried over from version 3.</p>
+    <p class="src">Source: <a href="https://www.ekerakennus.fi/asunnot/vanha-talvitie-31-a33/?apartment=Vanha+talvitie+31+A33" target="_blank" rel="noopener">A33 listing and floor plan</a>. A new concept; the bedroom follows A21 /9.</p>
   </aside>
 </div>
 
@@ -190,98 +198,130 @@ a{color:var(--oak)}
 <script src="../lib/RectAreaLightUniformsLib.js"></script>
 <script>
 (function(){
-/* ---------- Dimensions (metres) from the A21 sales plan (1:100). x = east, z = south, y = up ---------- */
-const W = 7.3, D = 9.7, H = 4.0, T = 0.25;
-const FDOOR = [2.95, 3.9];                        // front door in the north wall
-const BATH_X1 = 2.34, BATH_Z0 = 2.53, BATH_Z1 = 6.13; // bathroom box on the west wall, full height
-const BDOOR = [3.95, 4.85];                       // bathroom door in its east face
-const PF = 2.22, UNDER = 2.10;                    // parvi floor top / clear height below
-const P0 = 3.0, P1 = 5.9;                         // parvi + core band (north/south edges)
-const STAIR_W = 0.84, STAIR_X0 = W - STAIR_W, RISE = PF / 11, RUN = 0.23, TREADS = 10;
-const STAIR_Z0 = P0 - 2 * RUN;                    // 2.54: bottom two steps stand out in the eteinen
-const STAIR_TOP = STAIR_Z0 + TREADS * RUN;        // 4.84: stair climbs south along the east wall to a landing over the bedroom
-const CAB_X0 = BATH_X1, CAB_X1 = 2.74, CORR1 = 3.99; // 40 cm cabinets on the bathroom face, passage x 2.74–3.99
-const WARD_SPLIT = 4.45;                          // store (north, off the eteinen) | walk-in (south, off the bedroom)
-const SDOOR = [4.3, 5.08], S_POCKET = [5.08, 5.86];   // store pocket door in the north face
-const WI_DOOR = [4.95, 5.75];                     // walk-in sliding door on the passage face (z extent)
-const KIT_Z = 0.65, TALL_Z0 = BATH_Z0 - 0.6;      // kitchen run front on the north wall; tall units against the bathroom
-const WARD_TOP = 3.42;                            // eteinen wardrobes on the north wall, either side of the window
-const WARDS = [[3.95, 5.05], [6.2, W]];
-const TABLE_X = [5.08, 6.18], TABLE_Z = [0.45, 1.25]; // in the niche between the two wardrobes
-const CURT_X = 3.0;                               // curtain line: bedroom | living, just west of the balcony door
-const SOFA_X = 5.2, SOFA_Z = 8.62, LIVE_Z = 7.45; // one 3-seater facing north to the TV on the oak core
-const BED_C = [1.12, 7.9];                        // headboard on the west wall
+/* ---------- Dimensions (metres) from the A33 sales plan (1:100). x = east, z = south, y = up ---------- */
+const W = 6.9, D = 11.45, H = 4.0, T = 0.25;
+const DOOR0 = 0.12, DOOR1 = 1.08;                 // front door in the east wall
+const BATH_X = 4.75, BATH_Z0 = 4.65, BATH_Z1 = 7.5; // bathroom box, full height
+const SH_N = [4.75, 6.7, 4.3], SH_S = [5.7, 7.8]; // shafts: north (x0, x1, z0), south (x0, z1)
+const BDOOR = [5.9, 6.7];                         // bathroom door
+const WALL_T = 0.12;
+const BW = [2.83, 2.83 + WALL_T];                 // new concrete wall: bedroom | hall, 15 cm clear of the French balcony's glass (from x 3.1); 59 cm at the bed's foot
+const BALC = [3.1, 4.05];                         // French balcony glass in the north wall
+const HALL_X = BALC[1] + (BALC[0] - BW[1]);       // front line of the cabinets on the bathroom wall, the coat wardrobes and the kitchen: the hall sits symmetric on the French balcony
+const BC_N = [SH_N[2], BDOOR[0]-0.06], BC_S = [BDOOR[1]+0.06, SH_S[1]];   // bathroom-wall cabinets either side of its door; the south ones run on to the shaft's south face
+const BEDDOOR = [2.5, 3.4];                       // flush bedroom door in that wall (z extent)
+const WR_X = [0, BW[0]], WR_Z = [3.5, 4.1], WR_H = 3.4, WR_N = 6;   // tall wardrobes: the bedroom's south wall (as in A21 /9)
+const BED_C = [BW[0]/2, 1.14];                    // headboard on the north wall under the window (sill 0.7 m), bed runs south; 1.26 m to the wardrobes
+const WARD_TOP = 3.42;                            // 13 cm under the duct (its underside is at 3.55)
+const WE_X = [HALL_X, W], WE_Z = [1.15, 1.75];    // coat wardrobes left of the front door, out to the same front line as the bathroom-wall cabinets
+const K_Z = [WE_Z[1], SH_N[2]], K_D = 0.62, KS = SH_N[2] - K_D, KN = WE_Z[1] + K_D, KE = W - 0.6;   // kitchen behind them: north leg, east columns, south leg on the shaft
+const DOOR_H = 2.05;
+const DESK_D = 0.8, DESK_TOP = 0.75, DESK_Z = [SH_S[1]+0.3, D-0.4];   // workstation on the east wall: 80 cm deep top, tight to the concrete
+const MON_Z = 9.35;                                                    // the 57" curved screen and the chair, centred on the legroom
+// backlit black welded mesh over the desk: one piece cut from a 1500 x 3000 mm stock sheet of 30 x 30 x 3.0 mm mesh (the same stock for every mesh sheet in the flat), the grid turned 5°.
+// meshCut() works out the biggest square-to-the-room piece the stock sheet gives at that angle, 20 cm clear of the desk top and the ceiling.
+const MESH_STOCK = [1.5, 3.0], MESH_C = 0.03, MESH_WIRE = 0.003, MESH_A = 5 * Math.PI/180;
+const MESH_ZC = (DESK_Z[0]+DESK_Z[1])/2, MESH_YC = (DESK_TOP+H)/2;
+const MESH_STEP = 0.2;                            // the TV wall's pair: the south sheet sits 20 cm higher
+const [MESH_W, MESH_H] = meshCut(MESH_STOCK, MESH_A, {maxW:DESK_Z[1]-DESK_Z[0], maxH:H-DESK_TOP-0.4});
+// {z:[z0,z1], y:[y0,y1]}: centred on the desk and between its top and the ceiling, in its own frame with its LED strip right round
+const MESH_P = [{z:[MESH_ZC-MESH_W/2, MESH_ZC+MESH_W/2], y:[MESH_YC-MESH_H/2, MESH_YC+MESH_H/2]}];
+const MESH_Z = MESH_P[0].z, MESH_Y = MESH_P[0].y, MESH_GAP = 0.025;
+// living room on the 7.35 m west concrete wall south of the bedroom wardrobes: a 65" picture TV over a floating oak bench, centred
+// on a low corner sofa, and two backlit mesh pieces from the desk's stock that deliberately don't mirror each other: north, a full-width
+// piece 31 cm from the TV, grid at 5°; south, a narrow 45 cm strip 70 cm from the TV, 20 cm higher, its grid at 9°.
+// Each entry: k (-1 north, +1 south), inner = edge distance from the TV centre line, maxW, angle; meshCut sizes it.
+const LIV_ZC = 7.75, TV_Y = 1.15, TVB_D = 0.42, TVB_Y = [0.22, 0.46], LM_YC = (TVB_Y[1]+H)/2;
+const LIV_P = [{k:-1, inner:1.05, maxW:1.3, angle:MESH_A}, {k:1, inner:1.45, maxW:0.45, angle:9*Math.PI/180}].map(m => {
+  const [w, h] = meshCut(MESH_STOCK, m.angle, {maxW:m.maxW, maxH:H-TVB_Y[1]-MESH_STEP-0.4}), a = LIV_ZC + m.k*m.inner, yc = LM_YC + m.k*MESH_STEP/2;
+  return {...m, stock:MESH_STOCK, cell:MESH_C, wire:MESH_WIRE, z: m.k < 0 ? [a-w, a] : [a, a+w], y:[yc-h/2, yc+h/2]}; });
+const TVB_Z = [LIV_P[0].z[0]-0.03, LIV_ZC+0.78];                     // the bench runs from the north piece to just past the TV, clear of the sofa
+// lounge in the south-west window corner (option A): a low, deep modular sofa floating off the walls on a big rug, facing the west wall
+// (where the TV goes back later), its short leg along the window; a rectangular table in the L. No armchair.
+// The TV, its bench and the TV-side mesh sheets are switched off for now (LIV_TV) and come back once the seating works.
+const LIV_TV = false;
+// Kave Home Blok corner sofa, 290 x 230 cm, green corduroy: 69 cm high (arms = back), seat 41 cm high and 70 cm deep, legs ~98 cm deep.
+// Long leg's back to the room (x 3.35), facing the west wall; short leg along the window, its back to the glass, facing north.
+const BLOK = {x:3.35, z:[7.95, 10.85], long:2.9, short:2.3, depth:0.98};
+const ISL = {x:[BLOK.x-BLOK.depth, BLOK.x], z:BLOK.z, short:{x:BLOK.x-BLOK.short, z:BLOK.z[1]-BLOK.depth}};
+const CT = {x:[1.4, 2.0], z:[8.3, 9.5]};
+// grey wall closing the bedroom behind its wardrobes, floor to ceiling
+const GW = [WR_Z[1], WR_Z[1]+0.1];
+// work parvi in front of the bathroom, west of the hall line (x BW[1]): clear height under it exactly 1.60 m, 15 cm steel + oak deck
+const UNDER = 1.60, PF = UNDER + 0.15;
+const P0 = GW[1], P1 = 6.42;                       // deck north (on the grey wall) and south edge
+const STAIR_X = [2.25, BW[1]], RISE = PF / 9, RUN = 0.23, TREADS = 8;   // stair on the deck's east edge, climbing north
+const STAIR_TOP = P1 - TREADS*RUN;                 // 4.58: landing from here to the grey wall
+const PX1 = STAIR_X[0];                            // main deck east edge, beside the stair
+// rolling shelves under the deck: 3 units, 66 cm wide, 2.10 m long, pull out south; 4 levels of 34 cm clear for IKEA boxes
+const ROLL = {x:[0.05, 0.75, 1.45], w:0.66, z:[P0+0.06, P0+0.06+2.1], castor:0.1, lv:0.34, bd:0.02};                              // rectangular coffee table, 120 x 60, in the L
 
 /* ---------- Plan (SVG) ---------- */
 function planSVG(){
   const s = [];
   const R = (x0,z0,x1,z1,cls,extra='') => s.push(`<rect x="${x0}" y="${z0}" width="${(x1-x0).toFixed(3)}" height="${(z1-z0).toFixed(3)}" class="${cls}" ${extra}/>`);
   const L = (x0,z0,x1,z1,cls) => s.push(`<line x1="${x0}" y1="${z0}" x2="${x1}" y2="${z1}" class="${cls}"/>`);
+  const C = (x,z,r,cls) => s.push(`<circle cx="${x}" cy="${z}" r="${r}" class="${cls}"/>`);
   const Tx = (x,z,t,cls='plan-t',anchor='middle') => s.push(`<text x="${x}" y="${z}" class="${cls}" text-anchor="${anchor}">${t}</text>`);
   R(-T,-T,W+T,D+T,'plan-wall');
   R(0,0,W,D,'plan-floor');
-  [[0.73,1.68],[5.13,6.08]].forEach(([a,b]) => L(a,-T/2,b,-T/2,'plan-glass'));
-  L(0.9,D+T/2,6.25,D+T/2,'plan-glass');
-  R(FDOOR[0],-T,FDOOR[1],0,'plan-floor');
-  const fw = FDOOR[1]-FDOOR[0];
-  s.push(`<path d="M${FDOOR[1]} ${-T} A${fw} ${fw} 0 0 0 ${FDOOR[0]} ${-T-fw}" class="plan-door"/>`);
-  L(FDOOR[0],-T,FDOOR[0],-T-fw,'plan-door');
+  [[0.89,1.97],[3.1,4.05],[5.2,6.16]].forEach(([a,b]) => L(a,-T/2,b,-T/2,'plan-glass'));
+  L(0.83,D+T/2,6.01,D+T/2,'plan-glass');
+  R(W,DOOR0,W+T,DOOR1,'plan-floor');
+  s.push(`<path d="M${W+T} ${DOOR0} A${DOOR1-DOOR0} ${DOOR1-DOOR0} 0 0 1 ${W+T+DOOR1-DOOR0} ${DOOR1}" class="plan-door"/>`);
+  L(W+T,DOOR1,W+T+DOOR1-DOOR0,DOOR1,'plan-door');
   // zones
-  R(0,0,CAB_X1,TALL_Z0,'plan-zone','style="fill:var(--zone-kit)" data-view="kitchen"');
-  R(CAB_X1,0,W,P0,'plan-zone','style="fill:var(--zone-core)" data-view="dining"');
-  R(CAB_X1,P0,CORR1,P1,'plan-zone','style="fill:var(--zone-kit)" data-view="passage"');
-  R(CORR1,P0,STAIR_X0,P1,'plan-zone','style="fill:var(--zone-kit)" data-view="storage"');
-  R(CAB_X1,P1,W,D,'plan-zone','style="fill:var(--zone-live)" data-view="living"');
-  R(0,BATH_Z1,CURT_X,D,'plan-zone','style="fill:var(--zone-bed)" data-view="bedroom"');
-  // bathroom
-  R(0,BATH_Z0,BATH_X1,BATH_Z1,'plan-fix'); Tx(BATH_X1/2,4.45,'KPH');
-  R(BATH_X1-0.03,BDOOR[0],BATH_X1,BDOOR[1],'plan-floor');
-  // kitchen: run on the north wall, tall units against the bathroom
-  R(0,0,2.8,KIT_Z,'plan-fix'); R(0,TALL_Z0,CAB_X1,BATH_Z0,'plan-dark');
-  // eteinen wardrobes + dining
-  WARDS.forEach(([a,b]) => R(a,0,b,0.6,'plan-solid'));
-  R(TABLE_X[0],TABLE_Z[0],TABLE_X[1],TABLE_Z[1],'plan-fix'); R(5.1,0.06,6.15,0.44,'plan-thin');
-  [5.35,5.9].forEach(x => R(x-0.22,1.38,x+0.22,1.82,'plan-thin'));
-  // cabinets on the bathroom face, split for its door
-  R(CAB_X0,BATH_Z0,CAB_X1,BDOOR[0]-0.05,'plan-solid'); R(CAB_X0,BDOOR[1]+0.05,CAB_X1,P1,'plan-solid');
-  // stair
-  for(let i=0;i<=TREADS;i++){ const z = STAIR_Z0 + i*RUN; L(STAIR_X0,z,W,z,'plan-thin'); }
-  s.push(`<path d="M${STAIR_X0+STAIR_W/2} ${STAIR_TOP-0.15} l-.09 -.16 h.18 z" style="fill:var(--muted)"/>`);
-  // two wardrobes under the parvi
-  R(CORR1,P0,SDOOR[0],P0+0.09,'plan-wall'); R(SDOOR[1],P0,STAIR_X0,P0+0.09,'plan-wall');
-  L(S_POCKET[0],P0+0.045,S_POCKET[1],P0+0.045,'plan-curtain');
-  R(CORR1,P1-0.05,W,P1,'plan-wall');
-  R(CORR1,P0,CORR1+0.05,WI_DOOR[0],'plan-wall'); R(CORR1,WI_DOOR[1],CORR1+0.05,P1,'plan-wall');
-  R(CORR1-0.04,WI_DOOR[0]-0.02,CORR1-0.01,WI_DOOR[1]+0.02,'plan-solid'); R(STAIR_X0-0.05,P0,STAIR_X0,P1,'plan-wall');
-  R(CORR1+0.05,WARD_SPLIT-0.04,STAIR_X0-0.05,WARD_SPLIT+0.04,'plan-wall');
-  R(4.5,WARD_SPLIT-0.54,5.9,WARD_SPLIT-0.04,'plan-thin'); R(STAIR_X0-0.57,P0+0.14,STAIR_X0-0.05,3.9,'plan-thin');
-  R(4.04,WARD_SPLIT+0.04,4.85,WARD_SPLIT+0.49,'plan-thin'); R(4.9,WARD_SPLIT+0.04,6.36,WARD_SPLIT+0.64,'plan-fix');
-  Tx(5.0,3.62,'store','plan-ts'); Tx(5.4,5.5,'walk-in','plan-ts');
-  // living
-  R(4.3,P1,6.1,P1+0.4,'plan-thin');
-  R(SOFA_X-1.1,SOFA_Z-0.425,SOFA_X+1.1,SOFA_Z+0.425,'plan-fix'); R(SOFA_X-0.45,LIVE_Z-0.35,SOFA_X+0.45,LIVE_Z+0.35,'plan-thin');
+  R(0,0,BW[0],WR_Z[1],'plan-zone','style="fill:var(--zone-bed)" data-view="bedroom"');
+  R(HALL_X,0,W,WE_Z[0],'plan-zone','style="fill:var(--zone-core)" data-view="entry"');
+  R(HALL_X,WE_Z[1],W,SH_N[2],'plan-zone','style="fill:var(--zone-kit)" data-view="kitchen"');
+  R(BW[1],0,HALL_X,WR_Z[1],'plan-zone','style="fill:var(--zone-core)" data-view="hall"');
+  R(0,WR_Z[1],HALL_X,D,'plan-zone','style="fill:var(--zone-live)" data-view="living"');
+  R(HALL_X,BATH_Z1,W,D,'plan-zone','style="fill:var(--zone-live)" data-view="desk"');
+  // shafts + bathroom
+  R(SH_N[0],SH_N[2],SH_N[1],BATH_Z0,'plan-dark'); R(SH_S[0],BATH_Z1,W,SH_S[1],'plan-dark');
+  R(BATH_X,BATH_Z0,W,BATH_Z1,'plan-fix'); Tx((BATH_X+W)/2,6.2,'KPH');
+  R(BATH_X-0.03,BDOOR[0],BATH_X,BDOOR[1],'plan-floor');
+  // bedroom wall + door
+  R(BW[0],0,BW[1],BEDDOOR[0],'plan-wall'); R(BW[0],BEDDOOR[1],BW[1],WR_Z[1],'plan-wall');
+  const swing = (hx, hz, a0, r, dir) => { const p = []; for(let k=0;k<=12;k++){ const a = a0 + dir*k*Math.PI/24; p.push(`${(hx+r*Math.cos(a)).toFixed(3)},${(hz+r*Math.sin(a)).toFixed(3)}`); }
+    s.push(`<polyline points="${hx},${hz} ${p.join(' ')}" class="plan-door" style="fill:none"/>`); };
+  swing(BW[0], BEDDOOR[1], -Math.PI/2, BEDDOOR[1]-BEDDOOR[0], -1);   // opens into the bedroom, hinged south
+  // bedroom wardrobes
+  R(WR_X[0],WR_Z[0],WR_X[1],WR_Z[1],'plan-solid');
+  for(let k=1;k<WR_N;k++){ const x = WR_X[0] + k*(WR_X[1]-WR_X[0])/WR_N; L(x,WR_Z[0],x,WR_Z[0]+(k%2 ? 0.1 : 0.6),'plan-door'); }
+  // coat wardrobes + kitchen
+  R(WE_X[0],WE_Z[0],WE_X[1],WE_Z[1],'plan-solid');
+  [BC_N, BC_S].forEach(([a,b]) => R(HALL_X,a,BATH_X,b,'plan-solid'));
+  R(BATH_X,BATH_Z1,SH_S[0],SH_S[1],'plan-thin'); Tx((BATH_X+SH_S[0])/2,SH_S[1]+0.22,'shelves','plan-ts');
+  for(let k=1;k<5;k++){ const x = WE_X[0] + k*(WE_X[1]-WE_X[0])/5; L(x,WE_Z[0],x,WE_Z[0]+0.1,'plan-door'); }
+  R(HALL_X,K_Z[0],KE,KN,'plan-fix'); R(HALL_X,KS,KE,K_Z[1],'plan-fix'); R(KE,K_Z[0],W,KN,'plan-dark'); R(KE,KS,W,K_Z[1],'plan-dark');
+  [[5.1,KN-0.42],[5.5,KN-0.42],[5.1,KN-0.2],[5.5,KN-0.2]].forEach(([x,z]) => C(x,z,.09,'plan-thin'));
+  R(5.2,KS+0.12,5.8,KS+0.5,'plan-thin');
+  Tx(KE+0.3,K_Z[0]+0.36,'fridge','plan-ts'); Tx(KE+0.3,K_Z[1]-0.24,'oven','plan-ts');
   // bedroom
-  R(0,BED_C[1]-0.95,2.17,BED_C[1]+0.95,'plan-fix');
-  [BED_C[1]-1.15, BED_C[1]+1.15].forEach(z => R(0,z-0.2,0.42,z+0.2,'plan-thin'));
-  // the curtain: one ceiling track, floor to ceiling between the bedroom and the living room
-  s.push(`<path d="M${CURT_X} ${D-0.15} V${BATH_Z1+0.03}" style="fill:none;stroke:var(--olive);stroke-width:.06"/>`);
-  // parvi outline
-  s.push(`<path d="M${CAB_X1} ${P0} H${STAIR_X0} V${STAIR_TOP} H${W} V${P1} H${CAB_X1} Z" class="plan-parvi"/>`);
+  R(BED_C[0]-0.95,0.02,BED_C[0]+0.95,BED_C[1]+1.1,'plan-fix'); [0.03, BW[0]-0.43].forEach(x => R(x,0.02,x+0.4,0.42,'plan-thin'));
   // labels
-  Tx(1.37,1.25,'KITCHEN'); Tx(5.6,2.45,'ETEINEN · DINING');
-  Tx(3.37,P0-0.15,'passage','plan-ts');
-  Tx(4.9,P0+0.32,'OFFICE ABOVE','plan-tp');
-  Tx(5.2,9.45,'LIVING'); Tx(5.2,P1+0.28,'TV','plan-ts');
-  Tx(1.5,9.5,'BEDROOM'); Tx(1.5,BATH_Z1+0.4,'≈ 10.7 m²','plan-ts'); Tx(CURT_X+0.1,9.0,'curtain','plan-tp','start');
-  Tx(STAIR_X0+STAIR_W/2,STAIR_Z0-0.12,'stair','plan-ts');
-  Tx((FDOOR[0]+FDOOR[1])/2,-0.38,'entry','plan-ts');
-  L(0,D+0.55,W,D+0.55,'plan-thin'); Tx(W/2,D+0.8,'7.30');
+  Tx(1.5,3.0,'BEDROOM'); Tx(1.5,3.22,'≈ 10 m²','plan-ts');
+  Tx(5.82,0.75,'ENTRY','plan-ts'); Tx(5.4,(KN+KS)/2+0.08,'KITCHEN','plan-ts');
+  Tx(3.9,2.0,'HALL','plan-ts'); Tx((BW[1]+HALL_X)/2,K_Z[0]+0.6,(HALL_X-BW[1]).toFixed(2),'plan-ts');
+  if(LIV_TV){ R(0,TVB_Z[0],TVB_D,TVB_Z[1],'plan-fix'); LIV_P.forEach(m => R(0,m.z[0],0.04,m.z[1],'plan-dark')); L(0.03,LIV_ZC-0.74,0.03,LIV_ZC+0.74,'plan-thin'); }
+  R(0.3,7.05,3.55,11.2,'plan-thin'); R(ISL.x[0],ISL.z[0],ISL.x[1],ISL.z[1],'plan-fix'); R(ISL.short.x,ISL.short.z,ISL.x[0],ISL.z[1],'plan-fix');
+  R(CT.x[0],CT.z[0],CT.x[1],CT.z[1],'plan-thin');
+  R(0,GW[0],BW[1],GW[1],'plan-wall');
+  ROLL.x.forEach(x => { R(x,ROLL.z[0],x+ROLL.w,ROLL.z[1],'plan-thin'); L(x+ROLL.w/2,ROLL.z[1]+0.05,x+ROLL.w/2,ROLL.z[1]+0.35,'plan-thin'); });
+  for(let i=0;i<=TREADS;i++){ const z = P1 - i*RUN; L(STAIR_X[0],z,STAIR_X[1],z,'plan-thin'); }
+  s.push(`<path d="M0 ${P0} H${STAIR_X[1]} V${STAIR_TOP} H${PX1} V${P1} H0 Z" class="plan-parvi"/>`);
+  Tx(1.12,P1-0.35,'work parvi','plan-ts'); Tx(1.12,P1-0.15,'desk ↓ window','plan-ts'); Tx((STAIR_X[0]+STAIR_X[1])/2,P1+0.22,'stair','plan-ts');
+  if(LIV_TV) Tx(0.55,LIV_ZC+0.05,'TV 65"','plan-ts','start'); Tx(2.7,9.5,'sofa','plan-ts'); Tx(1.2,7.0,'LOUNGE','plan-ts');
+  R(W-DESK_D,DESK_Z[0],W,DESK_Z[1],'plan-fix'); MESH_P.forEach(m => R(W-0.04,m.z[0],W,m.z[1],'plan-dark'));
+  Tx(W-DESK_D-0.08,MON_Z+0.05,'desk + mesh','plan-ts','end'); C(W-DESK_D-0.3,MON_Z,0.28,'plan-thin');
+  Tx(W+0.16,DOOR1+0.5,'entry','plan-ts','start');
+  L(0,-0.55,W,-0.55,'plan-thin'); Tx(W/2,-0.65,'6.90');
   L(-0.55,0,-0.55,D,'plan-thin');
-  s.push(`<text x="-0.7" y="${D/2}" class="plan-t" text-anchor="middle" transform="rotate(-90 -0.7 ${D/2})">9.70</text>`);
-  return `<svg viewBox="-1 -1.4 9.3 12.4" role="img" aria-label="Floor plan of A21 version 4: kitchen, eteinen and dining by the front door to the north, a parvi over the passage and two wardrobes in the middle, the bedroom and the living room side by side at the balcony end, separated by a curtain">${s.join('')}</svg>`;
+  s.push(`<text x="-0.7" y="${D/2}" class="plan-t" text-anchor="middle" transform="rotate(-90 -0.7 ${D/2})">11.45</text>`);
+  return `<svg viewBox="-1 -1 8.9 13.2" role="img" aria-label="Floor plan of A33 version 14: coat wardrobes left of the front door with a galley kitchen behind them, a hall by the French balcony, the bedroom in the north-west corner behind a concrete wall and tall wardrobes, and the rest of the flat empty">${s.join('')}</svg>`;
 }
 document.getElementById('plan').innerHTML = planSVG();
-
 
 if(!window.THREE){ document.getElementById('loading').textContent = 'The 3D library could not load. Check your connection and reload.'; return; }
 
@@ -340,16 +380,16 @@ function noiseTex(base, seed, blot, specks){
 /* ---------- Materials ---------- */
 const M = (o) => new THREE.MeshStandardMaterial(o);
 const mat = {
-  wall:    M({map:noiseTex('#b5b4ae', 7, 1.4, 2200), roughness:0.95}),
-  ceil:    M({map:noiseTex('#a7a6a0', 11, 1.2, 2200), roughness:0.95}),
-  floor:   M({map:noiseTex('#d2d2cd', 23, 0.8, 1500), roughness:0.5}),
-  terrazzo:M({map:noiseTex('#c4c2bb', 41, 0.6, 9000), roughness:0.7}),
+  wall:    M({map:noiseTex('#8e8c86', 7, 1.6, 2600), roughness:0.95}),
+  ceil:    M({map:noiseTex('#86847f', 11, 1.4, 2600), roughness:0.95}),
+  floor:   M({map:noiseTex('#86847e', 23, 0.9, 1800), roughness:0.42}),
+  terrazzo:M({map:noiseTex('#86847e', 41, 0.8, 6000), roughness:0.6}),
   slabX:   M({map:noiseTex('#9e9d97', 5, 1, 1500), roughness:0.95}),
-  oak:     M({map:woodTex('#b98b5b', 3), roughness:0.72}),
-  oakDark: M({map:woodTex('#9c7247', 9), roughness:0.7}),
+  oak:     M({map:woodTex('#3e342b', 3), roughness:0.7}),    // dark neutral brown (the old TV-bench tone), used for all the wood
+  oakDark: M({map:woodTex('#1b1713', 9), roughness:0.8}),   // shadow joints
   steel:   M({color:'#1c1c1d', roughness:0.45, metalness:0.6}),
-  black:   M({color:'#121212', roughness:0.35, metalness:0.2}),
-  plaster: M({color:'#e9e7e2', roughness:0.9}),
+  black:   M({color:'#1f1f1f', roughness:0.35, metalness:0.2}),
+  plaster: M({map:noiseTex('#86847f', 13, 1.3, 2400), roughness:0.92}),   // new walls: concrete-look microcement to sit with the raw concrete
   white:   M({color:'#f0f0ed', roughness:0.5}),
   stone:   M({color:'#e6e1d7', roughness:0.35}),
   travert: M({map:noiseTex('#e3dccd', 31, 0.9, 5000), roughness:0.45}),
@@ -360,12 +400,12 @@ const mat = {
   linen:   M({color:'#e4d9c6', roughness:1, side:THREE.DoubleSide, transparent:true, opacity:0.9}),
   bedding: M({color:'#eeebe4', roughness:1}),
   throwM:  M({color:'#bcae98', roughness:1}),
-  rugOlive:M({color:'#666a3b', roughness:1}),
+  rugOlive:M({map:noiseTex('#4d5233', 29, 0.7, 9000), roughness:1}),   // moss-green jute
   rugJute: M({color:'#a5855a', roughness:1}),
   glass:   M({color:'#cfe2e8', roughness:0.05, metalness:0.1, transparent:true, opacity:0.16, depthWrite:false}),
   frost:   M({color:'#9fb0a6', roughness:0.25, transparent:true, opacity:0.8}),
   frame:   M({color:'#f0f0ed', roughness:0.5}),
-  chrome:  M({color:'#cfcfcf', roughness:0.22, metalness:1}),
+  chrome:  M({color:'#d6d6d4', roughness:0.28, metalness:0.55}),   // no environment map, so full metalness would render black
   duct:    M({color:'#9a9a96', roughness:0.5, metalness:0.7}),
   green:   M({color:'#3e5a31', roughness:0.8}),
   green2:  M({color:'#567343', roughness:0.8}),
@@ -375,13 +415,28 @@ const mat = {
   bulb:    M({color:'#fff6e0', emissive:'#fff1cf', emissiveIntensity:0.0}),
   screen:  M({color:'#0d0f12', roughness:0.2, emissive:'#1b2633', emissiveIntensity:0.0}),
   ground:  M({color:'#8f928a', roughness:1}),
+  sofa:    M({map:noiseTex('#4a4741', 17, 0.8, 5000), roughness:1}),   // heavy charcoal-taupe wool
+  cognac:  M({color:'#6e4127', roughness:0.55}),
+  rugDark: M({map:noiseTex('#33322f', 37, 0.8, 7000), roughness:1}),
+boucle:  M({color:'#a99d88', roughness:1}),
+sofaSoft:M({color:'#4f4b45', roughness:0.95}),
+cord:    M({color:'#4e5a41', roughness:0.92}),   // Blok's green corduroy
+cordDark:M({color:'#3d4734', roughness:0.95}),   // its seat bases, a shade darker
   art:     M({color:'#2c2e2b', roughness:0.9}),
   artLine: M({color:'#e8e4da', roughness:0.9}),
   book1:   M({color:'#e9e5dc', roughness:0.9}),
   hob:     M({color:'#0b0b0b', roughness:0.1}),
   sink:    M({color:'#8d8d8b', roughness:0.3, metalness:0.8}),
   ovenGl:  M({color:'#060606', roughness:0.1, metalness:0.3}),
+  kitchen: M({color:'#363636', roughness:0.6}),                           // matt anthracite kitchen: fronts, tall units, wall units
+  kitPlinth:M({color:'#161616', roughness:0.6}),
+  kitTop:  M({color:'#2c2c2c', roughness:0.4}),                           // satin dark-grey worktop + splashback
+  kitJoint:M({color:'#5e5e5e', roughness:0.6}),                           // front joints, a touch lighter so the doors read
+  paint:   M({color:'#e4e3df', roughness:0.9}),                            // the bathroom box, white as delivered
 };
+
+// hex colours are sRGB: convert the flat-colour materials so dark leather, black steel etc. render as dark as specified (textures are already sRGB)
+Object.values(mat).forEach(m => { if(!m.map) m.color.convertSRGBToLinear(); });
 
 /* ---------- Helpers ---------- */
 function B(x0,x1,y0,y1,z0,z1,m,parent,opt){
@@ -420,7 +475,11 @@ B(-T, W+T, -0.3, 0, -T, D+T, mat.floor);
 B(-30, 40, -20.6, -20.4, -30, 45, mat.ground, scene, {cast:false});
 B(-T, W+T, H, H+0.25, -T, D+T, mat.ceil, ceiling);
 B(-T, 0, 0, H, -T, D+T, mat.wall, walls.W);
-B(W, W+T, 0, H, -T, D+T, mat.wall, walls.E);
+B(W, W+T, 0, H, -T, DOOR0, mat.wall, walls.E);
+B(W, W+T, 2.1, H, DOOR0, DOOR1, mat.wall, walls.E);
+B(W, W+T, 0, H, DOOR1, D+T, mat.wall, walls.E);
+B(W+0.08, W+0.13, 0, 2.08, DOOR0+0.02, DOOR1-0.02, mat.oak, walls.E);
+B(W+0.04, W+0.08, 1.02, 1.05, DOOR1-0.2, DOOR1-0.08, mat.chrome, walls.E);
 
 function wallAlongX(z0, z1, openings, g){
   let cur = -T;
@@ -439,271 +498,604 @@ function glazing(a0,a1,y0,y1,zc,cols,transom,g){
   if(transom) B(a0,a1,transom-f/2,transom+f/2,zc-d/2,zc+d/2,mat.frame,g);
   B(a0,a1,y0,y1,zc-0.005,zc+0.005,mat.glass,g,{cast:false});
 }
-const northWin = [{a0:0.73,a1:1.68,y0:0.9,y1:3.3},{a0:FDOOR[0],a1:FDOOR[1],y0:0,y1:2.1},{a0:5.13,a1:6.08,y0:0.9,y1:3.3}];
+const northWin = [{a0:0.89,a1:1.97,y0:0.7,y1:3.3},{a0:3.1,a1:4.05,y0:0.0,y1:3.3},{a0:5.2,a1:6.16,y0:0.7,y1:3.3}];
 wallAlongX(-T, 0, northWin, walls.N);
-[northWin[0], northWin[2]].forEach(o => glazing(o.a0,o.a1,o.y0,o.y1,-T/2,2,2.5,walls.N));
-B(FDOOR[0]+0.02, FDOOR[1]-0.02, 0, 2.08, -0.13, -0.08, mat.oak, walls.N);            // front door, opens out to the corridor
-B(FDOOR[1]-0.2, FDOOR[1]-0.08, 1.02, 1.05, -0.08, -0.04, mat.chrome, walls.N);
-wallAlongX(D, D+T, [{a0:0.9,a1:6.25,y0:0,y1:3.3}], walls.S);
-glazing(0.9,3.04,0,3.3,D+T/2,3,2.4,walls.S);
-glazing(3.04,4.11,0,3.3,D+T/2,1,2.3,walls.S);
-glazing(4.11,6.25,0,3.3,D+T/2,3,2.4,walls.S);
-B(0.9,6.3,-0.22,0,D+T,D+2.0,mat.slabX);
-B(0.9,6.3,0.05,1.1,D+1.96,D+1.98,mat.glass,scene,{cast:false});
-B(0.9,6.3,1.1,1.14,D+1.94,D+2.0,mat.steel);
-[[3.4,7.4],[(CAB_X1+CORR1)/2,6.6],[3.6,8.8],[1.4,1.3]].forEach(([x,z]) => cyl(0.05,0.05,0.03,mat.bulb,x,H-0.015,z,ceiling));
+northWin.forEach(o => { glazing(o.a0,o.a1,o.y0,o.y1,-T/2,2,2.5,walls.N); B(o.a0,o.a1,1.05,1.08,-T-0.12,-T-0.08,mat.steel,walls.N); });
+wallAlongX(D, D+T, [{a0:0.83,a1:6.01,y0:0,y1:3.3}], walls.S);
+glazing(0.83,3.05,0,3.3,D+T/2,3,2.4,walls.S);
+glazing(3.05,3.86,0,3.3,D+T/2,1,2.3,walls.S);
+glazing(3.86,6.01,0,3.3,D+T/2,3,2.4,walls.S);
+B(0.8,6.4,-0.22,0,D+T,D+1.85,mat.slabX);
+B(0.8,6.4,0.05,1.1,D+1.81,D+1.83,mat.glass,scene,{cast:false});
+B(0.8,6.4,1.1,1.14,D+1.79,D+1.85,mat.steel);
+rod(V(W-0.32,3.7,0.05), V(W-0.32,3.7,SH_N[2]), 0.15, mat.duct, ceiling);   // existing duct over the entrance
+[[5.8,0.6],[3.9,2.0],[3.4,7.5],[3.4,9.6]].forEach(([x,z]) => cyl(0.05,0.05,0.03,mat.bulb,x,H-0.015,z,ceiling));
 
-/* ---------- Bathroom (as built) ---------- */
-B(0, BATH_X1, 0, H, BATH_Z0, BATH_Z1, mat.plaster);
-B(BATH_X1, BATH_X1+0.02, 0, 2.04, BDOOR[0], BDOOR[1], mat.oakDark);
-B(BATH_X1+0.02, BATH_X1+0.05, 1.0, 1.02, BDOOR[1]-0.12, BDOOR[1]-0.04, mat.steel);
+/* ---------- Bathroom + shafts (as built) ---------- */
+B(BATH_X, W, 0, H, BATH_Z0, BATH_Z1, mat.paint);
+// bathroom door: the delivered white flush door in a white frame (karmi + listat), lever handle
+const BF = 0.05;                                                   // frame face width
+B(BATH_X-0.015, BATH_X, 0, 2.1+BF, BDOOR[0]-BF, BDOOR[0]+0.01, mat.paint);   // jambs + head, standing 15 mm proud of the wall
+B(BATH_X-0.015, BATH_X, 0, 2.1+BF, BDOOR[1]-0.01, BDOOR[1]+BF, mat.paint);
+B(BATH_X-0.015, BATH_X, 2.09, 2.1+BF, BDOOR[0]-BF, BDOOR[1]+BF, mat.paint);
+B(BATH_X-0.008, BATH_X+0.03, 0.01, 2.09, BDOOR[0]+0.01, BDOOR[1]-0.01, mat.paint);   // leaf, a touch behind the frame face
+{ const gm = M({color:'#77756f', roughness:0.9}), NCg = {cast:false};        // 3 mm shadow gaps round the leaf and at the frame's outer edge
+  [BDOOR[0]+0.01, BDOOR[1]-0.013].forEach(z => B(BATH_X-0.0165, BATH_X-0.007, 0.01, 2.093, z, z+0.003, gm, scene, NCg));
+  B(BATH_X-0.0165, BATH_X-0.007, 2.09, 2.093, BDOOR[0]+0.01, BDOOR[1]-0.01, gm, scene, NCg);
+  [BDOOR[0]-BF-0.002, BDOOR[1]+BF-0.001].forEach(z => B(BATH_X-0.016, BATH_X-0.001, 0, 2.1+BF, z, z+0.003, gm, scene, NCg));
+  B(BATH_X-0.016, BATH_X-0.001, 2.1+BF-0.001, 2.1+BF+0.002, BDOOR[0]-BF, BDOOR[1]+BF, gm, scene, NCg); }
+B(BATH_X-0.06, BATH_X-0.008, 1.0, 1.02, BDOOR[0]+0.05, BDOOR[0]+0.06, mat.chrome);
+B(BATH_X-0.075, BATH_X-0.06, 1.0, 1.02, BDOOR[0]+0.05, BDOOR[0]+0.18, mat.chrome);
+B(SH_N[0], SH_N[1], 0, H, SH_N[2], BATH_Z0, mat.wall);
+B(SH_S[0], W, 0, H, BATH_Z1, SH_S[1], mat.wall);
 
-/* ---------- Kitchen: a run on the north wall, sink under the window, tall units against the bathroom ---------- */
-function base(x0,x1,z0,z1){ B(x0+0.05,x1-0.05,0,0.1,z0+0.05,z1-0.05,mat.black); B(x0,x1,0.1,0.88,z0,z1,mat.oak); B(x0,x1,0.88,0.92,z0,z1,mat.stone); }
-base(0, 2.8, 0, KIT_Z);
-B(0, 0.73, 0.92, 1.5, 0, 0.02, mat.travert); B(1.68, 2.8, 0.92, 1.5, 0, 0.02, mat.travert);
-B(0, 2.8, 0.49, 0.495, KIT_Z, KIT_Z+0.003, mat.black, scene, {cast:false});
-[0.6, 1.9].forEach(x => B(x-0.003, x+0.003, 0.12, 0.86, KIT_Z, KIT_Z+0.003, mat.black, scene, {cast:false}));
-B(0.95, 1.45, 0.905, 0.921, 0.1, 0.55, mat.sink);
-cyl(0.015,0.015,0.32,mat.chrome,1.2,1.08,0.06); rod(V(1.2,1.24,0.06),V(1.2,1.24,0.26),0.013,mat.chrome);
-B(2.05, 2.65, 0.92, 0.926, 0.05, 0.57, mat.hob);
-B(0, CAB_X1, 0.08, 2.4, TALL_Z0, BATH_Z0, mat.black);              // fridge, pantry, ovens
-B(0, CAB_X1, 0, 0.08, TALL_Z0+0.04, BATH_Z0, mat.steel);
-B(0, CAB_X1, 2.4, H, TALL_Z0, BATH_Z0, mat.wall);                  // grey infill above, up to the ceiling
-[0.6, 1.2, 1.8].forEach(x => B(x,x+0.005,0.1,2.38,TALL_Z0-0.004,TALL_Z0,mat.steel,scene,{cast:false}));
-B(1.85, 2.4, 0.95, 1.5, TALL_Z0-0.01, TALL_Z0, mat.ovenGl);
-B(1.85, 2.4, 1.55, 2.0, TALL_Z0-0.01, TALL_Z0, mat.ovenGl);
-lamps.push({pos:V(1.4,2.2,1.3), i:0.9, d:4});
+/* ---------- New concrete wall: bedroom | hall, with a flush door (as in A21 /9) ---------- */
+B(BW[0], BW[1], 0, H, 0, BEDDOOR[0], mat.wall);
+B(BW[0], BW[1], 0, H, BEDDOOR[1], WR_Z[1], mat.wall);      // runs on to be flush with the wardrobes' back
+B(BW[0], BW[1], DOOR_H, H, BEDDOOR[0], BEDDOOR[1], mat.wall);
+function hinged(px, pz, parent){ const g = group(parent); g.position.set(px, 0, pz); return g; }
+// concrete-finish leaf flush with the hall face, opens INTO the bedroom, hinged at its south end, so open it folds back across the
+// wardrobes' east section (accepted: those two doors are used with the bedroom door shut). Touch latch outside, lever on the bedroom side only.
+const BD_W = BEDDOOR[1]-BEDDOOR[0];
+const bdoor = hinged(BW[1]-0.045, BEDDOOR[1]);
+B(0, 0.045, 0.012, DOOR_H-0.003, -BD_W+0.003, -0.003, mat.wall, bdoor);
+B(-0.05, 0, 1.0, 1.02, -BD_W+0.06, -BD_W+0.18, mat.black, bdoor);
+let bdTarget = 0, bdNow = 0;
 
-/* ---------- Eteinen + dining: wardrobes on the north wall, an oak table with a bench under the window ---------- */
-WARDS.forEach(([x0, x1]) => {
-  B(x0, x1, 0.08, WARD_TOP, 0, 0.6, mat.oak);                     // ladder-height top cupboards above 2.4 m
-  B(x0, x1, 0, 0.08, 0, 0.57, mat.black);
-  B(x0, x1, WARD_TOP, WARD_TOP+0.03, 0, 0.6, mat.black);
-  B(x0+0.01, x1-0.01, 2.4-0.003, 2.4+0.003, 0.6, 0.603, mat.oakDark, scene, {cast:false});
-  const n = Math.round((x1-x0)/0.55);
-  for(let k=1;k<n;k++){ const x = x0 + k*(x1-x0)/n; B(x-0.003,x+0.003,0.09,WARD_TOP-0.01,0.6,0.603,mat.oakDark,scene,{cast:false}); }
-});
-B(5.1, 6.15, 0.42, 0.47, 0.06, 0.44, mat.oak);                     // bench under the window
-[5.15, 6.1].forEach(x => B(x-0.02,x+0.02,0,0.42,0.09,0.41,mat.steel));
-(function(){
-  const [x0, x1] = TABLE_X, [z0, z1] = TABLE_Z, xc = (x0+x1)/2, zc = (z0+z1)/2;
-  B(x0, x1, 0.72, 0.755, z0, z1, mat.oak);
-  [[x0+0.08,z0+0.08],[x1-0.08,z0+0.08],[x0+0.08,z1-0.08],[x1-0.08,z1-0.08]].forEach(([x,z]) => B(x-0.02,x+0.02,0,0.72,z-0.02,z+0.02,mat.steel));
-  function chair(cx,cz,rot){
-    const g = group(); place(g,cx,cz,rot);
-    [[-0.2,-0.2],[0.2,-0.2],[-0.2,0.2],[0.2,0.2]].forEach(([lx,lz]) => B(lx-0.015,lx+0.015,0,0.45,lz-0.015,lz+0.015,mat.black,g));
-    B(-0.23,0.23,0.45,0.53,-0.23,0.23,mat.sage,g);
-    const b = B(-0.22,0.22,0.55,0.88,-0.26,-0.18,mat.sage,g); b.rotation.x = -0.1;
-  }
-  [5.35, 5.9].forEach(x => chair(x, 1.6, Math.PI));
-  const c = new THREE.Mesh(new THREE.ConeGeometry(0.4,0.16,40,1,true), mat.shade);
-  c.position.set(xc,1.65,zc); c.castShadow = true; scene.add(c);
-  rod(V(xc,1.73,zc),V(xc,H,zc),0.004,mat.black);
-  cyl(0.04,0.04,0.04,mat.bulb,xc,1.62,zc);
-  lamps.push({pos:V(xc,1.5,zc), i:1.2, d:4.5});
-})();
-B(STAIR_X0-0.47, STAIR_X0-0.02, 0.25, 2.0, P0-0.02, P0, mat.chrome);   // tall mirror on the core, by the stair
-B(2.85, 4.1, 0, 0.012, 0.3, 2.6, mat.rugJute, scene, {cast:false});
-rod(V(3.42,H,1.6),V(3.42,2.75,1.6),0.004,mat.black); cyl(0.2,0.2,0.05,mat.black,3.42,2.73,1.6);   // long pendant in the tall hall
-cyl(0.18,0.18,0.01,mat.bulb,3.42,2.705,1.6); lamps.push({pos:V(3.42,2.5,1.6), i:0.8, d:4});
-
-/* ---------- Core: passage, stair, store + walk-in wardrobe under the parvi ---------- */
-for(let i=0;i<TREADS;i++){
-  const z0 = STAIR_Z0 + i*RUN, z1 = z0 + RUN, h = (i+1)*RISE;
-  B(STAIR_X0, W, 0, h, z0, z1, mat.terrazzo);
-}
-B(STAIR_X0, W, 0, PF-0.012, STAIR_TOP, P1-0.05, mat.terrazzo);       // solid under the top landing, behind the oak TV face
-const stairTop = z => RISE * (z - STAIR_Z0) / RUN + 0.9;
-rod(V(W-0.05, stairTop(STAIR_Z0+0.1), STAIR_Z0+0.1), V(W-0.05, stairTop(STAIR_TOP-0.1), STAIR_TOP-0.1), 0.02, mat.steel);                   // rail on the east wall
-rod(V(STAIR_X0+0.04, stairTop(STAIR_Z0+0.05), STAIR_Z0+0.05), V(STAIR_X0+0.04, stairTop(STAIR_TOP-0.1), STAIR_TOP-0.1), 0.02, mat.black);  // rail on the wardrobe side
-// the two steps out in the eteinen are open on the west: steel posts carry the rail down to them
-[STAIR_Z0+0.05, P0-0.05].forEach(z => { const h = (Math.floor((z - STAIR_Z0) / RUN) + 1) * RISE; B(STAIR_X0+0.03, STAIR_X0+0.05, h, stairTop(z), z-0.01, z+0.01, mat.black); });
-// hollow oak shell: the parvi slab is its ceiling, so hiding the parvi shows the two wardrobes inside
-const SH = 0.05;
-const PZN = [P0+0.025, P0+0.065];                                  // pocket cavity between the two oak skins
-function pocket(x0, x1, pz, outer, inner){
-  B(x0, x1, 0, UNDER, outer[0], outer[1], mat.oak);                          // face skin
-  B(x0, x1, 0, UNDER, inner[0], inner[1], mat.oak);                          // back skin
-  B(x0, x1, UNDER-0.04, UNDER, pz[0]-0.01, pz[1]+0.01, mat.oak);             // head, hides the track
-}
-// north face, to the eteinen: the store's pocket door slides east into it
-B(CORR1, SDOOR[0], 0, UNDER, P0, PZN[1]+0.025, mat.oak);
-B(SDOOR[0], SDOOR[1], UNDER-0.04, UNDER, P0, PZN[1]+0.025, mat.oak);
-pocket(...S_POCKET, PZN, [P0, PZN[0]-0.01], [PZN[1]+0.01, PZN[1]+0.025]);
-B(S_POCKET[1], STAIR_X0, 0, UNDER, P0, PZN[1]+0.025, mat.oak);
-// south face, to the living room: solid oak across to the east wall; the TV hangs on it
-B(CORR1, W, 0, UNDER, P1-SH, P1, mat.oak);
-// passage side: the walk-in's sliding door, a step from the bedroom
-B(CORR1, CORR1+SH, 0, UNDER, PZN[1]+0.025, WI_DOOR[0], mat.oak); B(CORR1, CORR1+SH, 0, UNDER, WI_DOOR[1], P1-SH, mat.oak);
-B(CORR1, CORR1+SH, UNDER-0.04, UNDER, WI_DOOR[0], WI_DOOR[1], mat.oak);
-B(STAIR_X0-SH, STAIR_X0, 0, UNDER, PZN[1]+0.025, P1-SH, mat.oak);   // stair side
-B(CORR1+SH, STAIR_X0-SH, 0, UNDER, WARD_SPLIT-0.04, WARD_SPLIT+0.04, mat.plaster);       // splits the two wardrobes
+/* ---------- Bedroom wardrobes: the bedroom's south wall, 3.4 m tall; all six doors open into the bedroom ---------- */
+// built as in A21 /9 inside a mirrored group, so the shelf section lands at the door end (east)
 const cloth = [mat.bedding, mat.leather2, mat.sage, mat.fabric, mat.art, mat.throwM, mat.white];
-// garments on a rail running along x at z = c
-function hangX(x0, x1, c, y, len, n){
-  rod(V(x0, y, c), V(x1, y, c), 0.012, mat.chrome);
-  for(let i=0;i<n;i++){
-    const x = x0 + (i+0.5)*(x1-x0)/n, drop = len*(0.7 + 0.3*((i*5)%7)/6);
-    B(x-0.02, x+0.02, y-0.04-drop, y-0.04, c-0.24, c+0.24, cloth[(i*3)%7]);
+const wrDoors = [];
+const WRG = group(); WRG.scale.x = -1; WRG.position.x = WR_X[0] + WR_X[1];
+(function(){
+  const P = WRG, BB = (x0,x1,y0,y1,z0,z1,m,o) => B(x0,x1,y0,y1,z0,z1,m,P,o);
+  const [x0, x1] = WR_X, [z0, z1] = WR_Z, n = WR_N, w = (x1-x0)/n, LT = 0.02, G = 0.0015, NCs = {cast:false};
+  const inner = M({map:woodTex('#2b241e', 17), roughness:0.75});
+  BB(x0, x1, 0, 0.06, z0+0.04, z1-0.02, mat.black);
+  const xS = x0 + (x1-x0)/3;
+  BB(x0, x1, 0.06, WR_H, z1-0.02, z1, mat.oak);             // closed oak back towards the living room
+  BB(x0, x0+0.02, 0.06, WR_H, z0+LT, z1-0.02, inner); BB(x1-0.02, x1, 0.06, WR_H, z0+LT, z1-0.02, inner);
+  BB(x0, x1, 0.06, 0.08, z0+LT, z1-0.02, inner); BB(x0, x1, WR_H-0.02, WR_H, z0, z1-0.02, mat.oak);
+  BB(x0, x1, DOOR_H-0.02, DOOR_H, z0+LT, z1-0.02, inner);
+  for(let k=1;k<3;k++){ const x = x0 + k*(x1-x0)/3; BB(x-0.01, x+0.01, 0.08, DOOR_H-0.02, z0+LT, z1-0.02, inner); }
+  BB(x0+0.01, x1-0.01, DOOR_H-G, DOOR_H+G, z1, z1+0.002, mat.oakDark, NCs);
+  [1,2].forEach(k => { const x = x0 + k*(x1-x0)/3; BB(x-G, x+G, 0.07, WR_H-0.01, z1, z1+0.002, mat.oakDark, NCs); });
+  const sA = x0+0.02, s1 = x0+(x1-x0)/3-0.01, s2 = x0+2*(x1-x0)/3-0.01, sB = x1-0.02, c = (z0+z1)/2;
+  function hang(a, b, y, len, k){
+    rod(V(a, y, c), V(b, y, c), 0.012, mat.chrome, P);
+    const m = Math.round((b-a)/0.07);
+    for(let i=0;i<m;i++){ const x = a + (i+0.5)*(b-a)/m, drop = len*(0.7+0.3*((i*5+k)%7)/6);
+      BB(x-0.018, x+0.018, y-0.04-drop, y-0.04, c-0.23, c+0.23, cloth[(i*3+k)%7]); }
   }
-}
-// store off the eteinen: steel shelving on the dividing wall, cleaning cupboard against the stair, suitcases
-(function(){
-  const z1 = WARD_SPLIT-0.04, x0 = 4.5, x1 = 5.9;
-  [x0, x1-0.03].forEach(x => [z1-0.05, z1-0.5].forEach(z => B(x, x+0.03, 0, UNDER-0.02, z, z+0.03, mat.steel)));
-  [0.05, 0.5, 0.95, 1.4, 1.8].forEach((y, k) => {
-    B(x0, x1, y, y+0.025, z1-0.5, z1, mat.steel);
-    if(k < 4) for(let x = x0+0.08; x < x1-0.4; x += 0.45) B(x, x+0.38, y+0.025, y+0.3, z1-0.46, z1-0.04, (Math.round(x*3)+k)%2 ? mat.white : mat.black);
-  });
-  B(STAIR_X0-SH-0.52, STAIR_X0-SH, 0, 1.85, PZN[1]+0.1, 3.9, mat.white);   // cleaning cupboard against the stair wall, opens west
-  B(STAIR_X0-SH-0.523, STAIR_X0-SH-0.52, 0.05, 1.8, 3.5-0.0015, 3.5+0.0015, mat.steel, scene, {cast:false});
-  [[4.08, 4.38, 0.72], [4.08, 4.38, 0.64]].forEach(([a, b, h], k) => B(a, b, 0.04, h, 3.3+k*0.3, 3.55+k*0.3, mat.black));   // suitcases by the passage wall
-  cyl(0.13, 0.13, 0.32, mat.black, 5.6, 0.16, 3.4); rod(V(5.6,0.3,3.43), V(5.63,1.05,3.55), 0.012, mat.steel); // vacuum
-  B(4.3, 5.8, UNDER-0.03, UNDER-0.01, 3.6, 3.64, mat.bulb, scene, {cast:false}); lamps.push({pos:V(5.0, 1.7, 3.6), i:0.4, d:3});
+  // east third (mirrored: local west): shelves over a low drawer unit
+  BB(sA, s1, 0.08, 0.7, z0+0.06, z1-0.02, mat.oak);
+  for(let k=1;k<3;k++) BB(sA+0.01, s1-0.01, 0.08+k*0.207-G, 0.08+k*0.207+G, z0+0.058, z0+0.06, mat.oakDark, NCs);
+  [1.05, 1.4, 1.75].forEach((y, k) => { BB(sA, s1, y-0.02, y, z0+0.04, z1-0.02, inner);
+    for(let x = sA+0.05; x < s1-0.17; x += 0.21) BB(x, x+0.17, y, y+0.1+((x*9+k)%3)*0.03, z0+0.1, z1-0.06, cloth[(Math.round(x*7)+k+3)%7]); });
+  hang(s1+0.05, s2-0.03, 1.9, 0.75, 2); hang(s1+0.05, s2-0.03, 0.98, 0.65, 4);
+  BB(s2+0.02, sB, 0.08, 0.86, z0+0.06, z1-0.02, mat.oak);
+  for(let k=1;k<4;k++) BB(s2+0.03, sB-0.01, 0.08+k*0.195-G, 0.08+k*0.195+G, z0+0.058, z0+0.06, mat.oakDark, NCs);
+  [1.2, 1.55, 1.9].forEach((y, k) => { BB(s2+0.02, sB, y-0.02, y, z0+0.04, z1-0.02, inner);
+    for(let x = s2+0.06; x < sB-0.16; x += 0.2) BB(x, x+0.16, y, y+0.08+((x*7+k)%3)*0.03, z0+0.1, z1-0.06, cloth[(Math.round(x*5)+k)%7]); });
+  BB(sA+0.1, sB-0.1, DOOR_H-0.06, DOOR_H-0.05, z0+0.06, z0+0.08, mat.bulb, NCs);
+  for(let i=0;i<n;i++){ const a = x0+i*w; BB(a+G, a+w-G, DOOR_H+G, WR_H-0.02-G, z0, z0+LT, mat.oak); }
+  for(let i=0;i<n;i++){
+    const left = i % 2 === 0, hx = left ? x0+i*w : x0+(i+1)*w, sg = left ? 1 : -1, south = false, f = 1;
+    const g = group(P); g.position.set(hx, 0, south ? z1-LT : z0+LT);
+    B(sg>0 ? G : -w+G, sg>0 ? w-G : -G, 0.08+G, DOOR_H-G, south ? 0 : -LT, south ? LT : 0, mat.oak, g);
+    const px = sg * (w - 0.05), zp = south ? LT : -LT;
+    B(px-0.008, px+0.008, 0.95, 1.4, Math.min(zp-f*0.03, zp-f*0.015), Math.max(zp-f*0.03, zp-f*0.015), mat.black, g);
+    [1.0, 1.35].forEach(y => B(px-0.006, px+0.006, y-0.006, y+0.006, Math.min(zp, zp+f*-0.015), Math.max(zp, zp+f*-0.015), mat.black, g));
+    wrDoors.push({g, sg: sg * f});
+  }
 })();
-// walk-in off the passage, a step from the bedroom: drawers + shelves, double rail along the dividing wall
+let wrTarget = 0, wrNow = 0;
+
+/* ---------- Coat wardrobes, immediately left of the front door: 2.7 m, out to the hall's front line, 3.42 m tall ---------- */
 (function(){
-  const z0 = WARD_SPLIT+0.04, c = z0+0.3, x0 = 4.9, x1 = STAIR_X0-SH-0.05;
-  B(x0-0.05, STAIR_X0-SH, 1.86, 1.89, z0, z0+0.6, mat.oak);
-  hangX(x0, x1, c, 1.8, 0.7, 16); hangX(x0, x1, c, 0.95, 0.55, 15);
-  const d0 = CORR1+SH, d1 = 4.85;
-  B(d0, d1, 0, 0.9, z0, z0+0.45, mat.oak);                                  // drawers
-  for(let k=1;k<4;k++) B(d0+0.02, d1-0.02, k*0.225-0.004, k*0.225, z0+0.448, z0+0.452, mat.oakDark, scene, {cast:false});
-  B(d0, d1, 0.9, 0.92, z0, z0+0.47, mat.stone);
-  [1.3, 1.65].forEach(y => {
-    B(d0, d1, y-0.02, y, z0, z0+0.32, mat.oak);
-    for(let x = d0+0.06; x < d1-0.2; x += 0.24) B(x, x+0.18, y, y+0.08+((x*7)%3)*0.03, z0+0.05, z0+0.28, cloth[Math.round(x*4)%7]);
-  });
-  B(4.3, 6.2, UNDER-0.03, UNDER-0.01, P1-0.25, P1-0.21, mat.bulb, scene, {cast:false}); lamps.push({pos:V(5.3, 1.7, 5.3), i:0.5, d:3});
+  const [x0, x1] = WE_X, [z0, z1] = WE_Z, n = 5;
+  B(x0, x1, 0, 0.08, z0+0.03, z1, mat.black);
+  B(x0, x1, 0.08, WARD_TOP, z0, z1, mat.oak);
+  B(x0, x1, WARD_TOP, WARD_TOP+0.03, z0, z1, mat.black);
+  B(x0+0.01, x1-0.01, 2.4-0.003, 2.4+0.003, z0-0.003, z0, mat.oakDark, scene, {cast:false});   // top cupboards above 2.4 m
+  for(let k=1;k<n;k++){ const x = x0 + k*(x1-x0)/n; B(x-0.003, x+0.003, 0.09, WARD_TOP-0.01, z0-0.003, z0, mat.oakDark, scene, {cast:false}); }
+  for(let k=0;k<n;k++){ const x = x0 + (k + (k%2 ? 0.1 : 0.9))*(x1-x0)/n; B(x-0.008, x+0.008, 0.95, 1.4, z0-0.03, z0-0.015, mat.black); }   // bar pulls
+  B(x0-0.003, x0, 0.08, WARD_TOP, z0, z1, mat.oak);             // west end panel
 })();
-// sliding pocket doors: finger pulls recessed into the leading edge only; closed they overlap the opening by 2 cm each side
-function slider(x0, x1, pullAt, pz){
-  const g = group();
-  B(x0, x1, 0.01, UNDER-0.045, pz[0], pz[1], mat.oak, g);
-  B(pullAt-0.002, pullAt+0.002, 0.9, 1.2, pz[0]+0.008, pz[1]-0.008, mat.black, g);
-  return g;
-}
-const sdoor = slider(SDOOR[0]-0.02, SDOOR[1]+0.02, SDOOR[0]-0.02, PZN), SD_TRAVEL = SDOOR[1] - SDOOR[0];
-// walk-in: oak sliding door on the passage face of the wall, parks to the north over the store side
-B(CORR1-0.04, CORR1-0.01, UNDER-0.06, UNDER-0.03, WI_DOOR[0]-0.85, WI_DOOR[1]+0.03, mat.steel);
-const wdoor = group(), WD_TRAVEL = WI_DOOR[1] - WI_DOOR[0];
-B(CORR1-0.045, CORR1-0.015, 0.01, UNDER-0.07, WI_DOOR[0]-0.02, WI_DOOR[1]+0.02, mat.oak, wdoor);
-B(CORR1-0.06, CORR1-0.045, 0.85, 1.2, WI_DOOR[1]-0.1, WI_DOOR[1]-0.08, mat.black, wdoor);
-let sdoorTarget = 0, sdoorNow = 0, wdTarget = 0, wdNow = 0;
-// 40 cm cabinets on the bathroom face from the eteinen to the living room, split for the bathroom door
-[[BATH_Z0, BDOOR[0]-0.05], [BDOOR[1]+0.05, P1]].forEach(([z0,z1]) => {
-  B(CAB_X0, CAB_X1, 0, UNDER, z0, z1, mat.oak);
-  const n = Math.max(1, Math.round((z1-z0)/0.6));
-  for(let k=1;k<n;k++){ const z = z0 + k*(z1-z0)/n; B(CAB_X1,CAB_X1+0.003,0.02,UNDER-0.02,z-0.003,z+0.003,mat.oakDark,scene,{cast:false}); }
+/* ---------- Cabinets on the bathroom wall, either side of its door, same front line and height as the coat wardrobes ---------- */
+// 55 cm deep (to the hall's front line). The south block runs on to the south shaft's face; the 95 x 30 cm gap
+// between it and the grey shaft, south of the bathroom box, is open shelving facing the living area.
+[[BC_N, 3], [BC_S, 2]].forEach(([[z0, z1], n]) => {
+  const x0 = HALL_X, x1 = BATH_X, NC = {cast:false};
+  B(x0+0.03, x1, 0, 0.08, z0, z1, mat.black);
+  B(x0, x1, 0.08, WARD_TOP, z0, z1, mat.oak);
+  B(x0, x1, WARD_TOP, WARD_TOP+0.03, z0, z1, mat.black);
+  B(x0-0.003, x0, 2.4-0.003, 2.4+0.003, z0+0.01, z1-0.01, mat.oakDark, scene, NC);   // top cupboards above 2.4 m
+  for(let k=1;k<n;k++){ const z = z0 + k*(z1-z0)/n; B(x0-0.003, x0, 0.09, WARD_TOP-0.01, z-0.003, z+0.003, mat.oakDark, scene, NC); }
+  for(let k=0;k<n;k++){ const z = z0 + (k + (k%2 ? 0.1 : 0.9))*(z1-z0)/n; B(x0-0.03, x0-0.015, 0.95, 1.4, z-0.008, z+0.008, mat.black); }   // bar pulls
 });
-B(CAB_X0, CAB_X1, UNDER, H, BDOOR[0]-0.05, BDOOR[1]+0.05, mat.plaster);   // bathroom wall carried out over its door, flush with the cabinets
-B(CAB_X0+0.02, CAB_X1, 2.05, UNDER, BDOOR[0]-0.05, BDOOR[1]+0.05, mat.oak);
-B(CAB_X0, CAB_X1, UNDER, H, BATH_Z0, BDOOR[0]-0.05, mat.plaster); B(CAB_X0, CAB_X1, UNDER, H, BDOOR[1]+0.05, P1, mat.plaster);
-B(CAB_X0, CAB_X1, 0, H, P1, BATH_Z1, mat.plaster);                 // squares off the TV wall
-
-/* ---------- The curtain: one ceiling track, floor to ceiling between the bedroom and the living room ---------- */
-const CURT_PARK = 0.12;                           // parked, each panel bunches to ~12% of its width
-const curtMat = M({color:'#3a312a', roughness:1, side:THREE.DoubleSide});
-const CA = [BATH_Z1+0.03, D-0.16];                            // the run, along z at x = CURT_X
-B(CURT_X-0.025, CURT_X+0.025, H-0.05, H, CA[0], CA[1], mat.steel, ceiling);
-// one panel: anchored at a, unfolding in direction dir along its run
-function curtain(w, y0, y1, folds){
-  const h = y1 - y0, geo = new THREE.PlaneGeometry(w, h, Math.round(w*25), 1);
-  geo.translate(w/2, 0, 0);
-  const p = geo.attributes.position;
-  for(let i=0;i<p.count;i++) p.setZ(i, Math.sin(p.getX(i) / w * folds * Math.PI * 2) * 0.045);
-  geo.computeVertexNormals();
-  const m = new THREE.Mesh(geo, curtMat); m.castShadow = true; m.receiveShadow = true; m.position.y = y0 + h/2;
-  const g = group(); g.add(m); g.scale.x = CURT_PARK;
+(function(){
+  const x0 = BATH_X, x1 = SH_S[0], z0 = BATH_Z1, z1 = SH_S[1]-0.01;
+  B(x0, x1, 0, 0.08, z0, z1-0.03, mat.black);
+  [0.08, 0.5, 0.92, 1.34, 1.76, 2.18, 2.6, 3.02, WARD_TOP-0.03].forEach(y => B(x0, x1, y, y+0.03, z0, z1, mat.oak));
+  B(x0, x1, WARD_TOP, WARD_TOP+0.03, z0, z1, mat.black);
+  // a few things, kept sparse
+  for(let i=0;i<7;i++) B(x0+0.06+i*0.032, x0+0.09+i*0.032, 0.95, 0.95+0.2+(i%3)*0.03, z0+0.04, z1-0.04, [mat.book1, mat.art, mat.leather2][i%3]);
+  cyl(0.09, 0.07, 0.16, mat.potDark, x1-0.2, 1.45, (z0+z1)/2);
+  B(x0+0.1, x0+0.5, 0.11, 0.4, z0+0.03, z1-0.02, mat.rugJute);    // jute basket on the bottom shelf
+  for(let i=0;i<10;i++) B(x0+0.5+i*0.03, x0+0.528+i*0.03, 1.79, 1.79+0.22+(i%4)*0.02, z0+0.05, z1-0.04, [mat.art, mat.book1, mat.leather][i%3]);
+})();
+/* ================= Reusable parts =================
+   Everything below builds in a WALL FRAME: local x runs along the wall, y is up, z comes out of the wall into the room
+   (z = 0 is the wall face). wallFrame(face) gives that frame for the N / E / S / W wall; frame.u(c) turns a world
+   coordinate along the wall (x for N/S, z for E/W) into local x. So a part is written once and goes on any wall.
+     meshSheet({face, at:[a, b], y:[y0, y1] | stock:[W, H], centre:[u, y], max:[w, h], cell, wire, angle, gap, edges, glowFloor})
+                                                     welded mesh cut from a stock sheet, framed, LED strip round it, backlit in the evening
+     meshCut(stock, angle, {maxW, maxH | w | h}) -> [w, h]   the biggest square-to-the-room piece a turned stock sheet gives
+     workDesk(frame, {at:[a, b], depth, top, pedestals})                           wall-fixed top with drawer pedestals
+     curvedMonitor(parent, u, z, y)  printer3D(parent, u, z, y)  taskChair(parent, u, z, rot)   (local coords; rot 0 faces the wall)
+*/
+function wallFrame(face, plane){
+  const g = group(), f = {N:[0, 0, 0, 1], S:[0, D, Math.PI, -1], E:[W, 0, -Math.PI/2, 1], W:[0, 0, Math.PI/2, -1]}[face];
+  if(face === 'N' || face === 'S'){ g.position.set(0, 0, plane ?? f[1]); } else { g.position.set(plane ?? f[0], 0, 0); }
+  g.rotation.y = f[2];
+  return {g, face, u: c => f[3]*c};
+}
+const meshMat = M({color:'#121212', roughness:0.55, metalness:0.35});
+const meshSheets = [];
+// Cutting a framed piece out of a stock mesh sheet whose grid is turned by `angle`: the piece (w x h, square to the room) has
+// to lie inside the turned stock sheet (W x H), i.e.  w·cos + h·sin <= W  and  w·sin + h·cos <= H.
+function meshFits(stock, angle, w, h){
+  const c = Math.abs(Math.cos(angle)), s = Math.abs(Math.sin(angle));
+  return w*c + h*s <= stock[0] + 1e-9 && w*s + h*c <= stock[1] + 1e-9;
+}
+// The biggest piece (by area) a stock sheet gives at that angle, optionally capped: {maxW, maxH}, or a fixed {w} or {h}.
+// Returns [w, h] in metres, rounded down to whole millimetres. meshCut([1.5, 3.0], 5°, {maxH: 2.65}) -> [1.274, 2.65]
+function meshCut(stock, angle, o = {}){
+  const c = Math.abs(Math.cos(angle)), s = Math.abs(Math.sin(angle)), [SW, SH] = stock;
+  const hFor = w => Math.min(o.h ?? Infinity, o.maxH ?? Infinity, s > 1e-9 ? (SW - w*c)/s : Infinity, c > 1e-9 ? (SH - w*s)/c : Infinity);
+  let best = [0, 0];
+  for(let mm = 1; mm <= Math.round(Math.max(SW, SH)*1000); mm++){
+    const w = o.w ?? mm/1000; if(w > (o.maxW ?? Infinity) + 1e-9) break;
+    const h = Math.floor(hFor(w)*1000)/1000;
+    if(h > 0 && meshFits(stock, angle, w, h) && w*h > best[0]*best[1]) best = [w, h];
+    if(o.w !== undefined) break;
+  }
+  return best;
+}
+// Matt-black welded steel mesh (default: 50 mm squares, 4 mm wire) standing `gap` off the wall on hidden spacers, in a 30 mm
+// Size it either by hand (at + y), or from a stock sheet: {stock:[W, H], centre:[u, y], max:[w, h]} cuts the biggest piece that
+// stock gives at `angle` and centres it there; with at + y and a stock it just warns (console) when the piece can't be cut.
+// angle frame whose return hides an LED strip running right round it (edges: 'all' by default, or 'tb' for top + bottom only).
+// `angle` turns the grid inside the square frame.
+function meshSheet(o){
+  const F = wallFrame(o.face, o.plane), cell = o.cell || 0.05, d = o.wire || 0.004, gap = o.gap ?? 0.025, ang = o.angle || 0;
+  let ua, ub, y0, y1;
+  if(o.at){ ua = Math.min(F.u(o.at[0]), F.u(o.at[1])); ub = Math.max(F.u(o.at[0]), F.u(o.at[1])); [y0, y1] = o.y; }
+  else { const [w, h] = meshCut(o.stock, ang, {maxW: o.max?.[0], maxH: o.max?.[1]}), uc = F.u(o.centre[0]);
+    ua = uc - w/2; ub = uc + w/2; y0 = o.centre[1] - h/2; y1 = o.centre[1] + h/2; }
+  if(o.stock && !meshFits(o.stock, ang, ub-ua, y1-y0)) console.warn(`meshSheet: ${(ub-ua).toFixed(3)} x ${(y1-y0).toFixed(3)} m can't be cut from a ${o.stock.join(' x ')} m sheet at ${(ang*180/Math.PI).toFixed(1)}°`);
+  const ca = Math.cos(ang), sa = Math.sin(ang), geo = new THREE.BoxGeometry(1, 1, 1);
+  // the grid runs through the stock sheet's corner (its edge wire), the piece cut from the middle of the sheet; without a stock, through the piece's corner
+  const st = o.stock || [ub-ua, y1-y0], uM = (ua+ub)/2, yM = (y0+y1)/2;
+  const pu0 = uM - (st[0]/2)*ca - (st[1]/2)*sa, py0 = yM + (st[0]/2)*sa - (st[1]/2)*ca;
+  function clip(pu, py, du, dy){                                   // the line p + t*dir inside the sheet: [t0, t1] or null
+    let t0 = -1e9, t1 = 1e9;
+    for(const [q, dv, lo, hi] of [[pu, du, ua, ub], [py, dy, y0, y1]]){
+      if(Math.abs(dv) < 1e-9){ if(q < lo-1e-6 || q > hi+1e-6) return null; continue; }
+      let a = (lo-1e-6-q)/dv, b = (hi+1e-6-q)/dv; if(a > b) [a, b] = [b, a];
+      t0 = Math.max(t0, a); t1 = Math.min(t1, b);
+    }
+    return t1 > t0 + 0.01 ? [t0, t1] : null;
+  }
+  function bar(pu, py, du, dy, z){
+    const t = clip(pu, py, du, dy); if(!t) return;
+    const m = new THREE.Mesh(geo, meshMat); m.scale.set(d, t[1]-t[0], d);
+    m.position.set(pu + du*(t[0]+t[1])/2, py + dy*(t[0]+t[1])/2, z); m.rotation.z = -Math.atan2(du, dy);
+    m.castShadow = true; m.receiveShadow = true; F.g.add(m);
+  }
+  const K = Math.ceil((Math.hypot(ub-ua, y1-y0) + Math.hypot(st[0], st[1]))/cell) + 1;
+  for(let k=-K;k<=K;k++){
+    bar(pu0 + k*cell*ca, py0 - k*cell*sa, sa, ca, gap + d/2);         // "verticals", wall side
+    bar(pu0 + k*cell*sa, py0 + k*cell*ca, ca, -sa, gap + 1.5*d);      // "horizontals", welded on in front
+  }
+  const fz0 = 0.004, fz1 = gap + 2*d + 0.004, BB = (a,b,c,e) => B(a, b, c, e, fz0, fz1, meshMat, F.g);
+  BB(ua-0.015, ub+0.015, y1, y1+0.03); BB(ua-0.015, ub+0.015, y0-0.03, y0);
+  BB(ua-0.03, ua-0.015, y0-0.03, y1+0.03); BB(ub+0.015, ub+0.03, y0-0.03, y1+0.03);
+  const sh = {F, ua, ub, y0, y1, cell, ang, wire: d, pu0, py0, glowFloor: o.glowFloor ?? 0, sides: (o.edges || 'all') === 'all'};
+  meshSheets.push(sh); return sh;
+}
+// the evening glow behind one sheet: an additive layer on the wall (the strip round the frame, with the mesh's soft shadow
+// lines painted in), the strips themselves, and a soft area light spilling into the room. Called by the 'mesh' element.
+function meshGlow(sh, g){
+  const {ua, ub, y0, y1, cell, ang} = sh, pad = 0.35, PX = 200;
+  const U0 = ua-pad, U1 = ub+pad, Y0 = Math.max(sh.glowFloor, y0-pad), Y1 = Math.min(H, y1+pad);
+  const cw = Math.round((U1-U0)*PX), ch = Math.round((Y1-Y0)*PX), cv = document.createElement('canvas'); cv.width = cw; cv.height = ch;
+  const cx = cv.getContext('2d'), img = cx.createImageData(cw, ch), dd = img.data, ca = Math.cos(ang), sa = Math.sin(ang);
+  const near = (v, step) => { const k = Math.abs(((v % step) + step) % step); return Math.min(k, step-k); };
+  for(let py=0; py<ch; py++){
+    const y = Y1 - (py+0.5)/PX;
+    const iy = 0.95*Math.exp(-Math.abs(y1 - y)/0.55) + 0.75*Math.exp(-Math.abs(y - y0)/0.45);   // top + bottom strips
+    const fy = y > y1 ? Math.exp(-(y-y1)/0.12) : y < y0 ? Math.exp(-(y0-y)/0.1) : 1;
+    for(let px=0; px<cw; px++){
+      const u = U0 + (px+0.5)/PX;
+      const iu = sh.sides ? 0.7*(Math.exp(-Math.abs(u - ua)/0.4) + Math.exp(-Math.abs(ub - u)/0.4)) : 0;   // side strips
+      const fu = u < ua ? Math.exp(-(ua-u)/0.1) : u > ub ? Math.exp(-(u-ub)/0.1) : 1;
+      let i = (iy + iu + 0.16) * fy * fu;
+      if(u > ua && u < ub && y > y0 && y < y1){                    // grazing light: each wire's line pushed away from the nearer strip
+        const shf = y > (y0+y1)/2 ? -0.01 : 0.01, shu = sh.sides ? (u > (ua+ub)/2 ? -0.01 : 0.01) : 0, a = u - sh.pu0 + shu, b = y - sh.py0;
+        const lv = near(a*ca - b*sa, cell), lh = near(a*sa + b*ca + shf, cell);
+        i *= 0.35 + 0.65*Math.min(Math.min(1, lv/sh.wire), Math.min(1, lh/(sh.wire*1.25)));
+      }
+      const k = (py*cw + px)*4, v = Math.min(1, i*0.85);
+      dd[k] = 255*v; dd[k+1] = 196*v; dd[k+2] = 128*v; dd[k+3] = 255;
+    }
+  }
+  cx.putImageData(img, 0, 0);
+  const tex = new THREE.CanvasTexture(cv); tex.encoding = THREE.sRGBEncoding; tex.anisotropy = 4;
+  const glow = new THREE.Mesh(new THREE.PlaneGeometry(U1-U0, Y1-Y0),
+    new THREE.MeshBasicMaterial({map:tex, transparent:true, blending:THREE.AdditiveBlending, depthWrite:false, toneMapped:false}));
+  glow.position.set((U0+U1)/2, (Y0+Y1)/2, 0.002); g.add(glow);
+  [y1+0.012, y0-0.012].forEach(y => B(ua, ub, y-0.004, y+0.004, 0.008, 0.02, ledMat, g, {cast:false}));
+  if(sh.sides) [ua-0.012, ub+0.012].forEach(u => B(u-0.004, u+0.004, y0, y1, 0.008, 0.02, ledMat, g, {cast:false}));
+  const l = new THREE.RectAreaLight('#ffc98a', 1.7, ub-ua, y1-y0);   // emits along its -z: turn it to face the room
+  l.position.set((ua+ub)/2, (y0+y1)/2, 0.03); l.rotation.y = Math.PI; g.add(l);
+}
+// wall-fixed desk top with drawer pedestals; pedestals: [{at:[a, b], joints:[y...], cupboard:true}] (world coords along the wall)
+function workDesk(F, o){
+  const [ua, ub] = [F.u(o.at[0]), F.u(o.at[1])].sort((p, q) => p-q), dp = o.depth, top = o.top, G = 0.0015, NC = {cast:false}, P = F.g;
+  B(ua, ub, top-0.04, top, 0, dp, mat.oak, P); B(ua, ub, top-0.04, top, dp, dp+0.002, mat.oakDark, P, NC);
+  (o.pedestals || []).forEach(pd => {
+    const [a, b] = [F.u(pd.at[0]), F.u(pd.at[1])].sort((p, q) => p-q), fr = dp-0.02;
+    B(a+0.02, b-0.02, 0, 0.08, 0, dp-0.06, mat.black, P);
+    B(a, b, 0.08, top-0.045, 0, fr, mat.oak, P);
+    pd.joints.forEach(y => B(a+0.01, b-0.01, y-G, y+G, fr, fr+0.002, mat.oakDark, P, NC));
+    pd.joints.concat([top-0.045]).forEach((y, i, arr) => { if(y - (i ? arr[i-1] : 0.08) > 0.25) return;      // grip rails on drawers
+      B((a+b)/2-0.12, (a+b)/2+0.12, y-0.035, y-0.025, fr+0.002, fr+0.018, mat.black, P); });
+    if(pd.cupboard) B(b-0.2, b-0.04, 0.36, 0.40, fr+0.002, fr+0.018, mat.black, P);
+  });
+}
+// 57" 32:9 curved screen (1000R, 1.39 m arc) on a centre stand; u = its centre along the wall, z = distance of the screen centre from the wall
+function curvedMonitor(P, u, z, y){
+  const Rm = 1.0, arc = 1.39, hS = 0.40, yS = y + 0.13, n = 18;
+  for(let i=0;i<n;i++){
+    const a0 = -arc/2/Rm + i*arc/Rm/n, a1 = a0 + arc/Rm/n, am = (a0+a1)/2, w = 2*Rm*Math.sin((a1-a0)/2);
+    const g = group(P); g.position.set(u + Rm*Math.sin(am), 0, z + Rm - Rm*Math.cos(am)); g.rotation.y = -am;
+    B(-w/2-0.001, w/2+0.001, yS-0.012, yS+hS+0.012, -0.025, 0, mat.black, g);       // shell
+    B(-w/2, w/2, yS, yS+hS, 0, 0.002, mat.screen, g, {cast:false});                 // panel, faces the room
+  }
+  B(u-0.05, u+0.05, y, yS+0.12, z-0.07, z-0.03, mat.steel, P);                      // neck
+  B(u-0.17, u+0.17, y, y+0.015, z-0.12, z+0.12, mat.steel, P);                      // foot
+}
+// enclosed 3D printer (~39 cm cube): black frame, smoked glass, build plate, gantry and toolhead; filament spool beside it
+function printer3D(P, u, z, y){
+  const ps = 0.39, ph = 0.46, NC = {cast:false};
+  const smoke = M({color:'#2b2b2b', roughness:0.05, transparent:true, opacity:0.45, depthWrite:false});
+  const BX = (a,b,c,e,f,g2,m,opt) => B(u+a, u+b, y+c, y+e, z+f, z+g2, m, P, opt);
+  BX(-ps/2, ps/2, 0, 0.06, -ps/2, ps/2, mat.black); BX(-ps/2, ps/2, ph-0.03, ph, -ps/2, ps/2, mat.black);
+  [[-1,-1],[-1,1],[1,-1],[1,1]].forEach(([a,b]) => BX(a*ps/2-(a>0?0.02:0), a*ps/2+(a<0?0.02:0), 0.06, ph-0.03, b*ps/2-(b>0?0.02:0), b*ps/2+(b<0?0.02:0), mat.black));
+  BX(-ps/2+0.02, ps/2-0.02, 0.06, ph-0.03, ps/2-0.003, ps/2+0.003, smoke, NC);                   // front door
+  [-1,1].forEach(a => BX(a*(ps/2-0.003)-0.003, a*(ps/2-0.003)+0.003, 0.06, ph-0.03, -ps/2+0.02, ps/2-0.02, smoke, NC));
+  BX(-ps/2+0.02, ps/2-0.02, ph-0.003, ph+0.002, -ps/2+0.02, ps/2-0.02, smoke, NC);
+  BX(-ps/2, ps/2, 0.06, ph-0.03, -ps/2, -ps/2+0.02, mat.black);                                  // back panel
+  BX(-0.13, 0.13, 0.14, 0.15, -0.13, 0.13, mat.steel);                                            // build plate
+  BX(-0.012, 0.012, 0.36, 0.38, -0.17, 0.17, mat.steel);                                           // gantry
+  BX(0.02, 0.08, 0.31, 0.39, -0.03, 0.04, mat.white);                                              // toolhead
+  BX(-0.06, 0.04, 0.15, 0.19, -0.05, 0.05, mat.sage);                                              // a print
+  [[mat.black, 0.07], [mat.rugOlive, 0.06]].forEach(([m, h]) => { const c = cyl(0.1, 0.1, h, m, u-ps/2-0.16, y+0.035, z-0.02, P); c.rotation.x = Math.PI/2; });
+}
+// task chair; rot 0 = the sitter faces the wall (local -z)
+function taskChair(P, u, z, rot){
+  const ch = group(P); place(ch, u, z, rot || 0, 0);
+  B(-0.25,0.25,0.44,0.51,-0.24,0.24,mat.leather,ch); B(-0.23,0.23,0.53,1.05,0.2,0.25,mat.leather,ch);
+  B(-0.26,-0.22,0.6,0.64,-0.18,0.15,mat.black,ch); B(0.22,0.26,0.6,0.64,-0.18,0.15,mat.black,ch);
+  cyl(0.03,0.03,0.4,mat.chrome,0,0.22,0,ch);
+  for(let k=0;k<5;k++){ const a = k*2*Math.PI/5; B(-0.015,0.015,0.03,0.06,0,0.3,mat.black,group(ch)).parent.rotation.y = a; }
+  return ch;
+}
+// art for a picture TV in art mode: an abstract in the room's rust / moss / black, on a paper mount
+function artTex(seed = 77){
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 576; const g = c.getContext('2d'), rnd = rng(seed);
+  g.fillStyle = '#e4ded2'; g.fillRect(0, 0, 1024, 576); g.fillStyle = '#cfc5b2'; g.fillRect(70, 60, 884, 456);
+  for(let i=0;i<9000;i++){ g.fillStyle = `rgba(60,50,40,${rnd()*0.07})`; g.fillRect(70+rnd()*884, 60+rnd()*456, 2, 2); }
+  g.fillStyle = '#87482a'; g.fillRect(190, 130, 280, 300);
+  g.fillStyle = '#585d3f'; g.fillRect(420, 220, 190, 240);
+  g.fillStyle = 'rgba(28,26,24,0.93)'; g.beginPath(); g.arc(690, 250, 140, 0, Math.PI*2); g.fill();
+  g.fillStyle = '#c49c55'; g.fillRect(770, 320, 80, 140);
+  g.strokeStyle = '#1e1c1a'; g.lineWidth = 5; g.beginPath(); g.moveTo(130, 462); g.lineTo(900, 462); g.stroke();
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; return t;
+}
+const tvArt = (() => { const t = artTex(); return M({map:t, emissive:'#ffffff', emissiveMap:t, emissiveIntensity:0.12, roughness:0.85}); })();
+// picture TV ("taulutelevisio", 16:9, `inch` diagonal) hung flush on a wall frame F: u, y = its centre; 26 mm deep, thin black frame, art on
+function frameTV(F, u, y, inch = 65){
+  const dg = inch*0.0254, w = dg*16/Math.hypot(16, 9), h = dg*9/Math.hypot(16, 9), fr = 0.018, dz = 0.026;
+  B(u-w/2-fr, u+w/2+fr, y-h/2-fr, y+h/2+fr, 0.003, dz, mat.black, F.g);
+  B(u-w/2, u+w/2, y-h/2, y+h/2, dz, dz+0.002, tvArt, F.g, {cast:false});
+  return {w: w+2*fr, h: h+2*fr};
+}
+// wall-hung (floating) bench on a wall frame F from wall coordinate a to b: oak, n flap fronts with shadow joints
+function floatBench(F, a, b, y, depth, n = 4){
+  const ua = Math.min(F.u(a), F.u(b)), ub = Math.max(F.u(a), F.u(b));
+  B(ua, ub, y[0], y[1], 0, depth, mat.oak, F.g);
+  for(let k=1;k<n;k++){ const u = ua + (ub-ua)*k/n; B(u-0.002, u+0.002, y[0]+0.01, y[1]-0.01, depth, depth+0.002, mat.oakDark, F.g, {cast:false}); }
+  return {ua, ub};
+}
+// low modular corner sofa. Local frame: the back runs along +x from 0 to len, the seat faces +z, the chaise ([w, d]) at the +x end.
+// place it with (x, z, rot) as place(): rot -PI/2 puts the back along +z world, facing west.
+function cornerSofa(P, x, z, rot, o = {}){
+  const len = o.len ?? 3.4, dep = o.depth ?? 1.05, [cw, cd] = o.chaise ?? [1.0, 1.75], m = o.mat ?? mat.sofa, g = place(group(P), x, z, rot);
+  const S = 0.32, C = 0.13, BK = 0.24, BH = 0.72, AW = 0.16, AH = 0.56;
+  B(0.08, len-0.08, 0, 0.05, 0.08, dep-0.08, mat.black, g); B(len-cw+0.08, len-0.08, 0, 0.05, dep-0.1, cd-0.08, mat.black, g);   // recessed plinth
+  B(0, len, 0.05, S, 0, dep, m, g); B(len-cw, len, 0.05, S, dep, cd, m, g);                     // base + chaise base
+  B(0, len, S, BH, 0, BK, m, g); B(0, AW, S, AH, BK, dep, m, g);                                 // back, arm at the open end
+  const a0 = AW+0.006, a1 = len-cw, n = Math.max(1, Math.round((a1-a0)/0.85)), cu = [];
+  for(let i=0;i<n;i++) cu.push([a0 + (a1-a0)*i/n + 0.004, a0 + (a1-a0)*(i+1)/n - 0.004]);
+  cu.forEach(([s0, s1]) => B(s0, s1, S, S+C, BK+0.01, dep-0.008, m, g));
+  B(a1+0.004, len-0.006, S, S+C, BK+0.01, cd-0.008, m, g);                                       // chaise cushion
+  cu.concat([[a1+0.004, len-0.006]]).forEach(([s0, s1]) => {                                     // back cushions, leaning
+    const p = place(group(g), (s0+s1)/2, BK+0.02, 0, S+C); p.rotation.x = -0.14;
+    B(-(s1-s0)/2, (s1-s0)/2, 0, BH-S-C+0.1, 0, 0.17, m, p); });
+  (o.cushions ?? [[a0+0.25, mat.rugOlive, 0.3], [a1-0.25, mat.cognac, -0.25], [len-0.3, mat.throwM, 0.2]]).forEach(([cx, cm, r]) => {
+    const p = place(group(g), cx, BK+0.2, r, S+C); p.rotation.x = -0.3; B(-0.24, 0.24, 0, 0.44, -0.06, 0.06, cm, p); });
   return g;
 }
-const curtains = [];
-{ const w = (CA[1]-CA[0])/2;                       // two panels, one from each end
-  [[CA[0], -Math.PI/2], [CA[1], Math.PI/2]].forEach(([z, r]) => { const g = curtain(w, 0.02, H-0.07, 10); g.position.set(CURT_X, 0, z); g.rotation.y = r; curtains.push(g); }); }
-let curtTarget = 0, curtNow = 0;
-
-/* ---------- Parvi with the office ---------- */
-function slabPiece(x0,x1,z0,z1){ B(x0,x1,UNDER,PF-0.012,z0,z1,mat.steel,parvi); B(x0,x1,PF-0.012,PF,z0,z1,mat.oak,parvi); }
-slabPiece(CAB_X1, STAIR_X0, P0, P1);
-slabPiece(STAIR_X0, W, STAIR_TOP, P1);                         // top landing; the stair comes up through the opening north of it
-function railing(axis, a0, a1, c, g){
-  const h = 1.0, sp = 0.11, n = Math.round((a1-a0)/sp);
-  for(let i=0;i<=n;i++){
-    const a = a0 + (a1-a0)*i/n;
-    if(axis==='x') B(a-0.009,a+0.009,PF,PF+h,c-0.009,c+0.009,mat.steel,g);
-    else B(c-0.009,c+0.009,PF,PF+h,a-0.009,a+0.009,mat.steel,g);
-  }
-  if(axis==='x'){ B(a0,a1,PF+h,PF+h+0.03,c-0.022,c+0.022,mat.steel,g); B(a0,a1,PF,PF+0.05,c-0.012,c+0.012,mat.steel,g); }
-  else { B(c-0.022,c+0.022,PF+h,PF+h+0.03,a0,a1,mat.steel,g); B(c-0.012,c+0.012,PF,PF+0.05,a0,a1,mat.steel,g); }
+// low lounge chair: black steel sled frame, cognac leather seat and back; faces local +z
+function loungeChair(P, x, z, rot){
+  const g = place(group(P), x, z, rot);
+  [-0.37, 0.37].forEach(a => {
+    rod(V(a, 0.012, -0.36), V(a, 0.012, 0.4), 0.012, mat.steel, g); rod(V(a, 0.012, 0.4), V(a, 0.52, 0.3), 0.012, mat.steel, g);
+    rod(V(a, 0.52, 0.3), V(a, 0.52, -0.2), 0.012, mat.steel, g); rod(V(a, 0.012, -0.36), V(a, 0.52, -0.2), 0.012, mat.steel, g); });
+  const st = B(-0.34, 0.34, 0.3, 0.42, -0.3, 0.38, mat.cognac, g); st.rotation.x = -0.08;
+  const bp = place(group(g), 0, -0.3, 0, 0.38); bp.rotation.x = -0.32; B(-0.34, 0.34, 0, 0.58, -0.11, 0, mat.cognac, bp);
+  return g;
 }
-railing('x', CAB_X1, STAIR_X0, P0+0.02, parvi);                 // over the eteinen
-railing('x', CAB_X1, W-0.02, P1-0.02, parvi);                   // over the living room and the bedroom
-railing('z', P0+0.02, STAIR_TOP, STAIR_X0-0.02, parvi);         // beside the stair opening
-const DESK_X = 4.6;
+// low coffee table: oak top on a blackened steel frame with a lower shelf; a book stack and a bowl
+function coffeeTable(P, x0, x1, z0, z1, h = 0.36){
+  B(x0, x1, h-0.04, h, z0, z1, mat.oak, P);
+  [[x0, z0], [x0, z1-0.03], [x1-0.03, z0], [x1-0.03, z1-0.03]].forEach(([x, z]) => B(x+0.02, x+0.05, 0, h-0.04, z+0.02, z+0.05, mat.steel, P));
+  B(x0+0.04, x1-0.04, 0.09, 0.105, z0+0.04, z1-0.04, mat.steel, P);
+  const xc = (x0+x1)/2, zc = (z0+z1)/2;
+  [[0.02, mat.cognac], [0.025, mat.throwM], [0.018, mat.black]].reduce((y, [t, m], i) => { B(xc-0.14+i*0.01, xc+0.1, y, y+t, zc-0.3, zc-0.08+i*0.01, m, P); return y+t; }, h);
+  cyl(0.11, 0.06, 0.07, mat.potDark, xc, h+0.035, zc+0.25, P);
+}
+// soft upholstered block: a box with rounded corners and edges (radius r), for pillowy modular seating
+function softBox(x0, x1, y0, y1, z0, z1, r, m, parent){
+  const w = x1-x0, d = z1-z0, h = y1-y0, b = Math.min(r*0.7, h/2.2, w/2.2, d/2.2), rr = Math.min(r, (w-2*b)/2, (d-2*b)/2) * 0.9;
+  const sw = w-2*b, sd = d-2*b, sh = new THREE.Shape();
+  sh.moveTo(-sw/2+rr, -sd/2); sh.lineTo(sw/2-rr, -sd/2); sh.quadraticCurveTo(sw/2, -sd/2, sw/2, -sd/2+rr);
+  sh.lineTo(sw/2, sd/2-rr); sh.quadraticCurveTo(sw/2, sd/2, sw/2-rr, sd/2); sh.lineTo(-sw/2+rr, sd/2);
+  sh.quadraticCurveTo(-sw/2, sd/2, -sw/2, sd/2-rr); sh.lineTo(-sw/2, -sd/2+rr); sh.quadraticCurveTo(-sw/2, -sd/2, -sw/2+rr, -sd/2);
+  const geo = new THREE.ExtrudeGeometry(sh, {depth:Math.max(0.001, h-2*b), bevelEnabled:true, bevelThickness:b, bevelSize:b, bevelSegments:4, curveSegments:6});
+  geo.rotateX(-Math.PI/2); geo.center();
+  const mesh = new THREE.Mesh(geo, m); mesh.position.set((x0+x1)/2, (y0+y1)/2, (z0+z1)/2);
+  mesh.castShadow = true; mesh.receiveShadow = true; (parent || scene).add(mesh); return mesh;
+}
+// big soft lounge armchair (bouclé): deep low seat, wide rounded arms, a tall back that leans; faces local +z
+function softArmchair(P, x, z, rot, m = mat.boucle){
+  const g = place(group(P), x, z, rot);
+  B(-0.42, 0.42, 0, 0.05, -0.38, 0.38, mat.black, g);                                   // recessed plinth
+  softBox(-0.36, 0.36, 0.05, 0.40, -0.3, 0.47, 0.1, m, g);                              // seat cushion
+  [-1, 1].forEach(k => softBox(k < 0 ? -0.53 : 0.33, k < 0 ? -0.33 : 0.53, 0.05, 0.6, -0.46, 0.45, 0.1, m, g));   // arms
+  const bk = place(group(g), 0, -0.36, 0, 0.05); bk.rotation.x = -0.16;
+  softBox(-0.52, 0.52, 0, 0.86, -0.16, 0.12, 0.12, m, bk);                              // back
+  softBox(-0.3, 0.3, 0.42, 0.72, 0.12, 0.26, 0.08, m, bk);                              // head/lumbar cushion
+  return g;
+}
+// Kave Home "Blok"-style L corner sofa: square-edged upholstered blocks on a recessed plinth, arms as high as the back.
+// Local frame as cornerSofa: the long back runs along +x from 0 to len, seats face +z; the short leg sits at the +x end, reaching
+// `short` along +z with its own back on the +x side. Corduroy ribs run front to back on the seats.
+function blokSofa(P, x, z, rot, o = {}){
+  const L = o.long || 2.9, S = o.short || 2.3, D = o.depth || 0.98, m = o.mat || mat.cord, md = mat.cordDark;
+  const g = place(group(P), x, z, rot), bd = 0.26, aw = 0.2, sy = 0.41, ty = 0.69;
+  const K = (x0, x1, y0, y1, z0, z1, mm, par) => B(x0, x1, y0, y1, z0, z1, mm, par || g);
+  K(0.04, L-0.04, 0, 0.05, 0.04, D-0.06, mat.black); K(L-D+0.04, L-0.04, 0, 0.05, D-0.06, S-0.06, mat.black);   // recessed plinth
+  K(0, L, 0.05, ty, 0, bd, m);                                         // long back block
+  K(L-bd, L, 0.05, ty, bd, S, m);                                      // short back block, along the glass
+  K(0, aw, 0.05, ty, bd, D, m);                                        // arm at the open end of the long leg
+  K(L-D, L-bd, 0.05, ty, S-aw, S, m);                                  // arm at the end of the short leg
+  K(aw, L-bd, 0.05, 0.25, bd, D, md); K(L-D, L-bd, 0.05, 0.25, D, S-aw, md);   // seat bases
+  const seat = (x0, x1, z0, z1) => K(x0+0.004, x1-0.004, 0.25, sy, z0, z1-0.004, m);
+  const xa = aw, xc = L-D, xe = L-bd, n = 2, w = (xc-xa)/n;
+  for(let i=0;i<n;i++) seat(xa+i*w, xa+(i+1)*w, bd, D);              // two long-leg seats
+  seat(xc, xe, bd, D);                                                 // corner seat
+  seat(xc, xe, D, S-aw);                                               // short-leg seat
+  [[xa+0.35, bd+0.1, 0.25], [xe-0.25, bd+0.1, -0.5]].forEach(([cx, cz, a]) => {   // two loose cushions
+    const c = place(group(g), cx, cz, a, sy); c.rotation.x = -0.25; K(-0.22, 0.22, 0, 0.42, -0.07, 0.07, mat.rugOlive, c); });
+  return g;
+}
+/* ================= end of reusable parts ================= */
+
+/* ---------- Workstation on the east concrete wall, south of the bathroom, under a backlit mesh sheet ---------- */
+// 80 cm deep top tight to the concrete. North pedestal: three drawers. South pedestal: two drawers over a cupboard (filament,
+// tools), the 3D printer on the top above it. One 57" curved screen, one task chair. One mesh piece cut from 1500 x 3000 stock (30 mm, 3 mm wire, turned 5°),
+// centred on the desk and between its top and the ceiling; LED strip right round it.
+MESH_P.forEach(m => meshSheet({face:'E', at:m.z, y:m.y, stock:MESH_STOCK, cell:MESH_C, wire:MESH_WIRE, angle:MESH_A, gap:MESH_GAP, glowFloor:DESK_TOP}));
 (function(){
-  const y = PF;
-  // 2 x 1 m desk facing south, touching the railing over the living room; you look over the screen and down to the balcony
-  const xc = DESK_X, dx0 = xc - 1, dx1 = xc + 1, dz1 = P1 - 0.035, dz0 = dz1 - 1;
-  B(dx0,dx1,y+0.71,y+0.74,dz0,dz1,mat.oak,parvi);
-  [[dx0+0.05,dz0+0.05],[dx1-0.05,dz0+0.05],[dx0+0.05,dz1-0.05],[dx1-0.05,dz1-0.05]].forEach(([x,z]) => B(x-0.02,x+0.02,y,y+0.71,z-0.02,z+0.02,mat.steel,parvi));
-  // 49" curved ultra-wide, ~1.2 m wide: three panels angled towards the chair
-  const scr = group(parvi); place(scr, xc, dz1-0.28, Math.PI/2, y+0.74);   // local +x points north, at the chair
-  B(-0.015,0.015,0.2,0.56,-0.3,0.3,mat.screen,scr);
-  [-1,1].forEach(sd => { const g = group(scr); g.position.set(0, 0, sd*0.3); g.rotation.y = sd*0.32;
-    B(-0.015,0.015,0.2,0.56,sd>0?0:-0.31,sd>0?0.31:0,mat.screen,g); });
-  B(-0.02,0.02,0.03,0.2,-0.03,0.03,mat.steel,scr); B(-0.12,0.08,0,0.012,-0.12,0.12,mat.steel,scr);
-  B(xc-0.24,xc+0.24,y+0.74,y+0.755,dz0+0.2,dz0+0.34,mat.black,parvi);              // keyboard
-  const ch = group(parvi); place(ch, xc, dz0-0.3, Math.PI, y);                       // faces south
-  B(-0.24,0.24,0.44,0.5,-0.23,0.23,mat.leather,ch); B(-0.22,0.22,0.5,0.95,0.2,0.24,mat.leather,ch);
-  cyl(0.03,0.03,0.4,mat.chrome,0,0.22,0,ch); cyl(0.26,0.26,0.02,mat.steel,0,0.02,0,ch,5);
-  cyl(0.06,0.07,0.02,mat.steel,dx1-0.15,y+0.75,dz1-0.15,parvi);
-  rod(V(dx1-0.15,y+0.75,dz1-0.15),V(dx1-0.25,y+1.15,dz1-0.25),0.008,mat.steel,parvi);
-  const dl = cyl(0.02,0.07,0.1,mat.steel,dx1-0.3,y+1.12,dz1-0.3,parvi); dl.rotation.x = -0.5;
-  lamps.push({pos:V(dx1-0.3,y+1.0,dz1-0.3), i:0.7, d:3.5});
-  B(dx0-0.2,dx1+0.2,y,y+0.01,dz0-1.0,dz1,mat.rugJute,parvi,{cast:false});
-  // low bookshelf beside the stair opening, facing the desk
-  B(STAIR_X0-0.38, STAIR_X0-0.04, y, y+0.85, P0+0.2, STAIR_TOP-0.1, mat.oak, parvi);
-  for(let z = P0+0.28; z < STAIR_TOP-0.2; z += 0.09) B(STAIR_X0-0.33, STAIR_X0-0.09, y+0.85, y+1.05+((z*13)%3)*0.04, z, z+0.06, cloth[Math.round(z*7)%7], parvi);
-  plant(CAB_X1+0.4, P0+0.4, 0.9, parvi, y);
+  const F = wallFrame('E'), [z0, z1] = DESK_Z, top = DESK_TOP;
+  workDesk(F, {at:DESK_Z, depth:DESK_D, top, pedestals:[{at:[z0, z0+0.6], joints:[0.3, 0.5]}, {at:[z1-0.8, z1], joints:[0.45, 0.58], cupboard:true}]});
+  const u = F.u(MON_Z);
+  curvedMonitor(F.g, u, 0.32, top);
+  B(u-0.23, u+0.23, top, top+0.015, DESK_D-0.58, DESK_D-0.12, mat.leather, F.g);    // desk mat
+  B(u-0.22, u+0.14, top+0.015, top+0.035, DESK_D-0.34, DESK_D-0.2, mat.art, F.g);   // keyboard
+  B(u+0.24, u+0.3, top+0.015, top+0.05, DESK_D-0.32, DESK_D-0.22, mat.art, F.g);    // mouse
+  printer3D(F.g, F.u(z1-0.42), 0.45, top);
+  taskChair(F.g, u, DESK_D + 0.35, 0);
 })();
-
-/* ---------- Living: a 3-seater facing the TV on the oak core ---------- */
-B(3.95,6.45,0,0.012,6.75,9.3,mat.rugOlive,scene,{cast:false});
-function sofa(x, z, rot){
-  const g = group(); place(g, x, z, rot);
-  const L = 2.2, Dp = 0.85;
-  [[-1.02,-0.36],[1.02,-0.36],[-1.02,0.36],[1.02,0.36]].forEach(([x,z]) => B(x-0.025,x+0.025,0,0.18,z-0.025,z+0.025,mat.black,g));
-  B(-L/2,L/2,0.18,0.42,-Dp/2,Dp/2,mat.leather,g);
-  B(-L/2,L/2,0.42,0.8,-Dp/2,-Dp/2+0.2,mat.leather,g);
-  B(-L/2,-L/2+0.14,0.42,0.64,-Dp/2,Dp/2,mat.leather,g);
-  B(L/2-0.14,L/2,0.42,0.64,-Dp/2,Dp/2,mat.leather,g);
-  for(let i=0;i<3;i++){ const w = (L-0.28)/3, x0 = -L/2+0.14+i*w;
-    B(x0+0.01,x0+w-0.01,0.42,0.55,-Dp/2+0.2,Dp/2-0.02,mat.leather2,g);
-    const bc = B(x0+0.02,x0+w-0.02,0.55,0.78,-Dp/2+0.2,-Dp/2+0.34,mat.leather2,g); bc.rotation.x = -0.12; }
-}
-sofa(SOFA_X, SOFA_Z, Math.PI);         // back to the window, faces north
-(function coffee(){
-  const g = group(); place(g, SOFA_X, LIVE_Z, Math.PI/2);
-  B(-0.35,0.35,0.36,0.38,-0.45,0.45,mat.frost,g);
-  [-0.26,0.26].forEach(x => B(x-0.04,x+0.04,0,0.36,-0.33,0.33,mat.oak,g));
-  B(-0.26,0.26,0.08,0.13,-0.03,0.03,mat.oak,g);
-})();
-B(4.3,6.1,0.2,0.6,P1,P1+0.4,mat.oakDark);                         // low TV bench against the core
-B(SOFA_X-0.65,SOFA_X+0.65,1.0,1.75,P1,P1+0.04,mat.screen);
-function ringPendant(x,z,y,r,n){
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(r,0.012,8,72), mat.chrome);
-  ring.rotation.x = Math.PI/2; ring.position.set(x,y,z); scene.add(ring);
-  for(let i=0;i<n;i++){
-    const a = i/n*Math.PI*2, px = x+Math.cos(a)*r, pz = z+Math.sin(a)*r;
-    rod(V(px,y,pz),V(px,y-0.14,pz),0.004,mat.chrome);
-    cyl(0.018,0.03,0.07,mat.chrome,px,y-0.17,pz);
-    cyl(0.012,0.012,0.01,mat.bulb,px,y-0.21,pz);
+/* ---------- Living room: a floating lounge group in the south-west window corner (TV off for now) ---------- */
+if(LIV_TV) LIV_P.forEach(m => meshSheet({face:'W', at:m.z, y:m.y, stock:m.stock, cell:m.cell, wire:m.wire, angle:m.angle, gap:MESH_GAP, glowFloor:TVB_Y[1]}));
+(function(){
+  if(LIV_TV){
+    const F = wallFrame('W');
+    floatBench(F, TVB_Z[0], TVB_Z[1], TVB_Y, TVB_D, 6);
+    frameTV(F, F.u(LIV_ZC), TV_Y, 65);
+    B(F.u(LIV_ZC)-0.2, F.u(LIV_ZC)+0.2, TVB_Y[1], TVB_Y[1]+0.03, 0.12, 0.3, mat.black, F.g);
   }
-  [0,2.1,4.2].forEach(a => rod(V(x+Math.cos(a)*r,y,z+Math.sin(a)*r),V(x+Math.cos(a)*r*0.3,H,z+Math.sin(a)*r*0.3),0.002,mat.steel));
-  lamps.push({pos:V(x,y-0.3,z), i:1.5, d:6});
-}
-ringPendant(SOFA_X, LIVE_Z+0.3, 2.9, 0.7, 10);
+  B(0.3, 3.55, 0, 0.012, 7.05, 11.2, mat.rugDark, scene, {cast:false});                       // big wool rug under the whole group
+  // Blok corner sofa: back to the room, facing the west wall; its short leg along the window
+  blokSofa(scene, BLOK.x, BLOK.z[0], -Math.PI/2, {long:BLOK.z[1]-BLOK.z[0], short:BLOK.short, depth:BLOK.depth});
+  // rectangular coffee table, 120 x 60 x 36: oak top on a black steel frame, a book and a bowl
+  const [tx0, tx1] = CT.x, [tz0, tz1] = CT.z;
+  B(tx0, tx1, 0.33, 0.36, tz0, tz1, mat.oak);
+  [[tx0+0.03, tz0+0.03], [tx1-0.05, tz0+0.03], [tx0+0.03, tz1-0.05], [tx1-0.05, tz1-0.05]].forEach(([a, b]) => B(a, a+0.02, 0, 0.33, b, b+0.02, mat.black));
+  [tz0+0.03, tz1-0.05].forEach(b => B(tx0+0.03, tx1-0.03, 0.29, 0.31, b, b+0.02, mat.black));
+  B(tx0+0.12, tx0+0.34, 0.36, 0.4, tz0+0.15, tz0+0.45, mat.cognac); cyl(0.11, 0.06, 0.07, mat.potDark, (tx0+tx1)/2+0.05, 0.4, tz1-0.3);
+  // black reading lamp in the window corner, its arm reaching over the chaise
+  const lx = 1.25, lz = 11.15, hx = 1.95, hz = 10.45;
+  cyl(0.14, 0.14, 0.02, mat.black, lx, 0.01, lz); rod(V(lx, 0.02, lz), V(lx, 1.6, lz), 0.01, mat.black);
+  rod(V(lx, 1.6, lz), V(hx, 1.65, hz), 0.008, mat.black);
+  cyl(0.06, 0.16, 0.2, mat.black, hx, 1.55, hz); cyl(0.05, 0.05, 0.02, mat.bulb, hx, 1.45, hz);
+  lamps.push({pos:V(hx, 1.35, hz), i:0.6, d:3.5});
+})();
+B(HALL_X+0.1, W-0.1, 0, 0.012, 0.2, 0.95, mat.rugJute, scene, {cast:false});   // runner in the entry
+
+/* ---------- Grey wall closing the bedroom, and the work parvi ---------- */
+B(0, BW[1], 0, H, GW[0], GW[1], mat.wall);
+(function(){
+  const P = parvi, y = PF;
+  // deck: steel frame + oak floor, underside at exactly UNDER
+  const slab = (x0,x1,z0,z1) => { B(x0,x1,UNDER,PF-0.015,z0,z1,mat.steel,P); B(x0,x1,PF-0.015,PF,z0,z1,mat.oak,P); };
+  slab(0, PX1, P0, P1); slab(PX1, STAIR_X[1], P0, STAIR_TOP);
+  B(PX1-0.03, PX1+0.03, 0, UNDER, P1-0.06, P1, mat.steel, P);                    // one post at the free corner
+  // stair: two black plate stringers, open oak treads
+  const ang = Math.atan2(PF, TREADS*RUN + RUN), len = Math.hypot(PF, TREADS*RUN + RUN);
+  [STAIR_X[0]+0.006, STAIR_X[1]-0.006].forEach(x => {
+    const g = group(P); g.position.set(x, 0, P1 + RUN); g.rotation.x = ang;    // climbs towards -z
+    B(-0.006, 0.006, 0, 0.25, -len, 0, mat.steel, g);
+  });
+  for(let i=1;i<=TREADS;i++){ const z = P1 - i*RUN; B(STAIR_X[0]+0.012, STAIR_X[1]-0.012, i*RISE-0.04, i*RISE, z, z+RUN+0.02, mat.oak, P); }
+  // handrail on the hall side: a black bar following the pitch, then the landing railing
+  rod(V(STAIR_X[1]-0.03, 0.95, P1+0.1), V(STAIR_X[1]-0.03, PF+0.95, STAIR_TOP), 0.02, mat.steel, P);
+  [P1+0.1, (P1+STAIR_TOP)/2].forEach(z => { const t = (P1+0.1-z)/(P1+0.1-STAIR_TOP); rod(V(STAIR_X[1]-0.03, t*PF+0.12, z), V(STAIR_X[1]-0.03, t*PF+0.95, z), 0.012, mat.steel, P); });
+  function railing(axis, a0, a1, c){
+    const h = 1.0, n = Math.round((a1-a0)/0.11);
+    for(let i=0;i<=n;i++){ const a = a0 + (a1-a0)*i/n;
+      if(axis==='x') B(a-0.009,a+0.009,y,y+h,c-0.009,c+0.009,mat.steel,P); else B(c-0.009,c+0.009,y,y+h,a-0.009,a+0.009,mat.steel,P); }
+    if(axis==='x'){ B(a0,a1,y+h,y+h+0.03,c-0.022,c+0.022,mat.steel,P); B(a0,a1,y,y+0.05,c-0.012,c+0.012,mat.steel,P); }
+    else { B(c-0.022,c+0.022,y+h,y+h+0.03,a0,a1,mat.steel,P); B(c-0.012,c+0.012,y,y+0.05,a0,a1,mat.steel,P); }
+  }
+  railing('x', 0.02, PX1, P1-0.02);                    // towards the window
+  railing('z', STAIR_TOP+0.02, P1-0.02, PX1+0.02);      // beside the stair
+  railing('z', P0+0.02, STAIR_TOP, STAIR_X[1]-0.02);    // landing, over the hall
+  // the desk: 1.8 x 0.75 m oak top against the south railing, so you sit facing the big window over the living room
+  const dx0 = 0.22, dx1 = 2.02, dz1 = P1 - 0.04, dz0 = dz1 - 0.75, xc = (dx0+dx1)/2;
+  B(dx0,dx1,y+0.71,y+0.74,dz0,dz1,mat.oak,P);
+  [dx0+0.04, dx1-0.08].forEach(x => { B(x,x+0.04,y,y+0.71,dz0+0.04,dz0+0.08,mat.steel,P); B(x,x+0.04,y,y+0.71,dz1-0.08,dz1-0.04,mat.steel,P); B(x,x+0.04,y+0.66,y+0.71,dz0+0.04,dz1-0.04,mat.steel,P); });
+  // 49" curved ultra-wide on a low arm, three panels angled to the chair
+  const scr = group(P); place(scr, xc, dz1-0.22, Math.PI/2, y+0.74);
+  B(-0.015,0.015,0.12,0.48,-0.3,0.3,mat.screen,scr);
+  [-1,1].forEach(sd => { const g = group(scr); g.position.set(0, 0, sd*0.3); g.rotation.y = sd*0.32; B(-0.015,0.015,0.12,0.48,sd>0?0:-0.31,sd>0?0.31:0,mat.screen,g); });
+  B(-0.02,0.02,0.02,0.12,-0.03,0.03,mat.steel,scr); B(-0.12,0.08,0,0.012,-0.12,0.12,mat.steel,scr);
+  B(xc-0.24,xc+0.24,y+0.74,y+0.755,dz0+0.16,dz0+0.3,mat.black,P);
+  const ch = group(P); place(ch, xc, dz0-0.28, Math.PI, y);
+  B(-0.25,0.25,0.44,0.51,-0.24,0.24,mat.leather,ch); B(-0.23,0.23,0.53,1.05,0.2,0.25,mat.leather,ch);
+  cyl(0.03,0.03,0.4,mat.chrome,0,0.22,0,ch);
+  for(let k=0;k<5;k++){ const a = k*2*Math.PI/5; B(-0.015,0.015,0.03,0.06,0,0.3,mat.black,group(ch)).parent.rotation.y = a; }
+  cyl(0.06,0.07,0.02,mat.steel,dx0+0.15,y+0.75,dz1-0.15,P);
+  rod(V(dx0+0.15,y+0.75,dz1-0.15),V(dx0+0.25,y+1.15,dz1-0.25),0.008,mat.steel,P);
+  const dl = cyl(0.02,0.07,0.1,mat.steel,dx0+0.3,y+1.12,dz1-0.3,P); dl.rotation.x = -0.5;
+  lamps.push({pos:V(dx0+0.3,y+1.0,dz1-0.3), i:0.7, d:3.5});
+  B(0.15,PX1-0.1,y,y+0.01,P0+0.15,dz1,mat.rugJute,P,{cast:false});
+})();
+// rolling shelves under the deck: black steel frame, oak shelves, castors; IKEA boxes (SAMLA clear, KUGGIS white) on four levels
+const rollUnits = [];
+(function(){
+  const samla = M({color:'#dfe3e0', roughness:0.3, transparent:true, opacity:0.55}), samlaLid = M({color:'#e9ece9', roughness:0.4, transparent:true, opacity:0.75});
+  const kuggis = M({color:'#ecebe6', roughness:0.6}), drona = M({color:'#2a2a29', roughness:0.9});
+  const {w, castor, lv, bd} = ROLL, L = ROLL.z[1] - ROLL.z[0];
+  const box = (g, x0, x1, y0, h, z0, z1, m, lid) => { B(x0, x1, y0, y0+h-(lid?0.01:0), z0, z1, m, g, {cast:false}); if(lid) B(x0-0.005, x1+0.005, y0+h-0.012, y0+h, z0-0.005, z1+0.005, lid, g, {cast:false}); };
+  ROLL.x.forEach((x0, u) => {
+    const g = group(scene); g.position.set(x0, 0, ROLL.z[0]);
+    // castors
+    [[0.05, 0.08], [w-0.05, 0.08], [0.05, L-0.08], [w-0.05, L-0.08], [0.05, L/2], [w-0.05, L/2]].forEach(([a, b]) => {
+      const c = cyl(0.035, 0.035, 0.025, mat.black, a, 0.035, b, g); c.rotation.z = Math.PI/2; B(a-0.02, a+0.02, 0.07, castor, b-0.03, b+0.03, mat.steel, g); });
+    // frame: 4 corner posts + 2 middle posts, shelves
+    [[0, 0], [w-0.02, 0], [0, L-0.02], [w-0.02, L-0.02], [0, L/2-0.01], [w-0.02, L/2-0.01]].forEach(([a, b]) => B(a, a+0.02, castor, castor+bd+4*(lv+bd), b, b+0.02, mat.steel, g));
+    for(let k=0;k<=4;k++){ const yb = castor + k*(lv+bd); B(0, w, yb, yb+bd, 0, L, mat.oak, g); }
+    B(0.01, w-0.01, castor+bd, castor+bd+4*(lv+bd)-bd, L-0.018, L, mat.oak, g);     // oak front panel with a black pull
+    B(w/2-0.15, w/2+0.15, 1.2, 1.23, L, L+0.035, mat.black, g);
+    // boxes: five 40 cm slots per level, a different mix per unit
+    const plans = [['S45','S22','S45','K','S22'], ['K','K','S11','K','S45'], ['S22','D','S45','S11','K'], ['S45','S45','K','S22','S22']];
+    for(let k=0;k<4;k++){
+      const yb = castor + k*(lv+bd) + bd, row = plans[(k+u)%4];
+      row.forEach((t, j) => { const z0 = 0.03 + j*0.41, z1 = z0 + 0.39;
+        if(t === 'S45') box(g, 0.03, w-0.03, yb, 0.28, z0, z1, samla, samlaLid);
+        else if(t === 'S22'){ box(g, 0.03, 0.31, yb, 0.28, z0, z1, samla, samlaLid); box(g, 0.35, 0.63, yb, 0.28, z0, z1, samla, samlaLid); }
+        else if(t === 'S11'){ box(g, 0.03, 0.31, yb, 0.14, z0, z1, samla, samlaLid); box(g, 0.35, 0.63, yb, 0.14, z0, z1, samla, samlaLid); box(g, 0.03, 0.31, yb+0.15, 0.14, z0, z1, samla, samlaLid); }
+        else if(t === 'K') box(g, 0.04, 0.58, yb, 0.21, z0+0.01, z1-0.01, kuggis);
+        else if(t === 'D'){ box(g, 0.03, 0.31, yb, 0.33, z0, z1, drona); box(g, 0.33, 0.61, yb, 0.33, z0, z1, drona); }
+      });
+    }
+    rollUnits.push(g);
+  });
+})();
+lamps.push({pos:V(1.1, 1.45, 5.3), i:0.25, d:2.5});
+
+/* ---------- Kitchen behind the coat wardrobes: two matt anthracite runs facing each other, nothing at the east end ---------- */
+// North run on the wardrobes' back: hob, worktop, wall units up to the wardrobe top, the fridge-freezer column in the east corner.
+// South run on the bathroom shaft: sink, worktop, wall units, the oven + microwave combi column in the east corner.
+// The east wall between the two columns stays open. The shaft is right behind the sink for water, drain and extract.
+function plinth(x0, x1, z0, z1){ B(x0, x1, 0, 0.08, z0, z1, mat.kitPlinth); }
+(function(){
+  const KT = 0.88, J = (x0,x1,y0,y1,z0,z1) => B(x0,x1,y0,y1,z0,z1,mat.kitJoint,scene,{cast:false});
+  // north run: base, worktop, splashback, wall units
+  plinth(HALL_X, KE, K_Z[0], KN-0.06); B(HALL_X, KE, 0.08, KT, K_Z[0], KN-0.02, mat.kitchen); B(HALL_X-0.01, KE, KT, 0.92, K_Z[0], KN, mat.kitTop);
+  B(HALL_X, KE, 0.92, 1.5, K_Z[0], K_Z[0]+0.02, mat.kitTop);
+  B(HALL_X, KE, 1.5, WARD_TOP, K_Z[0], K_Z[0]+0.36, mat.kitchen);                      // wall units up to the wardrobe top
+  B(4.9, 5.7, 1.12, 1.5, K_Z[0], K_Z[0]+0.3, mat.kitchen);                             // slatted hood box over the hob
+  for(let x = 4.91; x < 5.69; x += 0.045) B(x, x+0.022, 1.12, 1.5, K_Z[0]+0.3, K_Z[0]+0.33, mat.kitchen);
+  B(5.0, 5.6, 0.92, 0.926, K_Z[0]+0.06, K_Z[0]+0.56, mat.hob);                          // induction hob
+  // south run: base, worktop, splashback, wall units to 2.4 m
+  plinth(HALL_X, KE, KS+0.06, K_Z[1]); B(HALL_X, KE, 0.08, KT, KS+0.02, K_Z[1], mat.kitchen); B(HALL_X-0.01, KE, KT, 0.92, KS, K_Z[1], mat.kitTop);
+  B(HALL_X, KE, 0.92, 1.5, K_Z[1]-0.02, K_Z[1], mat.kitTop);
+  B(HALL_X, KE, 1.5, 2.4, K_Z[1]-0.36, K_Z[1], mat.kitchen);
+  B(5.2, 5.8, 0.905, 0.921, KS+0.12, KS+0.5, mat.sink);
+  cyl(0.015,0.015,0.26,mat.chrome,5.5,1.05,K_Z[1]-0.06); rod(V(5.5,1.18,K_Z[1]-0.06),V(5.5,1.18,K_Z[1]-0.24),0.013,mat.chrome);   // tap
+  // the two corner columns, to the wardrobe top
+  plinth(KE, W, K_Z[0], KN-0.06); B(KE, W, 0.08, WARD_TOP, K_Z[0], KN-0.02, mat.kitchen);   // fridge-freezer, integrated
+  plinth(KE, W, KS+0.06, K_Z[1]); B(KE, W, 0.08, WARD_TOP, KS+0.02, K_Z[1], mat.kitchen);   // oven + microwave combi at eye level, cupboards over and under
+  B(KE+0.04, W-0.04, 1.05, 1.5, KS+0.012, KS+0.02, mat.ovenGl);
+  B(KE+0.06, W-0.12, 1.43, 1.47, KS+0.008, KS+0.012, mat.black);                         // its control strip
+  B(KE, W, WARD_TOP, WARD_TOP+0.03, K_Z[0], KN, mat.black); B(KE, W, WARD_TOP, WARD_TOP+0.03, KS, K_Z[1], mat.black);
+  // front joints
+  J(KE-0.002, KE+0.002, 0.1, WARD_TOP-0.01, KN-0.023, KN-0.019); J(KE-0.002, KE+0.002, 0.1, WARD_TOP-0.01, KS+0.016, KS+0.02);
+  J(KE, W, 2.4-0.002, 2.4+0.002, KN-0.023, KN-0.019); J(KE, W, 0.9, 0.904, KN-0.023, KN-0.019);   // fridge | freezer | top cupboard
+  J(KE, W, 2.4-0.002, 2.4+0.002, KS+0.016, KS+0.02); J(KE, W, 0.98, 0.984, KS+0.016, KS+0.02);   // oven column: drawers | combi | cupboard
+  [5.0, 5.6].forEach(x => J(x-0.002, x+0.002, 0.1, KT-0.01, KN-0.023, KN-0.02));
+  [5.2, 5.8].forEach(x => J(x-0.002, x+0.002, 0.1, KT-0.01, KS+0.017, KS+0.02));
+  J(HALL_X, KE, 0.49, 0.495, KN-0.023, KN-0.02); J(HALL_X, KE, 0.49, 0.495, KS+0.017, KS+0.02);
+  [[KN-0.023, KN-0.02], [KS+0.017, KS+0.02]].forEach(([a,b]) => J(BATH_X-0.002, BATH_X+0.002, 0.1, KT-0.01, a, b));   // the 55 cm the runs gained
+  [5.3, 5.85].forEach(x => J(x-0.002, x+0.002, 1.52, WARD_TOP-0.01, K_Z[0]+0.36, K_Z[0]+0.363));
+  J(HALL_X, KE, 2.4-0.002, 2.4+0.002, K_Z[0]+0.36, K_Z[0]+0.363);
+  [5.3, 5.85].forEach(x => J(x-0.002, x+0.002, 1.52, 2.38, K_Z[1]-0.363, K_Z[1]-0.36));
+  lamps.push({pos:V(5.5, 1.3, (KN+KS)/2), i:0.5, d:2.5});
+})();
+// pendant over the kitchen aisle, long, in the 4 m room
+rod(V(5.5,H,(KN+KS)/2),V(5.5,2.35,(KN+KS)/2),0.004,mat.black); B(4.95,6.05,2.3,2.35,(KN+KS)/2-0.05,(KN+KS)/2+0.05,mat.black);
+B(4.97,6.03,2.29,2.3,(KN+KS)/2-0.035,(KN+KS)/2+0.035,mat.bulb); lamps.push({pos:V(5.5,2.1,(KN+KS)/2), i:0.9, d:4});
+
+/* ---------- Bedroom (north-west), as in A21 /9 ---------- */
+B(0.2,BW[0]-0.2,0,0.012,0.75,3.1,mat.rugOlive,scene,{cast:false});
+(function bed(){
+  const g = group(); place(g, BED_C[0], BED_C[1], 0);  // headboard on the north wall under the window, faces south
+  B(-0.95,0.95,0,0.22,-1.05,1.1,mat.oakDark,g);
+  B(-0.9,0.9,0.22,0.48,-1.03,1.05,mat.bedding,g);
+  B(-0.92,0.92,0.48,0.56,-0.35,1.07,mat.bedding,g);
+  B(-0.94,0.94,0.56,0.59,0.55,0.95,mat.throwM,g);
+  [-0.45,0.45].forEach(x => { const p = B(x-0.38,x+0.38,0.48,0.66,-0.98,-0.68,mat.bedding,g); p.rotation.x = -0.25; });
+  B(-1.0,1.0,0.3,0.68,-1.12,-1.06,mat.fabric,g);               // low upholstered headboard, just under the 0.7 m sill
+})();
+[0.03, BW[0]-0.43].forEach(x0 => {                              // nightstands either side, wall-arm reading lamps on the north wall beside the window
+  const x = x0 + 0.2;
+  B(x0,x0+0.4,0.3,0.5,0.02,0.42,mat.oakDark);
+  rod(V(x,1.25,0.02),V(x,1.25,0.25),0.006,mat.steel);
+  cyl(0.03,0.07,0.12,mat.steel,x,1.2,0.27);
+  lamps.push({pos:V(x,1.05,0.3), i:0.45, d:2.5});
+});
+B(0.89, 1.97, 3.18, 3.3, -0.1, -0.02, mat.steel);              // blackout roller blind in the window reveal, rolled up
+const pend = new THREE.Mesh(new THREE.SphereGeometry(0.28,40,24), mat.shade);
+pend.position.set(BED_C[0],2.4,BED_C[1]+0.26); scene.add(pend); rod(V(BED_C[0],2.68,BED_C[1]+0.26),V(BED_C[0],H,BED_C[1]+0.26),0.004,mat.black);
+lamps.push({pos:V(BED_C[0],2.3,BED_C[1]+0.26), i:1.0, d:5});
+
 function plant(x,z,s,parent,y0){
   const g = group(parent); place(g,x,z,0,y0||0);
   cyl(0.2*s,0.16*s,0.38*s,mat.pot,0,0.19*s,0,g);
@@ -717,39 +1109,8 @@ function plant(x,z,s,parent,y0){
   }
   return g;
 }
-plant(6.85, 9.25, 1.1);
-// sheer curtains on the south glazing
-function sheerPanel(x0,x1,z){
-  const w = x1-x0, h = H-0.07;
-  const geo = new THREE.PlaneGeometry(w, h, 60, 1);
-  const p = geo.attributes.position;
-  for(let i=0;i<p.count;i++){ const u = (p.getX(i)+w/2)/w; p.setZ(i, Math.sin(u*7*Math.PI*2)*0.035); }
-  geo.computeVertexNormals();
-  const m = new THREE.Mesh(geo, mat.linen); m.position.set((x0+x1)/2, 0.02+h/2, z); scene.add(m);
-}
-sheerPanel(0.95, 1.9, D-0.08); sheerPanel(5.3, 6.2, D-0.08);
-B(0.95, 6.25, H-0.04, H, D-0.1, D-0.06, mat.steel, ceiling);
+plant(4.35, 0.45, 1.0);   // by the French balcony
 
-/* ---------- Bedroom (south-west, behind the curtain) ---------- */
-B(0.15,2.85,0,0.012,6.45,9.4,mat.rugOlive,scene,{cast:false});
-(function bed(){
-  const g = group(); place(g, BED_C[0], BED_C[1], Math.PI/2);   // headboard on the west wall, faces east
-  B(-0.95,0.95,0,0.22,-1.05,1.1,mat.oakDark,g);
-  B(-0.9,0.9,0.22,0.48,-1.03,1.05,mat.bedding,g);
-  B(-0.92,0.92,0.48,0.56,-0.35,1.07,mat.bedding,g);
-  B(-0.94,0.94,0.56,0.59,0.55,0.95,mat.throwM,g);
-  [-0.45,0.45].forEach(x => { const p = B(x-0.38,x+0.38,0.48,0.66,-0.98,-0.68,mat.bedding,g); p.rotation.x = -0.25; });
-  B(-1.0,1.0,0.3,1.3,-1.12,-1.06,mat.fabric,g);                // upholstered headboard panel
-})();
-[BED_C[1]-1.15, BED_C[1]+1.15].forEach(z => {
-  B(0,0.42,0.3,0.5,z-0.2,z+0.2,mat.oakDark);
-  rod(V(0.02,1.25,z),V(0.25,1.25,z),0.006,mat.steel);
-  cyl(0.03,0.07,0.12,mat.steel,0.27,1.2,z);
-  lamps.push({pos:V(0.3,1.05,z), i:0.45, d:2.5});
-});
-const pend = new THREE.Mesh(new THREE.SphereGeometry(0.28,40,24), mat.shade);
-pend.position.set(1.65,2.4,BED_C[1]); scene.add(pend); rod(V(1.65,2.68,BED_C[1]),V(1.65,H,BED_C[1]),0.004,mat.black);
-lamps.push({pos:V(1.65,2.3,BED_C[1]), i:1.0, d:5});
 /* ---------- Lights ---------- */
 const hemi = new THREE.HemisphereLight('#e4ebee', '#8c8478', 0.62);
 scene.add(hemi);
@@ -778,6 +1139,7 @@ function setEvening(on){
   pts.forEach(o => o.p.intensity = on ? o.i*2.2 : 0);
   mat.bulb.emissiveIntensity = on ? 2.2 : 0;
   mat.screen.emissiveIntensity = on ? 1.2 : 0;
+  tvArt.emissiveIntensity = on ? 0.5 : 0.12;
   mat.glass.color.set(on ? '#2c3b52' : '#cfe2e8'); mat.glass.opacity = on ? 0.55 : 0.16;
   viewerBg();
 }
@@ -785,11 +1147,9 @@ viewerBg();
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', viewerBg);
 new MutationObserver(viewerBg).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
 
-
 /* ---------- Evening, indirect: hidden LED strips as soft area lights, a warm fill standing in for the bounce ---------- */
 THREE.RectAreaLightUniformsLib.init();
 const ledMat = new THREE.MeshBasicMaterial({color:'#ffe2b8'});
-const SOFFIT = [[(CAB_X1+CORR1)/2-0.02, (CAB_X1+CORR1)/2+0.02, P0+0.3, P1-0.3]];   // recessed light line over the passage: [x0, x1, z0, z1]
 // a rectangular LED source facing straight up or down; long side along x or z
 function areaLight(parent, x, y, z, along, len, wid, face, i){
   const l = new THREE.RectAreaLight('#ffcf94', i, along === 'x' ? len : wid, along === 'x' ? wid : len);
@@ -802,51 +1162,34 @@ function element(key, label, on, fill, parents, build){
   build(...gs); indirect[key] = {gs, on, fill, label};
 }
 const NC = {cast:false};
-element('ceiling', 'Ceiling uplight on the parvi railings', true, 0.10, [parvi], g => {
-  B(CAB_X1, W-0.02, PF+1.03, PF+1.036, P1-0.03, P1-0.01, ledMat, g, NC);
-  areaLight(g, (CAB_X1+W)/2, PF+1.04, P1-0.02, 'x', W-CAB_X1-0.02, 0.3, 'up', 10);
-  B(CAB_X1, STAIR_X0, PF+1.03, PF+1.036, P0+0.01, P0+0.03, ledMat, g, NC);
-  areaLight(g, (CAB_X1+STAIR_X0)/2, PF+1.04, P0+0.02, 'x', STAIR_X0-CAB_X1, 0.3, 'up', 8);
+element('ward', 'Uplight on top of the bedroom wardrobes', true, 0.08, [scene], g => {
+  B(0.1, WR_X[1]-0.1, WR_H+0.01, WR_H+0.025, WR_Z[0]+0.05, WR_Z[0]+0.08, ledMat, g, NC);
+  areaLight(g, WR_X[1]/2, WR_H+0.03, (WR_Z[0]+WR_Z[1])/2, 'x', WR_X[1]-0.2, 0.4, 'up', 9);
 });
-element('hall', 'Wardrobe-top uplight in the eteinen', true, 0.04, [scene], g => {
-  WARDS.forEach(([x0, x1]) => {
-    B(x0+0.05, x1-0.05, WARD_TOP+0.03, WARD_TOP+0.045, 0.53, 0.56, ledMat, g, NC);
-    areaLight(g, (x0+x1)/2, WARD_TOP+0.05, 0.35, 'x', x1-x0-0.1, 0.4, 'up', 8);
-  });
+element('hall', 'Uplight on the coat wardrobes + kitchen block', true, 0.05, [scene], g => {
+  B(WE_X[0]+0.05, W-0.05, WARD_TOP+0.03, WARD_TOP+0.045, WE_Z[0]+0.05, WE_Z[0]+0.08, ledMat, g, NC);
+  areaLight(g, (WE_X[0]+W)/2, WARD_TOP+0.05, (WE_Z[0]+KN)/2, 'x', W-WE_X[0]-0.1, 0.8, 'up', 10);
 });
-element('soffit', 'Recessed line over the passage', true, 0.05, [scene], g => {
-  SOFFIT.forEach(([x0, x1, z0, z1]) => {
-    B(x0, x1, UNDER-0.01, UNDER-0.002, z0, z1, ledMat, g, NC);
-    const alongX = x1-x0 > z1-z0;
-    areaLight(g, (x0+x1)/2, UNDER-0.012, (z0+z1)/2, alongX ? 'x' : 'z', alongX ? x1-x0 : z1-z0, 0.1, 'down', 7);
-  });
-});
-element('kitchen', 'Plinth glow under the kitchen', true, 0.02, [scene], g => {
-  B(0.05, CAB_X1-0.05, 0.062, 0.07, TALL_Z0+0.037, TALL_Z0+0.045, ledMat, g, NC);
-  areaLight(g, CAB_X1/2, 0.07, TALL_Z0-0.3, 'x', CAB_X1-0.1, 0.5, 'down', 6);
-  B(0.05, 2.75, 0.088, 0.096, KIT_Z-0.05, KIT_Z-0.042, ledMat, g, NC);
-  areaLight(g, 1.4, 0.07, KIT_Z+0.25, 'x', 2.7, 0.5, 'down', 6);
-});
-element('stair', 'Step lights under each nosing', true, 0.01, [scene], g => {
-  for(let i=0;i<TREADS;i++){ const z0 = STAIR_Z0 + i*RUN, h = (i+1)*RISE; B(STAIR_X0+0.08, W-0.08, h-0.035, h-0.025, z0-0.006, z0, ledMat, g, NC); }
-  [[0, 4], [5, 9]].forEach(([a, b]) => {
-    const z0 = STAIR_Z0 + a*RUN, z1 = STAIR_Z0 + (b+1)*RUN;
-    areaLight(g, STAIR_X0+STAIR_W/2, (b+1)*RISE + 0.1, (z0+z1)/2, 'z', z1-z0, STAIR_W-0.15, 'down', 2.5);
-  });
+element('kitchen', 'Kitchen: under the wall units + plinth glow', true, 0.02, [scene], g => {
+  B(HALL_X+0.05, KE-0.05, 1.492, 1.5, K_Z[0]+0.33, K_Z[0]+0.36, ledMat, g, NC);
+  areaLight(g, (HALL_X+KE)/2, 1.49, K_Z[0]+0.3, 'x', KE-HALL_X-0.1, 0.35, 'down', 9);
+  B(HALL_X+0.05, KE-0.05, 1.492, 1.5, K_Z[1]-0.36, K_Z[1]-0.33, ledMat, g, NC);
+  areaLight(g, (HALL_X+KE)/2, 1.49, K_Z[1]-0.2, 'x', KE-HALL_X-0.1, 0.3, 'down', 8);
+  areaLight(g, (HALL_X+KE)/2, 0.07, (KN+KS)/2, 'x', KE-HALL_X-0.1, KS-KN-0.1, 'down', 4);
 });
 element('bed', 'Glow under the bed and behind the headboard', true, 0.02, [scene], g => {
-  areaLight(g, BED_C[0]+0.025, 0.05, BED_C[1], 'x', 2.0, 1.75, 'down', 6);   // inside the base: the floor round the bed glows
-  B(0.005, 0.055, 1.3, 1.308, BED_C[1]-0.95, BED_C[1]+0.95, ledMat, g, NC);
-  areaLight(g, 0.03, 1.315, BED_C[1], 'z', 1.9, 0.06, 'up', 30);             // washes the west wall above the headboard
+  areaLight(g, BED_C[0], 0.05, BED_C[1], 'x', 1.75, 2.0, 'down', 6);
+  B(BED_C[0]-0.95, BED_C[0]+0.95, 0.68, 0.688, 0.03, 0.07, ledMat, g, NC);
+  areaLight(g, BED_C[0], 0.695, 0.05, 'x', 1.9, 0.06, 'up', 30);
 });
-element('tv', 'Glow behind the TV bench', true, 0.02, [scene], g => {
-  B(4.35, 6.05, 0.6, 0.608, P1+0.005, P1+0.02, ledMat, g, NC);
-  areaLight(g, SOFA_X, 0.615, P1+0.03, 'x', 1.7, 0.05, 'up', 20);             // washes the oak round the screen
+if(LIV_TV) element('tvbench', 'Glow under the floating TV bench', true, 0.01, [scene], g => {
+  B(TVB_D-0.06, TVB_D-0.04, TVB_Y[0]-0.008, TVB_Y[0]-0.002, TVB_Z[0]+0.05, TVB_Z[1]-0.05, ledMat, g, NC);
+  areaLight(g, TVB_D/2, TVB_Y[0]-0.01, (TVB_Z[0]+TVB_Z[1])/2, 'z', TVB_Z[1]-TVB_Z[0]-0.1, TVB_D-0.1, 'down', 5);
 });
-element('graze', 'Grazing light on the east wall', false, 0.02, [scene], g => {
-  B(W-0.16, W-0.08, H-0.012, H, 6.4, 9.4, ledMat, g, NC);
-  areaLight(g, W-0.12, H-0.015, 7.9, 'z', 3.0, 0.08, 'down', 25);
+element('sofa', 'Glow under the sofa', true, 0.01, [scene], g => {
+  areaLight(g, (ISL.x[0]+ISL.x[1])/2, 0.05, (ISL.z[0]+ISL.z[1])/2, 'z', ISL.z[1]-ISL.z[0]-0.25, ISL.x[1]-ISL.x[0]-0.25, 'down', 4);
 });
+element('mesh', LIV_TV ? 'Backlit mesh walls (desk + TV)' : 'Backlit mesh wall over the desk', true, 0.03, meshSheets.map(m => m.F.g), (...gs) => gs.forEach((g, i) => meshGlow(meshSheets[i], g)));
 const hemiDay = {c:hemi.color.clone(), g:hemi.groundColor.clone()}, groundDay = mat.ground.color.clone();
 let indirectOn = false;
 function applyIndirect(){
@@ -873,37 +1216,53 @@ document.getElementById('t-evening').addEventListener('change', e => {
 
 /* ---------- Views ---------- */
 const views = {
-  overview: {p:[13.2, 9.6, 14.6],  t:[3.65, 1.0, 5.0]},
-  entry:    {p:[3.42, 1.6, 0.3],   t:[3.4, 1.3, 7.5]},
-  kitchen:  {p:[3.75, 1.85, 1.25], t:[0.2, 0.9, 1.15]},
-  dining:   {p:[3.2, 1.6, 2.7],    t:[6.6, 1.1, 0.7]},
-  office:   {p:[4.6, 3.7, 3.35],   t:[4.6, 2.4, 8.4]},
-  down:     {p:[3.9, 3.85, 5.8],   t:[1.1, 0.4, 8.1]},
-  living:   {p:[3.4, 1.6, 9.3],    t:[6.0, 1.2, 5.9]},
-  sofa:     {p:[6.9, 1.6, 9.3],    t:[2.5, 1.5, 7.2], curtain:true},
-  bedroom:  {p:[3.7, 1.7, 9.4],    t:[0.3, 0.8, 7.0]},
-  passage:  {p:[3.4, 1.6, 8.6],    t:[3.4, 1.3, 0.0]},
-  storage:  {p:[5.2, 6.4, 0.6],    t:[5.2, 0.4, 4.6], noParvi:true},
-  plan:     {p:[3.65, 17, 4.86],   t:[3.65, 0, 4.85], noParvi:true},
+  overview: {p:[-6.2, 10.5, -5.5], t:[3.45, 1.2, 3.2]},
+  entry:    {p:[6.7, 1.6, 0.6],    t:[3.4, 1.3, 0.9]},
+  kitchen:  {p:[3.5, 1.6, 3.0],    t:[6.6, 1.1, 3.0]},
+  hall:     {p:[4.0, 1.6, 7.6],    t:[4.0, 1.4, 0.0]},
+  doorway:  {p:[4.4, 1.6, 2.9],    t:[0.5, 0.9, 1.4], open:'bed'},
+  bedroom:  {p:[2.45, 1.7, 3.4],   t:[1.2, 0.7, 0.5]},
+  wardrobes:{p:[1.6, 1.5, 0.8],    t:[1.5, 1.6, 3.6], open:'wr'},
+  meshwall: {p:[2.0, 1.6, 10.9],    t:[6.9, 1.4, 9.4], ind:true},
+  parvi:    {p:[3.9, 2.4, 9.6],     t:[1.3, 1.6, 5.2]},
+pdesk:    {p:[1.1, PF+1.2, 4.75],  t:[1.3, PF+0.6, 11.0]},
+roll:     {p:[2.9, 1.3, 8.9],     t:[1.0, 0.6, 5.6], open:'roll'},
+living:   {p:[4.1, 2.0, 6.1],     t:[1.6, 0.4, 9.5]},
+  tvwall:   {p:[3.75, 1.55, 11.1],   t:[0.6, 0.6, 8.0], ind:true},
+  sofa:     {p:[0.15, 1.9, 7.4],     t:[3.0, 0.4, 9.9]},
+  desk:     {p:[3.7, 1.7, 11.1],    t:[6.9, 1.0, 9.3]},
+  plan:     {p:[3.45, 19, 5.75],   t:[3.45, 0, 5.72]},
 };
 let fly = null;
-const tParvi = document.getElementById('t-parvi'), tCurt = document.getElementById('t-curtain');
-let parviUserOff = false;
-function setParvi(on){ parvi.visible = on; tParvi.checked = on; }
+const tBdoor = document.getElementById('t-bdoor'), tWr = document.getElementById('t-wr');
+function setParvi(on){ parvi.visible = on; }
+const tRoll = document.getElementById('t-roll'); let rollTarget = 0, rollNow = 0;
+tRoll.addEventListener('change', () => { rollTarget = tRoll.checked ? 1 : 0; });
 function setView(name){
   const v = views[name]; if(!v) return;
-  if(v.noParvi) setParvi(false); else if(!parviUserOff) setParvi(true);
-  if(v.curtain){ tCurt.checked = true; curtTarget = 1; }
+  if(v.open === 'bed'){ tBdoor.checked = true; bdTarget = 1; }
+  if(v.open === 'wr'){ tWr.checked = true; wrTarget = 1; }
+  if(v.open === 'roll'){ tRoll.checked = true; rollTarget = rollNow = 1; rollUnits[1].position.z = ROLL.z[0] + 1.3; renderer.shadowMap.needsUpdate = true; }
+  if(v.ind && !tInd.checked){ tInd.checked = true; tInd.dispatchEvent(new Event('change')); }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   fly = {p0:camera.position.clone(), t0:controls.target.clone(), p1:V(...v.p), t1:V(...v.t), start:performance.now(), ms: reduce ? 1 : 1100};
   document.querySelectorAll('#views button').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === name ? 'true' : 'false'));
 }
 camera.position.set(...views.overview.p); controls.target.set(...views.overview.t);
-tParvi.addEventListener('change', () => { parviUserOff = !tParvi.checked; setParvi(tParvi.checked); });
-const tSdoor = document.getElementById('t-sdoor'), tWdoor = document.getElementById('t-wdoor');
-tSdoor.addEventListener('change', () => { sdoorTarget = tSdoor.checked ? 1 : 0; });
-tWdoor.addEventListener('change', () => { wdTarget = tWdoor.checked ? 1 : 0; });
-// click a door or the curtain itself to move it (ignored when the pointer was dragged to orbit)
+document.getElementById('t-evening').addEventListener('change', e => setEvening(e.target.checked));
+tBdoor.addEventListener('change', () => { bdTarget = tBdoor.checked ? 1 : 0; });
+tWr.addEventListener('change', () => { wrTarget = tWr.checked ? 1 : 0; });
+document.getElementById('views').addEventListener('click', e => { const b = e.target.closest('button[data-view]'); if(b) setView(b.dataset.view); });
+document.getElementById('plan').addEventListener('click', e => { const z = e.target.closest('[data-view]'); if(z) setView(z.dataset.view); });
+
+// deep links, e.g. ?view=living&indirect=1
+const qs = new URLSearchParams(location.search);
+if(qs.get('wr')){ tWr.checked = true; wrTarget = 1; }
+if(qs.get('indirect')){ tInd.checked = true; tInd.dispatchEvent(new Event('change')); }
+if(views[qs.get('view')]) setView(qs.get('view'));
+if(qs.get('cam')){ const c = qs.get('cam').split(',').map(Number); if(c.length === 6){ camera.position.set(c[0], c[1], c[2]); controls.target.set(c[3], c[4], c[5]); } }
+
+// click a door to open / close it (ignored when the pointer was dragged to orbit); in measure mode, clicks place points
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(); let downAt = null;
 renderer.domElement.addEventListener('pointerdown', e => { downAt = [e.clientX, e.clientY]; });
 renderer.domElement.addEventListener('pointerup', e => {
@@ -911,21 +1270,39 @@ renderer.domElement.addEventListener('pointerup', e => {
   const r = renderer.domElement.getBoundingClientRect();
   ndc.set((e.clientX-r.left)/r.width*2-1, -(e.clientY-r.top)/r.height*2+1);
   ray.setFromCamera(ndc, camera);
-  if(ray.intersectObjects(sdoor.children, false)[0]){ tSdoor.checked = !tSdoor.checked; sdoorTarget = tSdoor.checked ? 1 : 0; return; }
-  if(ray.intersectObjects(wdoor.children, false)[0]){ tWdoor.checked = !tWdoor.checked; wdTarget = tWdoor.checked ? 1 : 0; return; }
-  if(ray.intersectObjects(curtains, true)[0]){ tCurt.checked = !tCurt.checked; curtTarget = tCurt.checked ? 1 : 0; }
+  if(measureOn){ measureClick(); return; }
+  if(ray.intersectObjects(bdoor.children, false)[0]){ tBdoor.checked = !tBdoor.checked; bdTarget = tBdoor.checked ? 1 : 0; }
 });
-document.getElementById('t-evening').addEventListener('change', e => setEvening(e.target.checked));
-tCurt.addEventListener('change', () => { curtTarget = tCurt.checked ? 1 : 0; });
-document.getElementById('views').addEventListener('click', e => { const b = e.target.closest('button[data-view]'); if(b) setView(b.dataset.view); });
-document.getElementById('plan').addEventListener('click', e => { const z = e.target.closest('[data-view]'); if(z) setView(z.dataset.view); });
 
-// deep links, e.g. ?view=living&indirect=1
-const qs = new URLSearchParams(location.search);
-if(qs.get('indirect')){ tInd.checked = true; tInd.dispatchEvent(new Event('change')); }
-if(qs.get('curtain')){ tCurt.checked = true; curtTarget = curtNow = 1; curtains.forEach(g => g.scale.x = 1); }
-if(views[qs.get('view')]) setView(qs.get('view'));
-if(qs.get('cam')){ const c = qs.get('cam').split(',').map(Number); if(c.length === 6){ fly = null; camera.position.set(c[0], c[1], c[2]); controls.target.set(c[3], c[4], c[5]); } }
+/* ---------- Measuring tape: click two surfaces, shows the distance + its x / y / z parts ---------- */
+let measureOn = false, mStart = null;
+const mGroup = new THREE.Group(); scene.add(mGroup);
+const mLabels = document.getElementById('m-labels'), mItems = [];
+const mDot = new THREE.MeshBasicMaterial({color:'#ff3b30', depthTest:false});
+const mLine = new THREE.LineBasicMaterial({color:'#ff3b30', depthTest:false});
+function shown(o){ for(; o; o = o.parent) if(!o.visible) return false; return true; }
+function dot(p){ const m = new THREE.Mesh(new THREE.SphereGeometry(0.025, 12, 8), mDot); m.position.copy(p); m.renderOrder = 999; mGroup.add(m); }
+function measureClick(){
+  const hit = ray.intersectObject(scene, true).find(h => shown(h.object) && !(h.object.parent === mGroup) && h.object.isMesh);
+  if(!hit) return;
+  const p = hit.point.clone(); dot(p);
+  if(!mStart){ mStart = p; return; }
+  const a = mStart, b = p; mStart = null;
+  const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints([a, b]), mLine); ln.renderOrder = 999; mGroup.add(ln);
+  const d = a.distanceTo(b), f = v => Math.abs(v).toFixed(2);
+  const el = document.createElement('div');
+  el.style.cssText = 'position:absolute;transform:translate(-50%,-120%);background:#111d;color:#fff;font:12px/1.35 system-ui,sans-serif;padding:3px 7px;border-radius:4px;white-space:nowrap';
+  el.innerHTML = `<b>${d.toFixed(2)} m</b><br><span style="opacity:.75">x ${f(b.x-a.x)} · z ${f(b.z-a.z)} · height ${f(b.y-a.y)}</span>`;
+  mLabels.appendChild(el); mItems.push({el, mid: a.clone().lerp(b, 0.5)});
+}
+function measureClear(){ mGroup.clear(); mLabels.innerHTML = ''; mItems.length = 0; mStart = null; }
+function measureLabels(){
+  const r = renderer.domElement.getBoundingClientRect();
+  mItems.forEach(({el, mid}) => { const v = mid.clone().project(camera);
+    el.style.display = v.z < 1 ? '' : 'none'; el.style.left = ((v.x+1)/2*r.width)+'px'; el.style.top = ((1-v.y)/2*r.height)+'px'; });
+}
+document.getElementById('t-measure').addEventListener('change', e => { measureOn = e.target.checked; renderer.domElement.style.cursor = measureOn ? 'crosshair' : ''; if(!measureOn) measureClear(); });
+addEventListener('keydown', e => { if(e.key === 'Escape') measureClear(); });
 
 /* ---------- Loop ---------- */
 function resize(){
@@ -941,9 +1318,10 @@ function tick(now){
     controls.target.lerpVectors(fly.t0, fly.t1, e);
     if(k >= 1) fly = null;
   }
-  if(Math.abs(wdNow - wdTarget) > 0.002){ wdNow += (wdTarget - wdNow) * 0.1; wdoor.position.z = -WD_TRAVEL * wdNow; }
-  if(Math.abs(curtNow - curtTarget) > 0.002){ curtNow += (curtTarget - curtNow) * 0.07; curtains.forEach(g => g.scale.x = CURT_PARK + (1 - CURT_PARK) * curtNow); renderer.shadowMap.needsUpdate = true; }
-  if(Math.abs(sdoorNow - sdoorTarget) > 0.002){ sdoorNow += (sdoorTarget - sdoorNow) * 0.1; sdoor.position.x = SD_TRAVEL * sdoorNow; }
+  if(Math.abs(bdNow - bdTarget) > 0.002){ bdNow += (bdTarget - bdNow) * 0.1; bdoor.rotation.y = Math.PI/2 * bdNow; }
+  if(Math.abs(wrNow - wrTarget) > 0.002){ wrNow += (wrTarget - wrNow) * 0.1; wrDoors.forEach(d => d.g.rotation.y = d.sg * 1.75 * wrNow); }
+  if(Math.abs(rollNow - rollTarget) > 0.002){ rollNow += (rollTarget - rollNow) * 0.08; rollUnits[1].position.z = ROLL.z[0] + 1.3*rollNow; renderer.shadowMap.needsUpdate = true; }
+  if(mItems.length) measureLabels();      // labels follow last frame's camera
   if(renderer.xr.isPresenting){ xrFrame(); renderer.render(scene, camera); return; }
   controls.update();
   const c = camera.position;
@@ -982,7 +1360,7 @@ function snapTurn(a){
   rig.position.sub(head).applyAxisAngle(UP, a).add(head); rig.rotation.y += a;
 }
 const heading = () => { const d = new THREE.Vector3(); camera.getWorldDirection(d); return Math.atan2(-d.x, -d.z); };
-const UPSTAIRS = V(DESK_X, PF, 4.05), DOWNSTAIRS = V(4.6, 0, 9.2);
+const UPSTAIRS = V(1.1, PF, 5.0), DOWNSTAIRS = V(3.6, 0, 7.4);
 function jumpLevel(){
   const up = rig.position.y < PF/2;
   teleport(up ? UPSTAIRS : DOWNSTAIRS);
