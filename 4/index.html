@@ -138,6 +138,7 @@ a{color:var(--oak)}
 <button type="button" id="v-parvi" data-view="parvi">Work parvi</button>
 <button type="button" id="v-pdesk" data-view="pdesk">At the parvi desk</button>
 <button type="button" id="v-roll" data-view="roll">Rolling shelves</button>
+<button type="button" id="v-sdoor" data-view="sdoor">Shelf doors open</button>
 <button type="button" id="v-living" data-view="living">Living room (empty)</button>
 
 
@@ -146,7 +147,7 @@ a{color:var(--oak)}
       <div class="toggles">
         <label><input type="checkbox" id="t-bdoor"> Open bedroom door</label>
         <label><input type="checkbox" id="t-wr"> Open the wardrobes</label>
-<label><input type="checkbox" id="t-sdoor"> Open the side doors</label>
+<label><input type="checkbox" id="t-sdoor"> Open the shelf doors</label>
 <label><input type="checkbox" id="t-roll"> Roll a shelf out</label>
         <label><input type="checkbox" id="t-measure"> Measure: click two points</label>
         <label><input type="checkbox" id="t-evening"> Evening light</label>
@@ -182,7 +183,7 @@ a{color:var(--oak)}
         
         <li>The parvi deck is 2.25 × 2.4 m, plus an 85 cm deep strip along the grey wall that runs over the top of the stair, so you step off the last tread straight ahead onto a full-width floor. It is steel with an oak floor, 15 cm thick. Its underside is at exactly 1.60 m and its floor at 1.75 m, so there is 2.25 m of headroom above it: you can stand up on it. Under the 1.6 m limit, the space below the deck doesn't count as floor area, while the deck itself does, so the total stays about the same. Check this reading with the housing company and the building inspection before building; it differs from the usual rule of at most 1.6 m above the deck.</li>
 <li>The stair is against the west wall, 70 cm wide. It has 9 risers of 19.4 cm and 8 oak treads with a 22 cm going (about 41°) on black plate stringers, with a handrail on the wall. Its first tread stands 21 cm south of the deck, and it climbs north under the open ceiling to the strip along the grey wall. The deck's east edge stays on the hall line with a railing, so the hall below is fully open.</li>
-<li>The rolling shelves: three units, each 66 cm wide, 2.10 m long and 1.56 m high on 10 cm locking castors, with 4 cm clear under the deck. Each has four levels with 34 cm clear height and an inner width of 62 cm. A level takes five boxes in a row: SAMLA 45 l (57 × 39 × 28), KUGGIS 37 × 54 × 21, two SAMLA 22 l or 11 l side by side (39 × 28), or DRÖNA. That is up to 20 large or 40 small boxes per unit. On the hall side, two pairs of oak folding doors close the space between the corner posts and fold flat into the hall. With them open, you reach the nearest unit's boxes directly. The 2.10 m length is set so that a whole unit rolls out sideways into the 1.25 m hall between the posts (2.28 m clear) and lies along it, so you reach the boxes from both sides. Once it's out, the next one can follow. The units can also roll out south into the living room, which takes 2.1 m of free floor. The deck stands on four steel posts, so the grey wall carries no load. On the deck, a 95 cm oak chest of four drawers stands against the grey wall, east of where the stair arrives.</li>
+<li>The rolling shelves: three units, each 66 cm wide, 2.10 m long and 1.56 m high on 10 cm locking castors, with 4 cm clear under the deck. Each has four levels with 34 cm clear height and an inner width of 62 cm. A level takes five boxes in a row: SAMLA 45 l (57 × 39 × 28), KUGGIS 37 × 54 × 21, two SAMLA 22 l or 11 l side by side (39 × 28), or DRÖNA. That is up to 20 large or 40 small boxes per unit. The hall-side unit carries its own doors: two pairs of 52 cm oak leaves on its east side, the full height of the unit, so the boxes are hidden from the hall and the doors roll out with it. Open them and you reach its boxes straight from the hall, with nothing to roll. A leaf swings 52 cm into the 1.25 m hall. The 2.10 m length is set so that a whole unit rolls out sideways into the 1.25 m hall between the posts (2.28 m clear) and lies along it, so you reach the boxes from both sides. Once it's out, the next one can follow. The units can also roll out south into the living room, which takes 2.1 m of free floor. The deck stands on four steel posts, so the grey wall carries no load. On the deck, a 95 cm oak chest of four drawers stands against the grey wall, east of where the stair arrives.</li>
 
         <li>The entry is 1.15 m wide. The front door opens outwards, so the full width stays clear.</li>
         <li>Dimensions come from A33's 1:100 sales plan, good to about 10 cm.</li>
@@ -257,8 +258,7 @@ const STAIR_TOP = P0 + 0.85;                       // 5.05: a full-width strip o
 const STAIR_BOT = STAIR_TOP + TREADS*RUN;          // 6.81: the first tread stands just south of the deck
 const PX0 = STAIR_X[1], PX1 = BW[1];               // main deck from the stair to the hall line
 // rolling shelves under the deck: 3 units, 66 cm wide, 2.10 m long, pull out south; 4 levels of 34 cm clear for IKEA boxes
-const ROLL = {x:[0.76, 1.46, 2.16], w:0.66, z:[P0+0.12, P0+0.12+2.1], castor:0.1, lv:0.34, bd:0.02};   // 2.10 m: rolls out sideways between the posts (2.28 m)
-const SD = {x:PX1-0.03, z:[P0+0.06, P1-0.06]};   // folding side doors on the hall side, between the corner posts                              // rectangular coffee table, 120 x 60, in the L
+const ROLL = {x:[0.76, 1.46, 2.16], w:0.66, z:[P0+0.12, P0+0.12+2.1], castor:0.1, lv:0.34, bd:0.02};   // 2.10 m: rolls out sideways between the posts (2.28 m)                              // rectangular coffee table, 120 x 60, in the L
 
 /* ---------- Plan (SVG) ---------- */
 function planSVG(){
@@ -313,7 +313,7 @@ function planSVG(){
   if(LOUNGE) R(CT.x[0],CT.z[0],CT.x[1],CT.z[1],'plan-thin');
   R(0,GW[0],BW[1],GW[1],'plan-wall');
   ROLL.x.forEach(x => R(x,ROLL.z[0],x+ROLL.w,ROLL.z[1],'plan-thin')); L(PX1+0.05,(P0+P1)/2,PX1+0.5,(P0+P1)/2,'plan-thin');
-  R(SD.x-0.01,SD.z[0],SD.x+0.01,SD.z[1],'plan-fix'); R(PX1-1.0,P0+0.02,PX1-0.05,P0+0.47,'plan-fix');
+  R(ROLL.x[2]+ROLL.w,ROLL.z[0],ROLL.x[2]+ROLL.w+0.02,ROLL.z[1],'plan-fix'); R(PX1-1.0,P0+0.02,PX1-0.05,P0+0.47,'plan-fix');
   for(let i=0;i<=TREADS;i++){ const z = STAIR_BOT - i*RUN; L(STAIR_X[0],z,STAIR_X[1],z,'plan-thin'); }
   s.push(`<path d="M0 ${P0} H${PX1} V${P1} H${PX0} V${STAIR_TOP} H0 Z" class="plan-parvi"/>`);
   Tx((PX0+PX1)/2,P1-0.35,'work parvi','plan-ts'); Tx((PX0+PX1)/2,P1-0.15,'desk ↓ window','plan-ts'); Tx((STAIR_X[0]+STAIR_X[1])/2,STAIR_BOT+0.22,'stair','plan-ts');
@@ -1023,22 +1023,20 @@ const rollUnits = [];
         else if(t === 'D'){ box(g, 0.03, 0.31, yb, 0.33, z0, z1, drona); box(g, 0.33, 0.61, yb, 0.33, z0, z1, drona); }
       });
     }
+    if(u === 2){   // the hall-side unit carries its own doors: two pairs of 52 cm oak leaves on its east side, so they roll out with it
+      const lw = L/4 - 0.006, h0 = castor + 0.005, h1 = castor + bd + 4*(lv+bd) - 0.005;
+      g.doors = [];
+      [[0, 1], [L/2, -1], [L/2, 1], [L, -1]].forEach(([zh, d]) => {
+        const leaf = group(g); leaf.position.set(w + 0.022, 0, zh);
+        B(-0.02, 0, h0, h1, d>0?0.003:-0.003-lw, d>0?0.003+lw:-0.003, mat.oak, leaf);
+        B(0, 0.015, 0.75, 0.95, d>0?lw-0.05:-lw+0.03, d>0?lw-0.03:-lw+0.05, mat.black, leaf);   // grip at the meeting edge
+        g.doors.push({leaf, d});
+      });
+    }
     rollUnits.push(g);
   });
 })();
-// folding side doors on the hall side: two pairs of 57 cm oak leaves, each pair hinged on a corner post, folding flat against it into the hall
-const sideDoors = [];
-(function(){
-  const h0 = 0.015, h1 = UNDER - 0.015, t = 0.02, lw = (SD.z[1]-SD.z[0])/4 - 0.004;
-  [[SD.z[0], 1], [SD.z[1], -1]].forEach(([zh, d]) => {
-    const outer = group(scene); outer.position.set(PX1, 0, zh);            // hinge on the post, outer face on the hall line
-    B(-t, 0, h0, h1, d>0?0.002:-0.002-lw, d>0?0.002+lw:-0.002, mat.oak, outer);
-    const inner = group(outer); inner.position.set(0, 0, d*(lw+0.004));    // second leaf, hinged to the first
-    B(-t, 0, h0, h1, d>0?0:-lw, d>0?lw:0, mat.oak, inner);
-    B(0, 0.015, 0.7, 0.9, d>0?lw-0.05:-lw+0.03, d>0?lw-0.03:-lw+0.05, mat.black, inner);   // grip on the free edge
-    sideDoors.push({outer, inner, d});
-  });
-})();
+
 lamps.push({pos:V(1.8, 1.45, 5.4), i:0.25, d:2.5});
 
 /* ---------- Kitchen behind the coat wardrobes: two matt anthracite runs facing each other, nothing at the east end ---------- */
@@ -1238,6 +1236,7 @@ const views = {
   parvi:    {p:[3.3, 2.4, 9.8],     t:[1.2, 1.5, 5.3]},
 pdesk:    {p:[1.8, PF+1.2, 4.9],   t:[1.8, PF+0.6, 11.0]},
 roll:     {p:[4.0, 1.5, 8.6],     t:[2.6, 0.7, 5.2], open:'roll'},
+sdoor:    {p:[4.05, 1.5, 7.9],    t:[2.4, 0.7, 4.9], open:'sdoor'},
 living:   {p:[5.6, 1.9, 11.0],    t:[1.4, 1.0, 5.6]},
   tvwall:   {p:[3.75, 1.55, 11.1],   t:[0.6, 0.6, 8.0], ind:true},
   sofa:     {p:[0.15, 1.9, 7.4],     t:[3.0, 0.4, 9.9]},
@@ -1248,15 +1247,16 @@ let fly = null;
 const tBdoor = document.getElementById('t-bdoor'), tWr = document.getElementById('t-wr');
 function setParvi(on){ parvi.visible = on; }
 const tRoll = document.getElementById('t-roll'), tSdoor = document.getElementById('t-sdoor'); let rollTarget = 0, rollNow = 0, sdTarget = 0, sdNow = 0;
-function setSd(v){ sdNow = v; sideDoors.forEach(o => { o.outer.rotation.y = o.d * Math.PI/2 * v; o.inner.rotation.y = -o.d * Math.PI * 0.97 * v; }); renderer.shadowMap.needsUpdate = true; }
+function setSd(v){ sdNow = v; rollUnits[2].doors.forEach(o => { o.leaf.rotation.y = o.d * Math.PI/2 * v; }); renderer.shadowMap.needsUpdate = true; }
 function setRoll(v){ rollNow = v; rollUnits[2].position.x = ROLL.x[2] + 0.85*v; renderer.shadowMap.needsUpdate = true; }
-tSdoor.addEventListener('change', () => { sdTarget = tSdoor.checked ? 1 : 0; if(!sdTarget){ tRoll.checked = false; rollTarget = 0; } });
-tRoll.addEventListener('change', () => { rollTarget = tRoll.checked ? 1 : 0; if(rollTarget){ tSdoor.checked = true; sdTarget = 1; } });
+tSdoor.addEventListener('change', () => { sdTarget = tSdoor.checked ? 1 : 0; if(sdTarget){ tRoll.checked = false; rollTarget = 0; } });
+tRoll.addEventListener('change', () => { rollTarget = tRoll.checked ? 1 : 0; if(rollTarget){ tSdoor.checked = false; sdTarget = 0; } });
 function setView(name){
   const v = views[name]; if(!v) return;
   if(v.open === 'bed'){ tBdoor.checked = true; bdTarget = 1; }
   if(v.open === 'wr'){ tWr.checked = true; wrTarget = 1; }
-  if(v.open === 'roll'){ tRoll.checked = tSdoor.checked = true; rollTarget = sdTarget = 1; setSd(1); setRoll(1); }
+  if(v.open === 'roll'){ tRoll.checked = true; tSdoor.checked = false; rollTarget = 1; sdTarget = 0; setSd(0); setRoll(1); }
+  if(v.open === 'sdoor'){ tSdoor.checked = true; tRoll.checked = false; sdTarget = 1; rollTarget = 0; setRoll(0); setSd(1); }
   if(v.ind && !tInd.checked){ tInd.checked = true; tInd.dispatchEvent(new Event('change')); }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   fly = {p0:camera.position.clone(), t0:controls.target.clone(), p1:V(...v.p), t1:V(...v.t), start:performance.now(), ms: reduce ? 1 : 1100};
@@ -1335,7 +1335,7 @@ function tick(now){
   if(Math.abs(bdNow - bdTarget) > 0.002){ bdNow += (bdTarget - bdNow) * 0.1; bdoor.rotation.y = Math.PI/2 * bdNow; }
   if(Math.abs(wrNow - wrTarget) > 0.002){ wrNow += (wrTarget - wrNow) * 0.1; wrDoors.forEach(d => d.g.rotation.y = d.sg * 1.75 * wrNow); }
   if(Math.abs(sdNow - sdTarget) > 0.002) setSd(sdNow + (sdTarget - sdNow) * 0.1);
-  if(Math.abs(rollNow - rollTarget) > 0.002 && sdNow > 0.9) setRoll(rollNow + (rollTarget - rollNow) * 0.08);
+  if(Math.abs(rollNow - rollTarget) > 0.002 && sdNow < 0.1) setRoll(rollNow + (rollTarget - rollNow) * 0.08);
   if(mItems.length) measureLabels();      // labels follow last frame's camera
   if(renderer.xr.isPresenting){ xrFrame(); renderer.render(scene, camera); return; }
   controls.update();
