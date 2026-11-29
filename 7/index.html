@@ -107,7 +107,7 @@ a{color:var(--oak)}
   <div class="viewer" id="viewer">
     <div class="loading" id="loading">Building the model…</div>
     <button type="button" class="vrbtn" id="vrbtn" disabled>Checking for VR…</button>
-    <div class="hint">VR: point at any floor, step, bed or sofa and pull the trigger to teleport · A/X jumps to the desk and back · thumbstick left/right to turn</div>
+    <div class="hint">VR: point at any floor, step, bed or sofa and pull the trigger to teleport · point at the bedroom door and pull the trigger to open or close it · A/X jumps to the desk and back · thumbstick left/right to turn</div>
     <div id="m-labels" style="position:absolute;inset:0;pointer-events:none;overflow:hidden"></div>
   </div>
 
@@ -115,9 +115,9 @@ a{color:var(--oak)}
     <header>
       <div class="eyebrow">Vanha talvitie 31 A33 · 6th floor · version 17 · version 14 with the kitchen and the study swapped</div>
       <h1>Artus A33 Study Behind Coats</h1>
-      <p class="lede">A new start. Step in from the front door and the coat wardrobes are straight away on your left: one dark-wood block, out to the same front line as new cabinets on the bathroom wall. Behind them, open to a hall by the French balcony, is the study: the workstation under one backlit mesh sheet on the east wall, out of sight of the living room. The bedroom takes the north-west corner the way A21 /9 does it: a concrete wall with a hidden flush door, the bed's headboard on the outer wall, and tall wardrobes as its south wall. The lounge sits in the south-west window corner: a green corduroy Blok-style L corner sofa (290 × 230 cm) floating on a big rug, facing the west wall with its short leg along the window, and a rectangular oak table in the L. The TV is left out for now. The kitchen takes the south-east corner by the window as a U, like A21 /10: one graphite wall on the east wall with the sink, the hob and the fridge-freezer in the window corner, the worktop turning along the bathroom's shaft, and a peninsula running south from it, flush with the coat cabinets, with two bar stools tucked under its grey stone top on the living side. No dining table. No parvi; 4 m everywhere.</p>
+      <p class="lede">A new start. Step in from the front door and the coat wardrobes are straight away on your left: one dark-wood block, out to the same front line as new cabinets on the bathroom wall. Behind them, open to a hall by the French balcony, is the study: the workstation on the east wall, out of sight of the living room. The bedroom takes the north-west corner the way A21 /9 does it: a concrete wall with a hidden flush door, the bed's headboard on the outer wall, and tall wardrobes as its south wall. The lounge sits in the south-west window corner: a green corduroy Blok-style L corner sofa (290 × 230 cm) floating on a big rug, facing the west wall with its short leg along the window, and a rectangular oak table in the L. The TV is left out for now. The kitchen takes the south-east corner by the window as a U, like A21 /10: one graphite wall on the east wall with the sink, the hob and the fridge-freezer in the window corner, the worktop turning along the bathroom's shaft, and a peninsula running south from it, flush with the coat cabinets, with two bar stools tucked under its grey stone top on the living side. No dining table. No parvi; 4 m everywhere.</p>
       <div class="stats">
-        <div class="stat"><b>~10 m²</b><span>bedroom</span></div>
+        <div class="stat"><b>~13 m²</b><span>bedroom</span></div>
         <div class="stat"><b>2.7 m</b><span>coat wardrobes</span></div>
         <div class="stat"><b>2</b><span>bar seats at the peninsula</span></div>
       </div>
@@ -134,7 +134,7 @@ a{color:var(--oak)}
         <button type="button" id="v-doorway" data-view="doorway">Hall → bedroom</button>
         <button type="button" id="v-bedroom" data-view="bedroom">Bedroom</button>
         <button type="button" id="v-wardrobes" data-view="wardrobes">Bedroom wardrobes</button>
-        <button type="button" id="v-meshwall" data-view="meshwall">Mesh wall, evening</button>
+        <button type="button" id="v-meshwall" data-view="meshwall">Study desk, evening</button>
         <button type="button" id="v-desk" data-view="desk">Study</button>
 <button type="button" id="v-living" data-view="living">Lounge corner</button>
 <button type="button" id="v-tvwall" data-view="tvwall">Lounge, evening</button>
@@ -161,9 +161,9 @@ a{color:var(--oak)}
       <h2>Spaces</h2>
       <table>
         <tr><td><span class="sw" style="background:var(--zone-core)"></span>Entry + coat wardrobes<small>You come in through the east wall, by the north-east window. Straight away on the left is a 2.7 m run of dark-wood wardrobes, out to the same front line as the cabinets on the bathroom wall: 60 cm deep, 3.42 m tall to just under the duct, five doors with black bar pulls, and ladder-height top cupboards above 2.4 m. The entry between them and the window wall is 1.15 m wide, the front door's width.</small></td><td class="n">≈ 2.5 m²</td></tr>
-        <tr><td><span class="sw" style="background:var(--zone-live)"></span>Study<small>Behind the coat wardrobes, between their back and the bathroom's north shaft, about 2.7 × 2.55 m and open to the hall. The 2.45 m desk is on the east wall, 80 cm deep and tight to the concrete, with drawers at the north end and a cupboard under the 3D printer at the south end; one 57" curved screen and one task chair. Over it, one backlit black mesh piece from the same 1500 × 3000 stock. You sit with your back to the hall, and nothing of the desk is visible from the living room or the kitchen.</small></td><td class="n">≈ 6.5 m²</td></tr></tr>
+        <tr><td><span class="sw" style="background:var(--zone-live)"></span>Study<small>Behind the coat wardrobes, between their back and the bathroom's north shaft, about 2.7 × 2.55 m and open to the hall. The 2.45 m desk is on the east wall, 80 cm deep and tight to the concrete, with drawers at the north end and a cupboard under the 3D printer at the south end; one 57" curved screen and one task chair. You sit with your back to the hall, and nothing of the desk is visible from the living room or the kitchen.</small></td><td class="n">≈ 6.5 m²</td></tr></tr>
         <tr><td><span class="sw" style="background:var(--zone-core)"></span>Hall<small>1.25 m wide, centred on the French balcony: 15 cm of wall either side of the glass, the bedroom wall on the west and the line of the kitchen and cabinets on the east. Full height. It leads south past the bathroom door, which sits in a 55 cm niche between two blocks of dark-wood cabinets on the bathroom wall: three doors north of it, two south. The south block runs on to the grey shaft's face, and the 95 cm gap between it and the shaft, south of the bathroom, is open shelving to the living area.</small></td><td class="n">≈ 5 m²</td></tr>
-        <tr><td><span class="sw" style="background:var(--zone-bed)"></span>Bedroom<small>As in A21 /9, mirrored. The north-west corner with the west window, 2.83 × 3.5 m. The 180 × 200 bed has its low headboard against the north window, kept under the 0.7 m sill, with 40 cm nightstands either side. That leaves 1.26 m between the foot and the wardrobes, so all six doors open freely. A concrete wall separates it from the hall, set 15 cm back from the French balcony's glass so it doesn't start right at the window, with a flush concrete door that opens into the room, hinged at its south end, so open it folds back over the wardrobes. Its south wall is six oak wardrobe doors, 3.4 m tall: long hanging, a double rail, and shelves over drawers. All six doors open into the bedroom; the open bedroom door covers the east two, which is fine. The hall between the bedroom wall and the kitchen is 1.8 m wide.</small></td><td class="n">≈ 10 m²</td></tr>
+        <tr><td><span class="sw" style="background:var(--zone-bed)"></span>Bedroom<small>As in A21 /9, mirrored. The north-west corner with the west window, 2.83 × 4.5 m, a metre longer than before. The 180 × 200 bed has its low headboard against the north window, kept under the 0.7 m sill, with 40 cm nightstands either side. That leaves 2.26 m between the foot and the wardrobes, so all six doors open freely. A concrete wall separates it from the hall, set 15 cm back from the French balcony's glass so it doesn't start right at the window, with a flush concrete door that opens into the room, hinged at its south end, so open it folds back over the wardrobes. Its south wall is six oak wardrobe doors, 3.4 m tall: long hanging, a double rail, and shelves over drawers. All six doors open into the bedroom; the open bedroom door covers the east two, which is fine. The hall between the bedroom wall and the kitchen is 1.8 m wide.</small></td><td class="n">≈ 13 m²</td></tr>
         <tr><td><span class="sw" style="background:var(--zone-live)"></span>Living<small>About 6.9 × 7.3 m round the bathroom, from the bedroom wardrobes to the balcony glass: a floating lounge group in the south-west window corner, open floor north of it, the kitchen in the south-east corner.</small></td><td class="n">≈ 34 m²</td></tr>
         <tr><td><span class="sw" style="background:var(--zone-kit)"></span>Kitchen + bar seats<small>A U in the south-east corner, as in A21 /10. The east wall is one composed graphite wall: the sink, 73 cm of worktop, the induction hob with the oven-microwave combi under it, a slatted box over the hob hiding the extractor, upper cabinets bridging the run up to the 3.42 m top of the oak cabinets, and the integrated fridge-freezer column into the window corner. The worktop turns the corner along the bathroom's shaft with the dishwasher and a corner carousel, under one lit oak shelf. From there a peninsula of 62 cm base units runs south; its top overhangs 30 cm on the living side, out to the coat cabinets' front line, with an oak back and end panel, and two black leather bar stools tuck under it, facing the kitchen. Sink and hob are on the same wall with worktop between them. Honed mid-grey stone worktop and splashback, stainless sink.</small></td><td class="n">≈ 10 m²</td></tr></tr>
       </table>
@@ -206,7 +206,7 @@ const BALC = [3.1, 4.05];                         // French balcony glass in the
 const HALL_X = BALC[1] + (BALC[0] - BW[1]);       // front line of the cabinets on the bathroom wall, the coat wardrobes and the kitchen: the hall sits symmetric on the French balcony
 const BC_N = [SH_N[2], BDOOR[0]-0.06], BC_S = [BDOOR[1]+0.06, SH_S[1]];   // bathroom-wall cabinets either side of its door; the south ones run on to the shaft's south face
 const BEDDOOR = [2.5, 3.4];                       // flush bedroom door in that wall (z extent)
-const WR_X = [0, BW[0]], WR_Z = [3.5, 4.1], WR_H = 3.4, WR_N = 6;   // tall wardrobes: the bedroom's south wall (as in A21 /9)
+const WR_X = [0, BW[0]], WR_Z = [4.5, 5.1], WR_H = 3.4, WR_N = 6;   // tall wardrobes: the bedroom's south wall (as in A21 /9)
 const BED_C = [BW[0]/2, 1.14];                    // headboard on the north wall under the window (sill 0.7 m), bed runs south; 1.26 m to the wardrobes
 const WARD_TOP = 3.42;                            // 13 cm under the duct (its underside is at 3.55)
 const WE_X = [HALL_X, W], WE_Z = [1.15, 1.75];    // coat wardrobes left of the front door, out to the same front line as the bathroom-wall cabinets
@@ -302,8 +302,8 @@ function planSVG(){
   R(0.3,7.05,3.55,11.2,'plan-thin'); R(ISL.x[0],ISL.z[0],ISL.x[1],ISL.z[1],'plan-fix'); R(ISL.short.x,ISL.short.z,ISL.x[0],ISL.z[1],'plan-fix');
   R(CT.x[0],CT.z[0],CT.x[1],CT.z[1],'plan-thin');
   if(LIV_TV) Tx(0.55,LIV_ZC+0.05,'TV 65"','plan-ts','start'); Tx(2.7,9.5,'sofa','plan-ts'); Tx(2.0,6.8,'LOUNGE','plan-ts');
-  R(W-DESK_D,DESK_Z[0],W,DESK_Z[1],'plan-fix'); MESH_P.forEach(m => R(W-0.04,m.z[0],W,m.z[1],'plan-dark'));
-  Tx(W-DESK_D-0.08,MON_Z+0.05,'desk + mesh','plan-ts','end'); C(W-DESK_D-0.3,MON_Z,0.28,'plan-thin');
+  R(W-DESK_D,DESK_Z[0],W,DESK_Z[1],'plan-fix'); 
+  Tx(W-DESK_D-0.08,MON_Z+0.05,'desk','plan-ts','end'); C(W-DESK_D-0.3,MON_Z,0.28,'plan-thin');
   Tx(W+0.16,DOOR1+0.5,'entry','plan-ts','start');
   L(0,-0.55,W,-0.55,'plan-thin'); Tx(W/2,-0.65,'6.90');
   L(-0.55,0,-0.55,D,'plan-thin');
@@ -888,7 +888,6 @@ function blokSofa(P, x, z, rot, o = {}){
 // 80 cm deep top tight to the concrete. North pedestal: three drawers. South pedestal: two drawers over a cupboard (filament,
 // tools), the 3D printer on the top above it. One 57" curved screen, one task chair. One mesh piece cut from 1500 x 3000 stock (30 mm, 3 mm wire, turned 5°),
 // centred on the desk and between its top and the ceiling; LED strip right round it.
-MESH_P.forEach(m => meshSheet({face:'E', at:m.z, y:m.y, stock:MESH_STOCK, cell:MESH_C, wire:MESH_WIRE, angle:MESH_A, gap:MESH_GAP, glowFloor:DESK_TOP}));
 (function(){
   const F = wallFrame('E'), [z0, z1] = DESK_Z, top = DESK_TOP;
   workDesk(F, {at:DESK_Z, depth:DESK_D, top, pedestals:[{at:[z0, z0+0.6], joints:[0.3, 0.5]}, {at:[z1-0.8, z1], joints:[0.45, 0.58], cupboard:true}]});
@@ -1097,7 +1096,7 @@ if(LIV_TV) element('tvbench', 'Glow under the floating TV bench', true, 0.01, [s
 element('sofa', 'Glow under the sofa', true, 0.01, [scene], g => {
   areaLight(g, (ISL.x[0]+ISL.x[1])/2, 0.05, (ISL.z[0]+ISL.z[1])/2, 'z', ISL.z[1]-ISL.z[0]-0.25, ISL.x[1]-ISL.x[0]-0.25, 'down', 4);
 });
-element('mesh', LIV_TV ? 'Backlit mesh walls (desk + TV)' : 'Backlit mesh wall over the desk', true, 0.03, meshSheets.map(m => m.F.g), (...gs) => gs.forEach((g, i) => meshGlow(meshSheets[i], g)));
+if(meshSheets.length) element('mesh', LIV_TV ? 'Backlit mesh walls (desk + TV)' : 'Backlit mesh wall over the desk', true, 0.03, meshSheets.map(m => m.F.g), (...gs) => gs.forEach((g, i) => meshGlow(meshSheets[i], g)));
 const hemiDay = {c:hemi.color.clone(), g:hemi.groundColor.clone()}, groundDay = mat.ground.color.clone();
 let indirectOn = false;
 function applyIndirect(){
@@ -1160,6 +1159,7 @@ document.getElementById('plan').addEventListener('click', e => { const z = e.tar
 
 // deep links, e.g. ?view=living&indirect=1
 const qs = new URLSearchParams(location.search);
+tBdoor.checked = true; bdTarget = bdNow = 1; bdoor.rotation.y = Math.PI/2;   // bedroom door open by default
 if(qs.get('wr')){ tWr.checked = true; wrTarget = 1; }
 if(qs.get('indirect')){ tInd.checked = true; tInd.dispatchEvent(new Event('change')); }
 if(views[qs.get('view')]) setView(qs.get('view'));
@@ -1244,9 +1244,12 @@ const ctrls = [0, 1].map(i => {
   const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([V(0,0,0), V(0,0,-1)]), new THREE.LineBasicMaterial({color:'#7ec8f2'}));
   line.scale.z = 6; c.add(line); rig.add(c);
   const st = {c, line, hit:null, turnArmed:true};
-  c.addEventListener('selectend', () => { if(st.hit) teleport(st.hit); });
+  c.addEventListener('selectend', () => { if(st.door){ vrToggleDoor(); return; } if(st.hit) teleport(st.hit); });
   return st;
 });
+// pointing at the bedroom door and pulling the trigger opens / closes it (pages without that door just teleport)
+const vrDoor = (typeof bdoor !== 'undefined' && typeof tBdoor !== 'undefined') ? bdoor : null;
+function vrToggleDoor(){ tBdoor.checked = !tBdoor.checked; bdTarget = tBdoor.checked ? 1 : 0; }
 function isFloor(h){
   if(!h.face) return false;
   nrm.getNormalMatrix(h.object.matrixWorld);
@@ -1275,7 +1278,10 @@ function xrFrame(){
     xray.ray.origin.setFromMatrixPosition(st.c.matrixWorld);
     xray.ray.direction.set(0,0,-1).applyMatrix4(tmpM);
     const h = xray.intersectObjects(xrTargets, true)[0];
-    st.hit = h && isFloor(h) ? h.point.clone() : null;
+    const dh = vrDoor ? xray.intersectObjects(vrDoor.children, true)[0] : null;
+    st.door = !!(dh && (!h || dh.distance <= h.distance + 0.02));
+    st.line.material.color.set(st.door ? '#f2c27e' : '#7ec8f2');
+    st.hit = !st.door && h && isFloor(h) ? h.point.clone() : null;
     st.line.scale.z = h ? h.distance : 6;
     if(st.hit){ reticle.position.copy(st.hit).y += 0.01; reticle.visible = true; }
   });
@@ -1295,7 +1301,7 @@ let saved = null;
 renderer.xr.addEventListener('sessionstart', () => {
   saved = {p:camera.position.clone(), q:camera.quaternion.clone()};
   fly = null; controls.enabled = false;
-  setParvi(true);
+  if(typeof setParvi === 'function') setParvi(true);   // not every model has a parvi toggle
   Object.values(walls).forEach(g => g.visible = true); ceiling.visible = true;
   pts.forEach(o => o.p.visible = evening);                 // fewer lights = faster on the headset
   xrTargets = scene.children.filter(o => o !== rig && o !== reticle);
