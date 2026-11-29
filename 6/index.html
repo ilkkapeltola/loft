@@ -176,7 +176,7 @@ a{color:var(--oak)}
         <li>The bedroom wall stands just west of the French balcony, so the balcony door and its light belong to the hall, not the bedroom. Moving the wall east past it would leave the hall too narrow to reach the kitchen.</li>
         <li>The bedroom is 2.83 m wide, so the wall stands 15 cm clear of the French balcony window. With the bed against the window there is about 47 cm on each side of a 180 bed: enough for slim nightstands, but tight to walk past. A 160 bed would give about 57 cm each side.</li>
         <li>The TV, its bench and the TV-side mesh sheets are left out while the seating is worked out. The sofa faces the west wall, so the TV can go back there, about 2.6 m from the seats. Every mesh sheet in the flat is cut from the same 1500 × 3000 stock of 30 × 30 × 3.0 mm; the desk's piece is 1.26 × 2.85 m with the grid turned 5°.</li>
-        <li>A 185 × 50 cm oak bar table at 100 cm stands in front of the bathroom door, its east edge on the sofa back's line, with two saddle stools on its west side and two smoked-glass globes over it. It is for everyday meals for two, and there is still 85 cm to walk past it to the bathroom and the desk.</li>
+        <li>A 185 × 50 cm oak bar table at 100 cm stands square to the bathroom door and centred on it, its east end on the sofa back's line, with two saddle stools on its north side and two smoked-glass globes over it. It is for everyday meals for two, and there is still 85 cm between its end and the cabinets to walk past it to the bathroom and the desk.</li>
 <li>The sofa is modelled on Kave Home's Blok corner sofa, 290 × 230 cm in green corduroy: 69 cm high with the arms as high as the back, a 41 cm seat 70 cm deep. The long leg's back faces the room at x 3.35, so it floats off the walls with about 2 m of free floor behind it to the desk chair; the 2.3 m short leg runs along the window with its low back about 60 cm off the glass, so the balcony door stays reachable. The coffee table is 120 × 60 cm, about 35 cm from both seat fronts.</li>
         <li>The entry is 1.15 m wide. The front door opens outwards, so the full width stays clear.</li>
         <li>Dimensions come from A33's 1:100 sales plan, good to about 10 cm.</li>
@@ -240,8 +240,8 @@ const LIV_TV = false;
 const BLOK = {x:3.35, z:[7.95, 10.85], long:2.9, short:2.3, depth:0.98};
 const ISL = {x:[BLOK.x-BLOK.depth, BLOK.x], z:BLOK.z, short:{x:BLOK.x-BLOK.short, z:BLOK.z[1]-BLOK.depth}};
 const CT = {x:[1.4, 2.0], z:[8.3, 9.5]};                              // rectangular coffee table, 120 x 60, in the L
-// bar table in front of the bathroom door, its east edge on the sofa back's line: 185 x 50 oak slab at 100 cm on black steel U-frames, two saddle stools on its west side
-const BAR = {x:[BLOK.x-0.5, BLOK.x], z:[5.9, 7.75], top:1.0}, BAR_ST = [6.4, 7.25], BAR_SX = BAR.x[0]-0.28;
+// bar table square to the bathroom door, centred on it, its east end on the sofa back's line: 185 x 50 oak slab at 100 cm on black steel U-frames, two saddle stools on its north side
+const BAR = {x:[BLOK.x-1.85, BLOK.x], z:[(BDOOR[0]+BDOOR[1])/2-0.25, (BDOOR[0]+BDOOR[1])/2+0.25], top:1.0}, BAR_ST = [BLOK.x-1.35, BLOK.x-0.5], BAR_SZ = BAR.z[0]-0.28;
 
 /* ---------- Plan (SVG) ---------- */
 function planSVG(){
@@ -294,7 +294,7 @@ function planSVG(){
   if(LIV_TV){ R(0,TVB_Z[0],TVB_D,TVB_Z[1],'plan-fix'); LIV_P.forEach(m => R(0,m.z[0],0.04,m.z[1],'plan-dark')); L(0.03,LIV_ZC-0.74,0.03,LIV_ZC+0.74,'plan-thin'); }
   R(0.3,7.05,3.55,11.2,'plan-thin'); R(ISL.x[0],ISL.z[0],ISL.x[1],ISL.z[1],'plan-fix'); R(ISL.short.x,ISL.short.z,ISL.x[0],ISL.z[1],'plan-fix');
   R(CT.x[0],CT.z[0],CT.x[1],CT.z[1],'plan-thin');
-  R(BAR.x[0],BAR.z[0],BAR.x[1],BAR.z[1],'plan-fix'); BAR_ST.forEach(z => C(BAR_SX,z,0.19,'plan-thin')); Tx(BAR.x[0]-0.55,BAR.z[0]-0.15,'bar','plan-ts');
+  R(BAR.x[0],BAR.z[0],BAR.x[1],BAR.z[1],'plan-fix'); BAR_ST.forEach(x => C(x,BAR_SZ,0.19,'plan-thin')); Tx(BAR.x[0]-0.3,BAR.z[1]-0.1,'bar','plan-ts','end');
   if(LIV_TV) Tx(0.55,LIV_ZC+0.05,'TV 65"','plan-ts','start'); Tx(2.7,9.5,'sofa','plan-ts'); Tx(2.0,6.8,'LOUNGE','plan-ts');
   R(W-DESK_D,DESK_Z[0],W,DESK_Z[1],'plan-fix'); MESH_P.forEach(m => R(W-0.04,m.z[0],W,m.z[1],'plan-dark'));
   Tx(W-DESK_D-0.08,MON_Z+0.05,'desk + mesh','plan-ts','end'); C(W-DESK_D-0.3,MON_Z,0.28,'plan-thin');
@@ -931,23 +931,23 @@ if(LIV_TV) LIV_P.forEach(m => meshSheet({face:'W', at:m.z, y:m.y, stock:m.stock,
   // bar table: 5 cm oak slab, 50 x 50 mm black steel U-frames at the ends, a low stretcher doubling as the footrest
   const [bx0, bx1] = BAR.x, [bz0, bz1] = BAR.z, bt = BAR.top, st = 0.05;
   B(bx0, bx1, bt-0.05, bt, bz0, bz1, mat.oak);
-  [bz0+0.08, bz1-0.08-st].forEach(z => {
-    B(bx0+0.04, bx0+0.04+st, 0, bt-0.05, z, z+st, mat.black); B(bx1-0.04-st, bx1-0.04, 0, bt-0.05, z, z+st, mat.black);
-    B(bx0+0.04, bx1-0.04, bt-0.05-st, bt-0.05, z, z+st, mat.black); B(bx0+0.04, bx1-0.04, 0, 0.04, z, z+st, mat.black);
+  [bx0+0.08, bx1-0.08-st].forEach(x => {
+    B(x, x+st, 0, bt-0.05, bz0+0.04, bz0+0.04+st, mat.black); B(x, x+st, 0, bt-0.05, bz1-0.04-st, bz1-0.04, mat.black);
+    B(x, x+st, bt-0.05-st, bt-0.05, bz0+0.04, bz1-0.04, mat.black); B(x, x+st, 0, 0.04, bz0+0.04, bz1-0.04, mat.black);
   });
-  B((bx0+bx1)/2-0.02, (bx0+bx1)/2+0.02, 0.24, 0.28, bz0+0.08, bz1-0.08, mat.black);
-  cyl(0.05, 0.04, 0.12, mat.potDark, (bx0+bx1)/2, bt+0.06, bz0+0.35);
+  B(bx0+0.08, bx1-0.08, 0.24, 0.28, (bz0+bz1)/2-0.02, (bz0+bz1)/2+0.02, mat.black);
+  cyl(0.05, 0.04, 0.12, mat.potDark, bx0+0.35, bt+0.06, (bz0+bz1)/2);
   // saddle stools, 72 cm: oak seat on four splayed black rods with a footring
-  BAR_ST.forEach(z => {
-    const x = BAR_SX, sh = 0.72;
-    const seat = cyl(0.19, 0.17, 0.045, mat.oak, x, sh-0.022, z); seat.scale.set(1, 1, 0.85);
+  BAR_ST.forEach(x => {
+    const z = BAR_SZ, sh = 0.72;
+    const seat = cyl(0.19, 0.17, 0.045, mat.oak, x, sh-0.022, z); seat.scale.set(0.85, 1, 1);
     [[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([a, b]) => rod(V(x+a*0.12, sh-0.045, z+b*0.1), V(x+a*0.2, 0, z+b*0.17), 0.009, mat.black));
     [[-1,0],[1,0]].forEach(([a]) => rod(V(x+a*0.175, 0.26, z-0.145), V(x+a*0.175, 0.26, z+0.145), 0.008, mat.black));
     [-1, 1].forEach(b => rod(V(x-0.165, 0.26, z+b*0.145), V(x+0.165, 0.26, z+b*0.145), 0.008, mat.black));
   });
   // two smoked-glass globes on long black cords over the bar
-  BAR_ST.forEach(z => {
-    const x = (bx0+bx1)/2, y = 1.85;
+  BAR_ST.forEach(x => {
+    const z = (bz0+bz1)/2, y = 1.85;
     rod(V(x, H, z), V(x, y+0.17, z), 0.004, mat.black); cyl(0.035, 0.035, 0.05, mat.black, x, y+0.16, z);
     const gl = new THREE.Mesh(new THREE.SphereGeometry(0.14, 20, 14), M({color:'#3a3632', roughness:0.1, transparent:true, opacity:0.55}));
     gl.position.set(x, y, z); scene.add(gl);
@@ -1152,7 +1152,7 @@ const views = {
   wardrobes:{p:[1.6, 1.5, 0.8],    t:[1.5, 1.6, 3.6], open:'wr'},
   meshwall: {p:[2.0, 1.6, 10.9],    t:[6.9, 1.4, 9.4], ind:true},
   living:   {p:[4.1, 2.0, 6.1],     t:[1.6, 0.4, 9.5]},
-bar:      {p:[1.2, 1.6, 4.6],     t:[3.4, 0.9, 7.0]},
+bar:      {p:[0.9, 1.6, 4.4],     t:[3.0, 0.9, 6.6]},
   tvwall:   {p:[3.75, 1.55, 11.1],   t:[0.6, 0.6, 8.0], ind:true},
   sofa:     {p:[0.15, 1.9, 7.4],     t:[3.0, 0.4, 9.9]},
   desk:     {p:[3.7, 1.7, 11.1],    t:[6.9, 1.0, 9.3]},
