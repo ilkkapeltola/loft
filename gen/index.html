@@ -397,6 +397,11 @@ const SOFT = [
   {k:'bedview', label:'Sängystä ei näe koko asuntoa (ruokapöytä, keittiö, ovi)', w:1},
   {k:'priv',    label:'Nukkumisen rauha (huone > parvi > puoliavoin > avoin)', w:0.5},
   {k:'pshade',  label:'Parvi ei varjosta ikkunoita', w:1},
+  {k:'flow',    label:'Kulkureitit eivät kulje sängyn ohi tai TV:n edestä', w:1.5},
+  {k:'bedquiet',label:'Sänky kaukana keittiöstä, ruokapöydästä ja ovesta', w:1.5},
+  {k:'dress',   label:'Vaatekaapit sängyn lähellä', w:1},
+  {k:'south',   label:'Etelän ikkunaseinä oleskelulle (ei työpöytää, sänkyä tai kaappeja)', w:1.5},
+  {k:'tidy',    label:'Ei turhaa: yksi ruokapaikka, kaapit ryhmissä', w:1},
   {k:'desk',    label:'Työpöytä päivänvalossa', w:1},
   {k:'seats',   label:'Ruokapaikkoja 4+', w:1},
   {k:'dinekit', label:'Ruokailu lähellä keittiötä', w:1},
@@ -431,6 +436,15 @@ function bfs(G, dist, r, starts){
       if(di&&dj && (dist[j*nx+ii] < thr || dist[jj*nx+i] < thr)) continue;
       D[kk] = nd; if(!inq[kk] && t < q.length){ q[t++] = kk; inq[kk]=1; } } }
   return D;
+}
+// reitti alueelta takaisin lähtöön (laskeva etäisyys)
+function trace(G, D, r){
+  let k = -1, m = Infinity; for(const c of cellsOf(G, r)) if(D[c] < m){ m = D[c]; k = c; }
+  const out = []; if(k < 0 || m === Infinity) return out;
+  for(let n=0; n<4000 && D[k] > 0; n++){ out.push(k); const i = k%G.nx, j = (k/G.nx)|0; let best = k;
+    for(const [di,dj] of NB){ const ii=i+di, jj=j+dj; if(ii<0||jj<0||ii>=G.nx||jj>=G.nz) continue; const kk=jj*G.nx+ii; if(D[kk] < D[best]) best = kk; }
+    if(best === k) break; k = best; }
+  return out;
 }
 function zoneDist(G, D, r){ let m = Infinity; for(const k of cellsOf(G, r)) if(D[k] < m) m = D[k]; return m*RES; }
 function maxSquare(G){ const {nx, nz, a} = G, dp = new Uint16Array(nx*nz); let best = 0;
@@ -593,6 +607,41 @@ function evaluate(lay, rules=DEFAULT_RULES, weights=null){
   const targets = S.door ? [S.door.landing] : parvi && parvi.ok ? [parvi.land] : bedEl ? bedEl.zones.slice(0,2).map(z => z.r) : [];
   const bb = Math.min(Infinity, ...targets.map(r => zoneDist(G, Db, r)));
   s.bedbath = clamp(1 - (bb-2)/7);
+  // --- kaavoitus: reitit, sängyn rauha, pukeutuminen, etelän ikkunaseinä, turha tavara ---
+  const inR = (k, r) => { const x = (k%G.nx + 0.5)*RES, z = (((k/G.nx)|0) + 0.5)*RES; return x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1; };
+  const grow = (r, m) => ({x0:r.x0-m, x1:r.x1+m, z0:r.z0-m, z1:r.z1+m});
+  const routes = [P.doorZones[2].r, P.doorZones[1].r].concat(els.filter(e => e.t==='krun').slice(0,1).map(e => e.zones[0].r));
+  if(sofa) routes.push(sofa.zones[0].r);
+  const bedBox = bedEl && !room ? grow(bedEl.r, 0.5) : null, view = sofa ? sofa.zones[0].r : null;
+  let fpen = 0;
+  routes.forEach(rt => { const path = trace(G, Dm, rt);
+    if(bedBox && path.some(k => inR(k, bedBox))) fpen += 0.45;
+    if(view && rt !== view && path.some(k => inR(k, view))) fpen += 0.3; });
+  s.flow = clamp(1 - fpen);
+  const sleepR = room ? room : parvi && parvi.ok ? parvi.bed : bedEl ? bedEl.r : null;
+  if(sleepR){
+    const kd2 = Math.min(9, ...els.filter(e => e.t==='krun'||e.t==='kisl').map(e => gapD(e.r, sleepR)));
+    const td = dn2 => dn2 ? gapD(dn2.r, sleepR) : 9, ed = gapD(P.doorZones[0].r, sleepR);
+    const q = (clamp((kd2-0.8)/3) + clamp((td(els.find(e => e.t==='table'))-0.8)/3) + clamp((ed-1.2)/3)) / 3;
+    s.bedquiet = room && !S.semi ? Math.max(q, 0.85) : mode==='parvi' ? Math.max(q, 0.6) : q;
+    const wr = els.filter(e => e.t==='wardrobe');
+    s.dress = !wr.length ? 0 : room ? 1 : clamp(1 - (Math.min(...wr.map(w => gapD(w.r, mode==='parvi' && parvi.ok ? parvi.land : sleepR))) - 1.2)/3.5);
+  } else { s.bedquiet = 0; s.dress = 0; }
+  // etelän lasiseinän edusta (2 m): oleskelu ja ruokailu hyvä, työpöytä/sänky/korkeat kaapit/makuuhuone huono
+  const strip = {x0:0.83, x1:6.01, z0:D-2.0, z1:D};
+  let sp = 0.5; els.forEach(e => { if(!ov(e.r, strip)) return;
+    if(e.t==='sofa' || e.t==='table' || (e.t==='kisl' && e.seats.length)) sp += 0.25;
+    else if(e.t==='desk') sp -= 0.4;
+    else if(['bed','wardrobe','storage','coat','divider'].includes(e.t) || e.h > 1.5) sp -= 0.3; });
+  if(room && ov(room, strip)) sp -= 0.5; decks.forEach(dk => { if(ov(dk.deck, strip)) sp -= 0.3; });
+  s.south = clamp(sp);
+  // turha tavara: kaksi ruokapaikkaa, korkeat kaapit hajallaan
+  let tp = 0; const isl2 = els.find(e => e.t==='kisl');
+  if(els.some(e => e.t==='table') && isl2 && isl2.seats.length >= 2) tp += 0.4;
+  const tall = els.filter(e => ['wardrobe','coat','storage','divider'].includes(e.t) && !(room && inside(e.r, room)));
+  const lone = tall.filter(a => !tall.some(b => b !== a && gapD(a.r, b.r) < 0.3) && !els.some(b => b !== a && b.t==='krun' && gapD(a.r, b.r) < 0.3));
+  tp += 0.15 * Math.max(0, lone.length - 1);
+  s.tidy = clamp(1 - tp);
   const wts = weights || Object.fromEntries(SOFT.map(x => [x.k, x.w]));
   let sw = 0, st = 0; SOFT.forEach(x => { const w = wts[x.k] ?? 0; sw += w; st += w*(s[x.k]||0); });
   const score = sw ? 100*st/sw : 0;
@@ -1068,7 +1117,11 @@ function bindDrag(){
     sel = evalG(g); add(sel); renderDetail(); });
 }
 render();
-if(/demo/.test(location.search)) setTimeout(async () => { await randomRun(1000); await evolve(3000); const dm = (location.search.match(/mode=(\w+)/)||[])[1]; sel = ranked().find(p => !p.ev.viol.length && (dm==='loft' ? !!p.d.loft : p.d.mode === dm)) || ranked()[0]; render(); }, 100);
+if(/sheet/.test(location.search)){ document.querySelector('aside').style.display='none'; document.querySelector('.app').style.gridTemplateColumns='1fr';
+  const st = document.createElement('style'); st.textContent = '.grid{grid-template-columns:repeat(6,1fr)!important}.card .tags{font-size:13px;color:var(--ink)}'; document.head.appendChild(st);
+  const off = +((location.search.match(/off=(\d+)/)||[])[1]||0);
+  setTimeout(async () => { await randomRun(1000); await evolve(3000); const keep = ranked().filter(p => !p.ev.viol.length); arch = new Map(keep.slice(off, off+24).map(p => [p.d.key, p])); render(); }, 100); }
+else if(/demo/.test(location.search)) setTimeout(async () => { await randomRun(1000); await evolve(3000); const dm = (location.search.match(/mode=(\w+)/)||[])[1]; sel = ranked().find(p => !p.ev.viol.length && (dm==='loft' ? !!p.d.loft : p.d.mode === dm)) || ranked()[0]; render(); }, 100);
 else if(!arch.size) setTimeout(() => $('bGen').click(), 200);
 
 })();
