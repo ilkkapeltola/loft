@@ -136,6 +136,8 @@ a{color:var(--oak)}
         <button type="button" id="v-bedroom" data-view="bedroom">Bedroom</button>
         <button type="button" id="v-wardrobes" data-view="wardrobes">Bedroom → walk-in</button>
         <button type="button" id="v-closet" data-view="closet">Walk-in closet</button>
+        <button type="button" id="v-bath" data-view="bath">Bathroom</button>
+        <button type="button" id="v-bath2" data-view="bath2">Bathroom, towards the washer wall</button>
         <button type="button" id="v-lounge" data-view="lounge">Lounge from the window</button>
 <button type="button" id="v-tv" data-view="tv">From the sofa</button>
 <button type="button" id="v-meshwall" data-view="meshwall">Study desk, evening</button>
@@ -148,6 +150,7 @@ a{color:var(--oak)}
       <div class="toggles">
         <label><input type="checkbox" id="t-bdoor"> Open bedroom door</label>
         <label><input type="checkbox" id="t-cdoor"> Open closet door</label>
+        <label><input type="checkbox" id="t-kdoor"> Open bathroom door</label>
         <small style="color:var(--muted);flex-basis:100%">Tip: click a door in the model (or point at it in VR and pull the trigger) to open or close it.</small>
         <label hidden><input type="checkbox" id="t-wr"> Open the wardrobes</label>
         <label><input type="checkbox" id="t-measure"> Measure: click two points</label>
@@ -183,6 +186,7 @@ a{color:var(--oak)}
         <li>The kitchen costs the 95 cm open shelf niche south of the bathroom, which is walled in behind the north leg. The coat wardrobes stay 2.7 m. The working aisle between the peninsula and the east run is 1.16 m. The peninsula stops at 9.85 m, so the kitchen opens to the window end, and you walk in past the bar. With the stools tucked in, about 80 cm stays between them and the sofa's back. Two people eat at the bar; for four, it's the coffee table or a folding table</li>
         <li>The bedroom wall stands just west of the French balcony, so the balcony door and its light belong to the hall, not the bedroom. Moving the wall east past it would leave the hall too narrow to reach the kitchen.</li>
         <li>The ladder is a hook-on library ladder on a steel rail. Its foot stands 0.5 m out into the 0.8 m aisle, so it leans at about 80°; it needs a non-slip foot or locking castors. At 1.80 m you reach the top shelf standing on a rung about 1.6 m up.</li>
+        <li>The bathroom is modelled as delivered, from the listing photos: grey marble-look 60 × 30 wall tiles laid landscape, a 10 × 10 grey mosaic floor, a white ceiling at about 2.55 m with a service hatch, a wall-hung vanity and mirror cabinet, a floor-standing WC, an open shower with a floor drain, washer taps on the north wall and the white ventilation unit high on the west wall. Positions are read off the photos, so treat them as approximate. The white door opens into the bathroom (click it, or use the toggle).</li>
         <li>The walk-in closet has no window: it needs a light on a switch or a motion sensor (and light at the top shelves too). It is open to the bedroom, so it shares the bedroom's air.</li>
         <li>The bedroom is 2.83 m wide, so the wall stands 15 cm clear of the French balcony window. With the bed against the window there is about 47 cm on each side of a 180 bed: enough for slim nightstands, but tight to walk past. A 160 bed would give about 57 cm each side.</li>
         <li>The sofa takes its proportions from the Natuzzi Tratto (3-seater 207 × 89 × 75 cm, seat 41 high and 58 deep, leather on 15 cm metal legs; its legs are chrome, modelled here in dark steel) stretched to the 240 cm of a BoConcept Carlton. Carlton's own dimensions weren't checked; compare before choosing.</li>
@@ -299,7 +303,8 @@ function planSVG(){
   // shafts + bathroom
   R(SH_N[0],SH_N[2],SH_N[1],BATH_Z0,'plan-dark'); R(SH_S[0],BATH_Z1,W,SH_S[1],'plan-dark');
   R(BATH_X,BATH_Z0,W,BATH_Z1,'plan-fix'); Tx((BATH_X+W)/2,6.2,'KPH');
-  R(BATH_X-0.03,BDOOR[0],BATH_X,BDOOR[1],'plan-floor');
+  R(BATH_X-0.03,BDOOR[0],BATH_X+0.1,BDOOR[1],'plan-floor'); L(BATH_X+0.1, BDOOR[1], BATH_X+0.1+BDOOR[1]-BDOOR[0], BDOOR[1], 'plan-door');
+  R(W-0.45,BATH_Z0+0.3,W,BATH_Z0+0.9,'plan-thin'); R(W-0.65,6.0,W,6.36,'plan-thin'); C(W-0.75,BATH_Z1-0.55,0.08,'plan-thin');
   // bedroom wall + door
   R(BW[0],0,BW[1],BEDDOOR[0],'plan-wall'); R(BW[0],BEDDOOR[1],BW[1],GW[1],'plan-wall');
   R(0,CW1[0],CL_DOOR[0],CW1[1],'plan-wall'); R(CL_DOOR[1],CW1[0],BW[0],CW1[1],'plan-wall');
@@ -544,21 +549,83 @@ B(0.8,6.4,1.1,1.14,D+1.79,D+1.85,mat.steel);
 rod(V(W-0.32,3.7,0.05), V(W-0.32,3.7,SH_N[2]), 0.15, mat.duct, ceiling);   // existing duct over the entrance
 [[5.8,0.6],[3.9,2.0],[3.4,7.5],[3.4,9.6]].forEach(([x,z]) => cyl(0.05,0.05,0.03,mat.bulb,x,H-0.015,z,ceiling));
 
-/* ---------- Bathroom + shafts (as built) ---------- */
-B(BATH_X, W, 0, H, BATH_Z0, BATH_Z1, mat.paint);
-// bathroom door: the delivered white flush door in a white frame (karmi + listat), lever handle
-const BF = 0.05;                                                   // frame face width
-B(BATH_X-0.015, BATH_X, 0, 2.1+BF, BDOOR[0]-BF, BDOOR[0]+0.01, mat.paint);   // jambs + head, standing 15 mm proud of the wall
-B(BATH_X-0.015, BATH_X, 0, 2.1+BF, BDOOR[1]-0.01, BDOOR[1]+BF, mat.paint);
-B(BATH_X-0.015, BATH_X, 2.09, 2.1+BF, BDOOR[0]-BF, BDOOR[1]+BF, mat.paint);
-B(BATH_X-0.008, BATH_X+0.03, 0.01, 2.09, BDOOR[0]+0.01, BDOOR[1]-0.01, mat.paint);   // leaf, a touch behind the frame face
-{ const gm = M({color:'#77756f', roughness:0.9}), NCg = {cast:false};        // 3 mm shadow gaps round the leaf and at the frame's outer edge
-  [BDOOR[0]+0.01, BDOOR[1]-0.013].forEach(z => B(BATH_X-0.0165, BATH_X-0.007, 0.01, 2.093, z, z+0.003, gm, scene, NCg));
-  B(BATH_X-0.0165, BATH_X-0.007, 2.09, 2.093, BDOOR[0]+0.01, BDOOR[1]-0.01, gm, scene, NCg);
-  [BDOOR[0]-BF-0.002, BDOOR[1]+BF-0.001].forEach(z => B(BATH_X-0.016, BATH_X-0.001, 0, 2.1+BF, z, z+0.003, gm, scene, NCg));
-  B(BATH_X-0.016, BATH_X-0.001, 2.1+BF-0.001, 2.1+BF+0.002, BDOOR[0]-BF, BDOOR[1]+BF, gm, scene, NCg); }
-B(BATH_X-0.06, BATH_X-0.008, 1.0, 1.02, BDOOR[0]+0.05, BDOOR[0]+0.06, mat.chrome);
-B(BATH_X-0.075, BATH_X-0.06, 1.0, 1.02, BDOOR[0]+0.05, BDOOR[0]+0.18, mat.chrome);
+/* ---------- Bathroom (as delivered, from the listing photos): grey marble-look 60 x 30 wall tiles laid landscape, 10 x 10 grey mosaic floor,
+   white suspended ceiling at 2.55 m with a service hatch; on the east wall a wall-hung vanity + mirror cabinet, a floor-standing WC and an
+   open shower with a floor drain; washer taps and sockets on the north wall; the white ventilation unit high on the west wall ---------- */
+const KB = {x:[BATH_X+0.1, W], z:[BATH_Z0+0.1, BATH_Z1-0.1], c:2.55};   // inside faces
+function tileTex(Lu, Lv, tw, th, base, seed, joint, veins){
+  const ppm = 220, c = document.createElement('canvas'); c.width = Math.max(64, Math.round(Lu*ppm)); c.height = Math.max(64, Math.round(Lv*ppm));
+  const g = c.getContext('2d'), rnd = rng(seed); g.fillStyle = base; g.fillRect(0, 0, c.width, c.height);
+  for(let i=0;i<Lu*Lv*60;i++){ const x = rnd()*c.width, y = rnd()*c.height, r = 10 + rnd()*60, gr = g.createRadialGradient(x,y,0,x,y,r);
+    gr.addColorStop(0, rnd() < 0.5 ? 'rgba(70,68,64,0.10)' : 'rgba(235,232,226,0.10)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x-r, y-r, 2*r, 2*r); }
+  if(veins){ g.strokeStyle = 'rgba(225,222,215,0.35)'; g.lineWidth = 1.1;
+    for(let i=0;i<Lu*Lv*6;i++){ let x = rnd()*c.width, y = rnd()*c.height; g.beginPath(); g.moveTo(x, y);
+      for(let k=0;k<6;k++){ x += (rnd()-0.3)*40; y += (rnd()-0.5)*30; g.lineTo(x, y); } g.stroke(); } }
+  g.fillStyle = joint;
+  for(let u = 0; u <= Lu + 1e-6; u += tw) g.fillRect(Math.round(u*ppm)-1, 0, 2, c.height);
+  for(let v = 0; v <= Lv + 1e-6; v += th) g.fillRect(0, c.height - Math.round(v*ppm)-1, c.width, 2);
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; return t;
+}
+// a tiled face: thin box, the texture sized to the face (u along the wall, v up; floors: u along x, v along z)
+function tiled(x0, x1, y0, y1, z0, z1, axis, tw, th, base, seed, joint, veins, rough = 0.35){
+  const [Lu, Lv] = axis === 'x' ? [z1-z0, y1-y0] : axis === 'z' ? [x1-x0, y1-y0] : [x1-x0, z1-z0];
+  return B(x0, x1, y0, y1, z0, z1, M({map:tileTex(Lu, Lv, tw, th, base, seed, joint, veins), roughness:rough}), scene, {cast:false});
+}
+{ const [x0, x1] = KB.x, [z0, z1] = KB.z, c = KB.c, WT = 0.1, T8 = 0.008;
+  // shell: west wall with the door opening, north and south walls, the closed box above the ceiling (east = the building's outer wall)
+  B(BATH_X, x0, 0, H, BATH_Z0, BDOOR[0], mat.paint); B(BATH_X, x0, 0, H, BDOOR[1], BATH_Z1, mat.paint); B(BATH_X, x0, 2.1, H, BDOOR[0], BDOOR[1], mat.paint);
+  B(BATH_X, W, 0, H, BATH_Z0, z0, mat.paint); B(BATH_X, W, 0, H, z1, BATH_Z1, mat.paint); B(BATH_X, W, c, H, BATH_Z0, BATH_Z1, mat.paint);
+  // tiles: walls 60 x 30 landscape, floor 10 x 10 mosaic
+  const wb = '#a29f9a', jw = 'rgba(205,203,198,0.9)';
+  tiled(x1-T8, x1, 0.01, c, z0, z1, 'x', 0.6, 0.3, wb, 31, jw, true);                                    // east wall
+  tiled(x0, x1, 0.01, c, z0, z0+T8, 'z', 0.6, 0.3, wb, 32, jw, true);                                    // north wall
+  tiled(x0, x1, 0.01, c, z1-T8, z1, 'z', 0.6, 0.3, wb, 33, jw, true);                                    // south wall
+  tiled(x0, x0+T8, 0.01, c, z0, BDOOR[0]-0.06, 'x', 0.6, 0.3, wb, 34, jw, true);                          // west wall, either side of the door
+  tiled(x0, x0+T8, 0.01, c, BDOOR[1]+0.06, z1, 'x', 0.6, 0.3, wb, 35, jw, true);
+  tiled(x0, x0+T8, 2.16, c, BDOOR[0]-0.06, BDOOR[1]+0.06, 'x', 0.6, 0.3, wb, 36, jw, true);
+  tiled(x0, x1, 0, 0.012, z0, z1, 'y', 0.1, 0.1, '#9d9b97', 37, 'rgba(170,168,163,0.95)', false, 0.5);   // mosaic floor
+  B(x0, x1, c-0.01, c, z0, z1, M({color:'#f2f2ef', roughness:0.9}), scene, {cast:false});                // white ceiling
+  B(x1-1.25, x1-0.15, c-0.012, c-0.01, z1-0.75, z1-0.15, mat.black, scene, {cast:false}); B(x1-1.245, x1-0.155, c-0.0125, c-0.012, z1-0.745, z1-0.155, M({color:'#f2f2ef', roughness:0.9}), scene, {cast:false});   // service hatch
+  cyl(0.1, 0.1, 0.03, M({color:'#eeeeea', roughness:0.6}), x1-1.0, c-0.025, (z0+z1)/2-0.2);              // supply / extract valve
+  const white = M({color:'#f4f4f2', roughness:0.35}), china = M({color:'#f7f7f5', roughness:0.15}), mirror = M({color:'#b8c2c6', metalness:0.25, roughness:0.08});
+  // east wall: vanity (wall-hung, 60 wide, 45 deep, two doors) with the basin top, mirror cabinet above, bidet shower
+  const vz = [z0+0.2, z0+0.8], vx = x1-0.45;
+  B(vx, x1-T8, 0.42, 0.83, vz[0], vz[1], white); B(vx-0.01, x1-T8, 0.83, 0.87, vz[0]-0.01, vz[1]+0.01, china);
+  B(vx-0.002, vx, 0.44, 0.81, (vz[0]+vz[1])/2-0.0015, (vz[0]+vz[1])/2+0.0015, mat.black, scene, {cast:false});
+  cyl(0.015, 0.02, 0.16, mat.chrome, x1-0.12, 0.95, (vz[0]+vz[1])/2); B(x1-0.14, x1-0.06, 1.02, 1.035, (vz[0]+vz[1])/2-0.01, (vz[0]+vz[1])/2+0.01, mat.chrome);
+  rod(V(x1-0.03, 1.0, vz[1]+0.08), V(x1-0.03, 0.4, vz[1]+0.18), 0.006, mat.chrome);
+  B(x1-0.15, x1-T8, 1.45, 2.12, vz[0], vz[1], white); B(x1-0.152, x1-0.15, 1.5, 2.06, vz[0]+0.02, vz[1]-0.02, mirror, scene, {cast:false});
+  B(x1-0.2, x1-0.15, 2.07, 2.1, vz[0], vz[1], white);                                                    // light hood over the mirror
+  // floor-standing WC, centred on the east wall's middle
+  const wz = (z0+z1)/2 - 0.1;
+  B(x1-0.2, x1-T8, 0.4, 0.82, wz-0.18, wz+0.18, china);                                                  // cistern
+  B(x1-0.205, x1-0.19, 0.8, 0.81, wz-0.03, wz+0.03, mat.chrome);
+  { const bowl = cyl(0.17, 0.12, 0.4, china, x1-0.42, 0.2, wz); bowl.scale.set(1.25, 1, 1);
+    const seat = cyl(0.19, 0.19, 0.04, china, x1-0.43, 0.42, wz); seat.scale.set(1.3, 1, 1); }
+  // open shower at the south end: riser rail, hand shower, thermostatic mixer, hose; floor drain
+  const sz = z1-0.45;
+  rod(V(x1-0.03, 1.15, sz), V(x1-0.03, 2.1, sz), 0.011, mat.chrome); B(x1-0.11, x1-T8, 1.75, 1.95, sz-0.03, sz+0.03, mat.chrome);
+  B(x1-0.08, x1-T8, 1.0, 1.05, sz-0.18, sz+0.18, mat.chrome);
+  rod(V(x1-0.08, 1.0, sz-0.1), V(x1-0.2, 0.55, sz-0.05), 0.006, mat.chrome); rod(V(x1-0.2, 0.55, sz-0.05), V(x1-0.1, 1.8, sz), 0.006, mat.chrome);
+  B(x1-0.85, x1-0.65, 0.012, 0.016, sz-0.1, sz+0.1, mat.steel);                                          // floor drain
+  // north wall: washing-machine taps and sockets (space for a washer)
+  [[0.75, -0.15], [1.05, 0.15]].forEach(([y, dx]) => { cyl(0.02, 0.02, 0.06, mat.chrome, x0+0.75+dx, y, z0+0.04); });
+  [[1.55, 0.6], [1.85, 0.6], [1.85, 1.15]].forEach(([y, xx]) => B(x0+xx-0.04, x0+xx+0.04, y-0.04, y+0.04, z0+T8, z0+0.02, white));
+  // west wall: the white ventilation unit high up, north of the door; light switch by the door
+  B(x0+T8, x0+0.6, c-0.5, c-0.01, z0+0.02, z0+0.7, white); B(x0+0.59, x0+0.6, c-0.2, c-0.12, z0+0.5, z0+0.66, M({color:'#b3362c', roughness:0.6}));
+  B(x0+T8, x0+0.02, 1.05, 1.13, BDOOR[0]-0.16, BDOOR[0]-0.08, white);
+  lamps.push({pos:V((x0+x1)/2, c-0.2, (z0+z1)/2), i:0.7, d:3.2});
+}
+// bathroom door: the delivered white flush door in a white frame (karmi + listat) on both faces; opens into the bathroom, hinged at the south jamb
+const BF = 0.05;
+[[BATH_X-0.015, BATH_X], [KB.x[0], KB.x[0]+0.015]].forEach(([a, b]) => {
+  B(a, b, 0, 2.1+BF, BDOOR[0]-BF, BDOOR[0]+0.01, mat.paint); B(a, b, 0, 2.1+BF, BDOOR[1]-0.01, BDOOR[1]+BF, mat.paint); B(a, b, 2.09, 2.1+BF, BDOOR[0]-BF, BDOOR[1]+BF, mat.paint); });
+const kdoor = group(); kdoor.position.set(KB.x[0]-0.01, 0, BDOOR[1]-0.01);
+{ const len = BDOOR[1]-BDOOR[0]-0.02;
+  B(-0.04, 0, 0.01, 2.09, -len, 0, M({color:'#f1f0ec', roughness:0.5}), kdoor);
+  [[-0.06, -0.04], [0, 0.02]].forEach(([a, b]) => { B(a, b, 1.0, 1.02, -len+0.05, -len+0.06, mat.chrome, kdoor); B(a < 0 ? a-0.015 : b, a < 0 ? a : b+0.015, 1.0, 1.02, -len+0.05, -len+0.18, mat.chrome, kdoor); });   // levers, both sides
+}
+let kdTarget = 0, kdNow = 0;
 B(SH_N[0], SH_N[1], 0, H, SH_N[2], BATH_Z0, mat.wall);
 B(SH_S[0], W, 0, H, BATH_Z1, SH_S[1], mat.wall);
 
@@ -1270,6 +1337,8 @@ const views = {
   bedroom:  {p:[2.45, 1.7, 3.4],   t:[1.2, 0.7, 0.5]},
   wardrobes:{p:[2.2, 1.6, 2.4],    t:[1.0, 1.6, 5.2]},
   closet:   {p:[0.35, 1.6, 4.15],  t:[2.6, 2.0, 5.0]},
+  bath:     {p:[3.4, 1.6, 6.3],    t:[6.6, 1.1, 6.0], open:'k'},
+  bath2:    {p:[6.2, 1.65, 7.15],  t:[5.2, 1.1, 4.9], open:'k'},
   meshwall: {p:[4.0, 1.65, 2.45],   t:[6.3, 0.9, 4.3], ind:true},
   living:   {p:[4.0, 2.0, 6.2],     t:[1.6, 0.4, 9.0]},
   tvwall:   {p:[3.75, 1.55, 11.1],   t:[0.6, 0.6, 8.0], ind:true},
@@ -1285,6 +1354,7 @@ function setParvi(on){ parvi.visible = on; }   // no parvi in this version; kept
 function setView(name){
   const v = views[name]; if(!v) return;
   if(v.open === 'bed'){ tBdoor.checked = true; bdTarget = 1; }
+  if(v.open === 'k'){ document.getElementById('t-kdoor').checked = true; kdTarget = 1; }
   if(v.open === 'wr'){ tWr.checked = true; wrTarget = 1; }
   if(v.ind && !tInd.checked){ tInd.checked = true; tInd.dispatchEvent(new Event('change')); }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1295,7 +1365,9 @@ camera.position.set(...views.overview.p); controls.target.set(...views.overview.
 document.getElementById('t-evening').addEventListener('change', e => setEvening(e.target.checked));
 tBdoor.addEventListener('change', () => { bdTarget = tBdoor.checked ? 1 : 0; });
 DOORS.push({g:bdoor, toggle(){ tBdoor.checked = !tBdoor.checked; bdTarget = tBdoor.checked ? 1 : 0; }},
-           {g:cdoor, toggle(){ const t = document.getElementById('t-cdoor'); t.checked = !t.checked; cdTarget = t.checked ? 1 : 0; }});
+           {g:cdoor, toggle(){ const t = document.getElementById('t-cdoor'); t.checked = !t.checked; cdTarget = t.checked ? 1 : 0; }},
+           {g:kdoor, toggle(){ const t = document.getElementById('t-kdoor'); t.checked = !t.checked; kdTarget = t.checked ? 1 : 0; }});
+document.getElementById('t-kdoor').addEventListener('change', e => { kdTarget = e.target.checked ? 1 : 0; });
 tWr.addEventListener('change', () => { wrTarget = tWr.checked ? 1 : 0; });
 document.getElementById('views').addEventListener('click', e => { const b = e.target.closest('button[data-view]'); if(b) setView(b.dataset.view); });
 document.getElementById('plan').addEventListener('click', e => { const z = e.target.closest('[data-view]'); if(z) setView(z.dataset.view); });
@@ -1371,6 +1443,7 @@ function tick(now){
   }
   if(Math.abs(bdNow - bdTarget) > 0.002){ bdNow += (bdTarget - bdNow) * 0.1; bdoor.rotation.y = Math.PI/2 * bdNow; }
   if(Math.abs(cdNow - cdTarget) > 0.002){ cdNow += (cdTarget - cdNow) * 0.1; cdoor.rotation.y = -Math.PI/2 * cdNow; }
+  if(Math.abs(kdNow - kdTarget) > 0.002){ kdNow += (kdTarget - kdNow) * 0.1; kdoor.rotation.y = -Math.PI/2 * kdNow; }
   if(Math.abs(wrNow - wrTarget) > 0.002){ wrNow += (wrTarget - wrNow) * 0.1; wrDoors.forEach(d => d.g.rotation.y = d.sg * 1.75 * wrNow); }
   if(mItems.length) measureLabels();      // labels follow last frame's camera
   if(renderer.xr.isPresenting){ xrFrame(); renderer.render(scene, camera); return; }
