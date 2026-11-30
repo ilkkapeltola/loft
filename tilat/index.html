@@ -1,0 +1,1231 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A33 Pohjageneraattori</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#e6e5df; --panel:#f4f3ef; --ink:#20211d; --muted:#66675e; --line:#d3d1c8; --sheet:#fbfbf8;
+  --oak:#9a6b3d; --oakl:#c9a273; --dark:#4b3a2a; --graph:#45463f; --olive:#6d7340; --bad:#c2412d; --good:#3f7a4a; --glass:#5b8db0;
+  --zone-bed:#ece5d6; --hatch:#cfcdc3; --zone:#2f7f86;
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif; --f-body:"Figtree","Segoe UI",system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#171815; --panel:#1f201c; --ink:#ecebe4; --muted:#a3a497; --line:#383931; --sheet:#262722;
+    --oak:#c08a55; --oakl:#8a6a48; --dark:#6b5440; --graph:#77786e; --olive:#8d955a; --bad:#e2664f; --good:#6fb07a; --glass:#7fb0d4;
+    --zone-bed:#3a352c; --hatch:#3d3e37; --zone:#5fb3ba; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#171815; --panel:#1f201c; --ink:#ecebe4; --muted:#a3a497; --line:#383931; --sheet:#262722;
+  --oak:#c08a55; --oakl:#8a6a48; --dark:#6b5440; --graph:#77786e; --olive:#8d955a; --bad:#e2664f; --good:#6fb07a; --glass:#7fb0d4;
+  --zone-bed:#3a352c; --hatch:#3d3e37; --zone:#5fb3ba; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 var(--f-body)}
+.app{display:grid;grid-template-columns:300px minmax(0,1fr);height:100%}
+aside{background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:18px 18px 40px;display:flex;flex-direction:column;gap:20px}
+main{overflow-y:auto;padding:18px 20px 40px;min-width:0}
+.eyebrow{font:500 11px/1.2 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font:800 26px/1.05 var(--f-display);letter-spacing:-.02em;margin:4px 0 6px}
+h2{font:700 12px/1.2 var(--f-display);letter-spacing:.06em;text-transform:uppercase;margin:0 0 8px}
+p{margin:0}
+.muted{color:var(--muted)}
+button{font:500 13px var(--f-body);padding:8px 12px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:3px;cursor:pointer}
+button:hover{border-color:var(--oak)}
+button.primary{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--oak);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rule{display:grid;grid-template-columns:1fr 64px;gap:6px;align-items:center;font-size:13px;margin-bottom:5px}
+.rule input{width:64px;font:13px var(--f-mono);padding:3px 5px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:3px}
+.w{display:grid;grid-template-columns:1fr 70px 22px;gap:6px;align-items:center;font-size:12.5px;margin-bottom:3px}
+.w input{width:70px}
+.w span{font:11px var(--f-mono);color:var(--muted);text-align:right}
+.status{font:12px var(--f-mono);color:var(--muted);min-height:1.4em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:14px}
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:4px;padding:8px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:4px}
+.card:hover,.card[aria-pressed="true"]{border-color:var(--oak)}
+.card svg{width:100%;height:auto;display:block}
+.card .sc{display:flex;justify-content:space-between;font:12px var(--f-mono)}
+.ok{color:var(--good)} .ko{color:var(--bad)}
+.card .tags{font-size:11.5px;color:var(--muted);line-height:1.3}
+.detail{display:grid;grid-template-columns:minmax(260px,430px) minmax(0,1fr);gap:22px;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:16px;margin-top:6px}
+.detail svg{width:100%;height:auto;display:block;touch-action:none;user-select:none}
+.detail ul{margin:0;padding-left:18px}
+.detail li{margin:2px 0}
+.bar{display:grid;grid-template-columns:1fr 90px 34px;gap:8px;align-items:center;font-size:12.5px;margin:2px 0}
+.bar i{display:block;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i b{display:block;height:100%;background:var(--oak)}
+.bar span{font:11px var(--f-mono);text-align:right}
+.metrics{display:flex;flex-wrap:wrap;gap:6px 16px;font:12px var(--f-mono);color:var(--muted)}
+.metrics b{color:var(--ink);font-weight:500}
+.favs{display:flex;gap:8px;flex-wrap:wrap}
+.favs .card{width:120px}
+.empty{padding:40px 0;color:var(--muted)}
+.legend{font-size:12px;color:var(--muted);line-height:1.5}
+.sel{font:13px var(--f-body);padding:4px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:3px}
+/* plan */
+.pl-floor{fill:var(--sheet)} .pl-wall{fill:var(--ink)} .pl-bath{fill:var(--hatch)} .pl-shaft{fill:var(--ink);opacity:.75}
+.pl-bed{fill:var(--zone-bed)} .pl-low{fill:var(--muted)} .deck{fill:var(--oak);fill-opacity:.16;stroke:var(--oak);stroke-width:.04;stroke-dasharray:.12 .07} .deckbed{fill:var(--oakl);fill-opacity:.55;stroke:var(--ink);stroke-width:.012;stroke-dasharray:.05 .04} .e-stair{fill:var(--sheet)} .e-divider{fill:var(--dark)} .pl-glass{stroke:var(--glass);stroke-width:.07} .pl-door{fill:none;stroke:var(--ink);stroke-width:.02}
+.e{stroke:var(--ink);stroke-width:.015}
+.e-bed{fill:var(--oakl)} .e-wardrobe,.e-coat,.e-storage{fill:var(--dark)} .e-desk,.e-table,.e-tv{fill:var(--oak)} .e-sofa{fill:var(--olive)}
+.e-krun,.e-kisl{fill:var(--graph)} .m{fill:none;stroke:var(--panel);stroke-width:.015}
+.hit{stroke:var(--bad);stroke-width:.06}
+.z{fill:var(--zone);fill-opacity:.07;stroke:var(--zone);stroke-width:.015;stroke-dasharray:.06 .05}
+.seat{fill:var(--sheet);stroke:var(--ink);stroke-width:.015} .seat.bad{fill:var(--bad)}
+.tvl{stroke:var(--ink);stroke-width:.06}
+.lbl{font:500 .17px var(--f-body);fill:var(--ink)} .lbl.inv{fill:var(--panel)}
+.drag{cursor:grab}
+@media (max-width:820px){
+  .app{grid-template-columns:1fr;height:auto}
+  aside{border-right:0;border-bottom:1px solid var(--line)}
+  .detail{grid-template-columns:1fr}
+  main{padding:16px}
+}
+.rows{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.rowc{display:grid;grid-template-columns:64px repeat(5,minmax(0,1fr)) 70px;gap:10px;align-items:center;background:var(--sheet);border:1px solid var(--line);border-radius:4px;padding:6px 10px;cursor:pointer;text-align:left;font:13px var(--f-body);color:var(--ink)}
+.rowc:hover,.rowc[aria-pressed="true"]{border-color:var(--oak)}
+.rowc svg{width:64px;height:auto;display:block}
+.rowc .sc{font:700 18px var(--f-display);text-align:right}
+.rowh{display:grid;grid-template-columns:64px repeat(5,minmax(0,1fr)) 70px;gap:10px;padding:0 11px;font:500 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.slotmap svg{width:150px;display:block}
+.sl{fill:var(--oak);fill-opacity:.12;stroke:var(--oak);stroke-width:.03}
+.slt{font:700 .5px var(--f-display);fill:var(--ink)}
+@media (max-width:820px){ .rowc,.rowh{grid-template-columns:52px repeat(2,minmax(0,1fr)) 56px} .rowc .opt,.rowh .opt{display:none} }
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div>
+    <div class="eyebrow">Artus A33 · 6,90 × 11,45</div>
+    <h1>Tilageneraattori</h1>
+    <p class="muted">Ensin toiminnot paikkoihin, sitten toteutus. Jokaiselle toiminnolle (keittiö, nukkuminen, työ, olohuone) valitaan paikka ja siihen kalusteista lähtöratkaisu. Kaikki järkevät yhdistelmät käydään läpi. Ruokailu sijoitetaan viimeisenä. Jalostus siirtelee kalusteita oman tilansa sisällä.</p>
+  </div>
+  <div class="slotmap"><h2>Paikat</h2><div id="slotmap"></div>
+    <p class="muted" style="font-size:12px;margin-top:6px">A pohjoispää · käytävä ranskalaiselle parvekkeelle · B tasku eteiskaappien takana · C keskiosa (ei ikkunaa) · eteläpää yhtenä tilana tai kahtena (Dw ja De), välissä kulku parvekeovelle. Keittiö vain kylpyhuoneen pohjois- (B) tai eteläkylkeen (De).</p></div>
+  <div>
+    <h2>Aja</h2>
+    <div class="row"><button class="primary" id="bAll">Käy läpi kaikki</button><button id="bRef">Jalosta 12 parasta</button></div>
+    <div class="status" id="status" style="margin-top:8px" role="status"></div>
+  </div>
+  <div><h2>Kovat säännöt</h2><div id="rules"></div></div>
+  <div><h2>Painot</h2><p class="muted" style="font-size:12px;margin-bottom:8px">Pisteet 0–100 ovat näiden painotettu keskiarvo.</p><div id="weights"></div></div>
+  <div class="legend"><h2>Lukuohje</h2>Turkoosi katkoviiva = vapaana pidettävä ja tavoitettava alue. Ruskea katkoviiva = parvi (päällä 1,60 m, alla 2,2 m). Harmaa seinä = matala 1,1 m väliseinä. Punainen reuna = rikkoo sääntöä.</div>
+</aside>
+<main>
+  <div class="row" style="justify-content:space-between">
+    <div class="row">
+      <label class="row" style="gap:6px;font-size:13px"><input type="checkbox" id="onlyOk" checked> Vain sääntöjen mukaiset</label>
+      <select class="sel" id="fK" aria-label="Keittiö"></select><select class="sel" id="fS" aria-label="Nukkuminen"></select><select class="sel" id="fW" aria-label="Työ"></select><select class="sel" id="fL" aria-label="Olohuone"></select>
+    </div>
+    <span class="status" id="count"></span>
+  </div>
+  <div id="detailWrap"></div>
+  <div class="rowh"><span></span><span>Keittiö</span><span>Nukkuminen</span><span class="opt">Työ</span><span class="opt">Olohuone</span><span class="opt">Ruokailu</span><span style="text-align:right">Pisteet</span></div>
+  <div class="rows" id="rows"></div>
+</main>
+</div>
+<script>
+// Pohjageneraattori v2, ydin: geometria, satunnaisgenerointi, mutaatio, arviointi ja MAP-Elites-kuvaajat. Ei riippuvuuksia.
+// Koordinaatit metreinä: x itään, z etelään. A33: 6.90 x 11.45, korkeus 4.0.
+'use strict';
+(function(root){
+
+const RES = 0.05;
+const P = {
+  W:6.9, D:11.45, H:4.0, WT:0.1,
+  fixed:[ {x0:4.75,z0:4.65,x1:6.9,z1:7.5,k:'bath'}, {x0:4.75,z0:4.3,x1:6.9,z1:4.65,k:'shaft'}, {x0:5.7,z0:7.5,x1:6.9,z1:7.8,k:'shaft'} ],
+  shafts:[ {x0:4.75,z0:4.3,x1:6.7,z1:4.65}, {x0:5.7,z0:7.5,x1:6.9,z1:7.8} ],
+  bathTop:{x0:4.75,z0:4.3,x1:6.9,z1:7.8},           // kylpyhuoneen ja kuilujen katto: parven paikka
+  // sill = ikkunalaudan korkeus; sen edessä (35 cm) ei saa olla sitä korkeampaa kalustetta. Lattiaikkunan edessä sallitaan 0.75 m.
+  windows:[ {side:'N',a:0.89,b:1.97,sill:0.7}, {side:'N',a:3.1,b:4.05,sill:0.75}, {side:'N',a:5.2,b:6.16,sill:0.7}, {side:'S',a:0.83,b:6.01,sill:0.75} ],
+  doorZones:[
+    {k:'entry', label:'eteisen lattia oven edessä', r:{x0:5.8,z0:0.12,x1:6.9,z1:1.08}},
+    {k:'bath', label:'kylpyhuoneen ovi', r:{x0:3.9,z0:5.9,x1:4.75,z1:6.7}},
+    {k:'south', label:'parvekeovi', r:{x0:3.05,z0:10.65,x1:3.86,z1:11.45}},
+    {k:'balc', label:'ranskalainen parveke', r:{x0:3.1,z0:0,x1:4.05,z1:0.7}},
+  ],
+  entryPt:[6.4,0.6],
+  deckUnder:2.2,           // parven alla vapaata (parven päällä 1.60 m: 4.0 - 1.6 - 0.2 rakenne)
+};
+const MODES = {room:'Makuuhuone', semi:'Puoliavoin', open:'Avoin sänky', parvi:'Parvi'};
+
+// ---------- pienet apurit ----------
+function rng(seed){ let a = seed>>>0; return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const U = (R,a,b) => a + R()*(b-a);
+const pick = (R,arr) => arr[Math.floor(R()*arr.length)];
+const clamp = (v,a=0,b=1) => Math.max(a, Math.min(b, v));
+const ov = (a,b,e=0.005) => a.x0 < b.x1-e && b.x0 < a.x1-e && a.z0 < b.z1-e && b.z0 < a.z1-e;
+const gapD = (a,b) => Math.hypot(Math.max(0, a.x0-b.x1, b.x0-a.x1), Math.max(0, a.z0-b.z1, b.z0-a.z1));
+const ptRect = (x,z,r) => Math.hypot(Math.max(0, r.x0-x, x-r.x1), Math.max(0, r.z0-z, z-r.z1));
+const ctr = r => [(r.x0+r.x1)/2, (r.z0+r.z1)/2];
+const area = r => (r.x1-r.x0)*(r.z1-r.z0);
+const inside = (r, o, e=0.01) => r.x0 >= o.x0-e && r.x1 <= o.x1+e && r.z0 >= o.z0-e && r.z1 <= o.z1+e;
+const outB = (r, e=0.01) => r.x0 < -e || r.z0 < -e || r.x1 > P.W+e || r.z1 > P.D+e;
+const clone = o => JSON.parse(JSON.stringify(o));
+function shuffle(R,a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(R()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function wpick(R, arr, wf){ const w = arr.map(wf); let x = R()*w.reduce((a,b)=>a+b,0); for(let i=0;i<arr.length;i++){ x -= w[i]; if(x<=0) return arr[i]; } return arr[arr.length-1]; }
+function ob(rx,rz,ux,uz,nx,nz,a0,a1,d0,d1){
+  const xs = [rx+ux*a0+nx*d0, rx+ux*a1+nx*d0, rx+ux*a0+nx*d1, rx+ux*a1+nx*d1];
+  const zs = [rz+uz*a0+nz*d0, rz+uz*a1+nz*d0, rz+uz*a0+nz*d1, rz+uz*a1+nz*d1];
+  return {x0:Math.min(...xs), x1:Math.max(...xs), z0:Math.min(...zs), z1:Math.max(...zs)};
+}
+const DIRS = [[0,1],[1,0],[0,-1],[-1,0]];
+const winZone = w => w.side==='N' ? {x0:w.a,x1:w.b,z0:0,z1:0.35} : {x0:w.a,x1:w.b,z0:P.D-0.35,z1:P.D};
+
+// ---------- nukkuminen: huoneen seinät ----------
+// sleep = {mode:'room'|'semi', side:'W'|'E', z0, len, wb, door:{side:'N'|'S'|'V', t}}  tai {mode:'open'}  tai {mode:'parvi', parvi:{...}}
+function sleepGeom(s){
+  const {W,D,WT} = P;
+  if(s.mode !== 'room' && s.mode !== 'semi') return {mode:s.mode, room:null, walls:[], door:null};
+  const semi = s.mode === 'semi', h = semi ? 1.1 : P.H;
+  const x0 = s.side==='W' ? 0 : W-s.wb, x1 = s.side==='W' ? s.wb : W;
+  const z0 = Math.max(0, s.z0), z1 = Math.min(D, s.z0 + s.len);
+  const room = {x0, z0, x1, z1}, hasN = z0 > 0.01, hasS = z1 < D-0.01;
+  const ext = {x0: s.side==='E' ? x0-WT : x0, x1: s.side==='W' ? x1+WT : x1};
+  const iw = {};   // sisäseinät: N, S ja pystyseinä V
+  if(hasN) iw.N = {x0:ext.x0, x1:ext.x1, z0:z0-WT, z1:z0, axis:'h'};
+  if(hasS) iw.S = {x0:ext.x0, x1:ext.x1, z0:z1, z1:z1+WT, axis:'h'};
+  iw.V = s.side==='W' ? {x0:x1, x1:x1+WT, z0:z0-(hasN?WT:0), z1:z1+(hasS?WT:0), axis:'v'} : {x0:x0-WT, x1:x0, z0:z0-(hasN?WT:0), z1:z1+(hasS?WT:0), axis:'v'};
+  const dside = iw[s.door.side] ? s.door.side : 'V', w = iw[dside], DW = semi ? 1.3 : 0.9;
+  let gap;
+  if(w.axis==='v'){ const lo = z0+0.1, hi = z1-0.1-DW; gap = lo + clamp(s.door.t)*Math.max(0,hi-lo); }
+  else { const lo = x0+0.1, hi = x1-0.1-DW; gap = lo + clamp(s.door.t)*Math.max(0,hi-lo); }
+  gap = [gap, gap+DW];
+  const walls = [];
+  Object.entries(iw).forEach(([k, r]) => {
+    const parts = k!==dside ? [r] : r.axis==='v' ? [{...r, z1:gap[0]}, {...r, z0:gap[1]}] : [{...r, x1:gap[0]}, {...r, x0:gap[1]}];
+    parts.filter(q => (q.x1-q.x0) > 0.01 && (q.z1-q.z0) > 0.01).forEach(q => walls.push({x0:q.x0,x1:q.x1,z0:q.z0,z1:q.z1,h, side:k}));
+  });
+  let inZ, outZ, drect;
+  if(w.axis==='v'){
+    const xi = s.side==='W' ? [x1-0.85, x1] : [x0, x0+0.85], xo = s.side==='W' ? [x1+WT, x1+WT+0.9] : [x0-WT-0.9, x0-WT];
+    inZ = {x0:xi[0],x1:xi[1],z0:gap[0],z1:gap[1]}; outZ = {x0:xo[0],x1:xo[1],z0:gap[0],z1:gap[1]}; drect = {x0:w.x0,x1:w.x1,z0:gap[0],z1:gap[1]};
+  } else {
+    const zi = dside==='N' ? [z0, z0+0.85] : [z1-0.85, z1], zo = dside==='N' ? [z0-WT-0.9, z0-WT] : [z1+WT, z1+WT+0.9];
+    inZ = {x0:gap[0],x1:gap[1],z0:zi[0],z1:zi[1]}; outZ = {x0:gap[0],x1:gap[1],z0:zo[0],z1:zo[1]}; drect = {x0:gap[0],x1:gap[1],z0:w.z0,z1:w.z1};
+  }
+  return {mode:s.mode, semi, room, walls, iw, door:{side:dside, axis:w.axis, gap, swingIn:inZ, landing:outZ, rect:drect, swing:!semi}, side:s.side, hasN, hasS};
+}
+
+function seg(key, region, h, l, a, b, n, gaps){
+  let parts = [[a,b]];
+  (gaps||[]).forEach(([g0,g1]) => { parts = parts.flatMap(([p,q]) => (g1<=p||g0>=q) ? [[p,q]] : [[p,g0],[g1,q]]); });
+  return parts.filter(([p,q]) => q-p > 0.3).map(([p,q]) => ({key, region, h, l, a:p, b:q, n}));
+}
+const lineRect = s => s.h ? {x0:s.a, x1:s.b, z0:s.l-0.01, z1:s.l+0.01} : {x0:s.l-0.01, x1:s.l+0.01, z0:s.a, z1:s.b};
+function buildLines(S){
+  const {W,D,WT} = P, L = [], r = S.room;
+  if(!r){
+    L.push(...seg('N','main',true,0,0,W,1), ...seg('S','main',true,D,0,W,-1), ...seg('W','main',false,0,0,D,1),
+           ...seg('E','main',false,W,1.08,4.3,-1), ...seg('E','main',false,W,7.8,D,-1));
+  } else {
+    const xs = [S.side==='E' ? r.x0-WT : r.x0, S.side==='W' ? r.x1+WT : r.x1], zs = [r.z0-(S.hasN?WT:0), r.z1+(S.hasS?WT:0)];
+    L.push(...seg('N','main',true,0,0,W,1, r.z0 < 0.01 ? [xs] : []), ...seg('S','main',true,D,0,W,-1, r.z1 > D-0.01 ? [xs] : []));
+    L.push(...seg('W','main',false,0,0,D,1, S.side==='W' ? [zs] : []));
+    L.push(...seg('E','main',false,W,1.08,4.3,-1, S.side==='E' ? [zs] : []), ...seg('E','main',false,W,7.8,D,-1, S.side==='E' ? [zs] : []));
+    // sisäpinnat (iO = ulkoseinä, iV = pystysuora väliseinä)
+    const dg = S.door.gap, ds = S.door.side;
+    L.push(...seg('iN','bed',true, r.z0, r.x0, r.x1, 1, ds==='N' ? [dg] : []));
+    L.push(...seg('iS','bed',true, r.z1, r.x0, r.x1, -1, ds==='S' ? [dg] : []));
+    L.push(...seg(S.side==='W' ? 'iO' : 'iV','bed',false, r.x0, r.z0, r.z1, 1, S.side==='E' && ds==='V' ? [dg] : []));
+    L.push(...seg(S.side==='W' ? 'iV' : 'iO','bed',false, r.x1, r.z0, r.z1, -1, S.side==='W' && ds==='V' ? [dg] : []));
+    // ulkopinnat (oleskelun puolelle)
+    const iw = S.iw;
+    if(iw.N) L.push(...seg('oN','main',true, iw.N.z0, iw.N.x0, iw.N.x1, -1, ds==='N' ? [dg] : []));
+    if(iw.S) L.push(...seg('oS','main',true, iw.S.z1, iw.S.x0, iw.S.x1, 1, ds==='S' ? [dg] : []));
+    L.push(...seg('oV','main',false, S.side==='W' ? iw.V.x1 : iw.V.x0, iw.V.z0, iw.V.z1, S.side==='W' ? 1 : -1, ds==='V' ? [dg] : []));
+  }
+  L.push(...seg('bathW','main',false,4.75, 4.3, 5.9, -1), ...seg('bathW','main',false,4.75, 6.7, 7.5, -1),
+         ...seg('shN','main',true,4.3, 4.75, W, -1), ...seg('bathS','main',true,7.5, 4.75, 5.7, 1), ...seg('shS','main',true,7.8, 5.7, W, 1));
+  return L.filter(s => !(s.region==='main' && r && ['bathW','shN','bathS','shS'].includes(s.key) && ov(lineRect(s), r)));
+}
+function corners(lines){
+  const out = [], end = (s,w) => s.h ? [w?s.b:s.a, s.l] : [s.l, w?s.b:s.a];
+  const dirFrom = (s,w) => s.h ? [w?-1:1, 0] : [0, w?-1:1];
+  const nv = s => s.h ? [0, s.n] : [s.n, 0];
+  for(const A of lines) for(const Bs of lines){
+    if(A===Bs || A.h===Bs.h || A.region!=='main' || Bs.region!=='main') continue;
+    for(const wa of [0,1]) for(const wb of [0,1]){
+      const pa = end(A,wa), pb = end(Bs,wb);
+      if(Math.abs(pa[0]-pb[0])>1e-6 || Math.abs(pa[1]-pb[1])>1e-6) continue;
+      const da = dirFrom(A,wa), db = dirFrom(Bs,wb), na = nv(A), nb = nv(Bs);
+      if(da[0]===nb[0] && da[1]===nb[1] && db[0]===na[0] && db[1]===na[1]) out.push({A, wa, B:Bs, wb, p:pa});
+    }
+  }
+  return out;
+}
+const lineFrame = s => s.h ? {rx:0, rz:s.l, ux:1, uz:0, nx:0, nz:s.n} : {rx:s.l, rz:0, ux:0, uz:1, nx:s.n, nz:0};
+function findSeg(lines, key, c, L){ return lines.find(s => s.key===key && c >= s.a-0.005 && c+L <= s.b+0.005) || null; }
+
+// ---------- kalusteet ----------
+const KM = { F:{w:0.6, h:2.2, label:'jääkaappipakastin'}, O:{w:0.6, h:2.2, label:'uunikaappi'}, S:{w:0.8, h:0.92, label:'allas'}, DW:{w:0.6, h:0.92, label:'astianpesukone'},
+             H:{w:0.8, h:0.92, label:'liesi'}, T:{h:0.92, label:'työtaso'} };
+const modW = m => m.w ?? KM[m.k].w;
+const TYPES = {
+  bed:{label:'Sänky', d:2.0, h:0.5}, wardrobe:{label:'Vaatekaapit', d:0.6, h:2.4, zone:0.7}, coat:{label:'Eteiskaapit', d:0.6, h:2.4, zone:0.8},
+  storage:{label:'Kaapisto', d:0.45, h:2.4, zone:0.7}, desk:{label:'Työpöytä', d:0.8, h:0.75, zone:1.0}, tv:{label:'TV-taso', d:0.42, h:0.5},
+  sofa:{label:'Sohva', d:1.0, h:0.7}, table:{label:'Ruokapöytä', h:0.75}, krun:{label:'Keittiö', d:0.62}, kisl:{label:'Saareke'},
+};
+const hasRoom = g => g.sleep.mode==='room' || g.sleep.mode==='semi';
+const bedRegion = g => hasRoom(g) ? 'bed' : 'main';
+
+// parvi: kansi seinän vieressä (ei koskaan kylpyhuoneen päälle: siellä on tekninen tila), jyrkkä porras (65 cm) kannen päähän.
+// use: 'bed' = nukkumaparvi, 'storage' = varastoparvi, 'work' = työparvi (työpöytä kannella). Parvi saa pisteitä vain siitä, mitä se korvaa lattialla.
+function parviGeom(pv, lines, use){
+  if(!pv || pv.type !== 'wall') return {ok:false};
+  const s = findSeg(lines, pv.wall, pv.c, pv.L); if(!s) return {ok:false};
+  const f = lineFrame(s), fr = (a0,a1,d0,d1) => ob(f.rx,f.rz,f.ux,f.uz,f.nx,f.nz,a0,a1,d0,d1);
+  const SL = 2.0, st = pv.side ? [pv.c+pv.L, pv.c+pv.L+SL] : [pv.c-SL, pv.c], ld = pv.side ? [st[1], st[1]+0.8] : [st[0]-0.8, st[0]];
+  const ba = pv.side ? pv.c+0.05 : pv.c+pv.L-2.05;   // sänky tai pöytä kannen kaukaiseen päähän seinää vasten
+  const item = use==='bed' ? fr(ba, ba+2.0, 0.02, 1.62) : use==='work' ? fr(pv.side ? pv.c+0.05 : pv.c+pv.L-1.85, pv.side ? pv.c+1.85 : pv.c+pv.L-0.05, 0.02, 0.72) : null;
+  return {use, deck:fr(pv.c, pv.c+pv.L, 0, pv.dd), stair:fr(st[0], st[1], 0, 0.65), land:fr(ld[0], ld[1], 0, 0.65), bed:use==='bed' ? item : null, desk:use==='work' ? item : null, ok:true, stairOn:!!findSeg(lines, pv.wall, st[0], SL), line:s};
+}
+const hasLoft = g => !!(g.loft && g.sleep.mode !== 'parvi');
+
+// genomi -> kalusteet (suorakulmiot, vapaat vyöhykkeet, istumapaikat)
+function resolve(g){
+  const S = sleepGeom(g.sleep), lines = buildLines(S);
+  const els = [], bad = [], bReg = bedRegion(g);
+  let parvi = null, loft = null;
+  const wallEl = (it, type, L, d, label, region) => {
+    const s = findSeg(lines, it.wall, it.c, L);
+    if(!s){ bad.push(`${label}: ei mahdu seinälle`); return null; }
+    if(region && s.region !== region){ bad.push(`${label}: väärä huone`); return null; }
+    const f = lineFrame(s);
+    return {s, f, r:ob(f.rx,f.rz,f.ux,f.uz,f.nx,f.nz, it.c, it.c+L, 0, d), zoneAt:(k, a0=it.c, a1=it.c+L) => ob(f.rx,f.rz,f.ux,f.uz,f.nx,f.nz, a0, a1, d, d+k)};
+  };
+  if(g.sleep.mode === 'parvi'){
+    parvi = parviGeom(g.sleep.parvi, lines, 'bed');
+    if(!parvi.ok) bad.push('Parvi: ei mahdu seinälle');
+    else {
+      if(!parvi.stairOn) bad.push('Parven portaalle ei ole seinää');
+      els.push({t:'stair', label:'Parven porras 65', r:parvi.stair, h:2.4, ii:-1, zones:[{r:parvi.land, reach:'main', label:'portaan juuri'}]});
+    }
+  }
+  if(hasLoft(g)){
+    loft = parviGeom(g.loft, lines, g.loft.use);
+    if(!loft.ok) bad.push('Parvi: ei mahdu seinälle');
+    else {
+      if(!loft.stairOn) bad.push('Parven portaalle ei ole seinää');
+      els.push({t:'stair', label:'Parven porras 65', r:loft.stair, h:2.4, ii:-2, zones:[{r:loft.land, reach:'main', label:'portaan juuri'}]});
+    }
+  }
+  for(let ii=0; ii<g.items.length; ii++){
+    const it = g.items[ii], push = e => { e.ii = ii; els.push(e); };
+    const T = TYPES[it.t];
+    if(it.t === 'bed'){
+      if(it.free){
+        const [nx,nz] = DIRS[it.dir], ux = -nz, uz = nx, fr = (a0,a1,d0,d1) => ob(it.x,it.z,ux,uz,nx,nz,a0,a1,d0,d1);
+        push({t:'bed', label:'Sänky 160', r:fr(-0.8,0.8,0,2.0), h:0.5, n:[nx,nz], free:true, zones:[{r:fr(-1.4,-0.8,0.3,2.0), reach:'narrow', label:'sängyn vierus'}, {r:fr(0.8,1.4,0.3,2.0), reach:'narrow', label:'sängyn vierus'}, {r:fr(-0.8,0.8,2.0,2.5), label:'sängyn jalkopää'}]});
+        push({t:'divider', label:'Sängynpäätykaappi', r:fr(-1.1,1.1,-0.4,0), h:1.3, zones:[{r:fr(-1.1,1.1,-1.1,-0.4), reach:'main', label:'päätykaapin ovet'}]});
+        continue;
+      }
+      const w = wallEl(it, 'bed', 1.6, 2.0, 'Sänky', bReg); if(!w) continue;
+      const f = w.f, fr = (a0,a1,d0,d1) => ob(f.rx,f.rz,f.ux,f.uz,f.nx,f.nz,a0,a1,d0,d1);
+      push({t:'bed', label:'Sänky 160', r:w.r, h:0.5, n:[f.nx,f.nz], line:w.s, zones:[{r:fr(it.c-0.6,it.c,0.3,2.0), reach:'narrow', label:'sängyn vierus'}, {r:fr(it.c+1.6,it.c+2.2,0.3,2.0), reach:'narrow', label:'sängyn vierus'}, {r:w.zoneAt(0.5), label:'sängyn jalkopää'}]});
+    } else if(['wardrobe','coat','storage','desk'].includes(it.t)){
+      const reg = it.t==='wardrobe' ? bReg : it.t==='coat' ? 'main' : null;
+      const d = it.d || T.d, w = wallEl(it, it.t, it.L, d, T.label, reg); if(!w) continue;
+      push({t:it.t, label:`${T.label} ${Math.round(it.L*100)}`, r:w.r, h:T.h, n:[w.f.nx,w.f.nz], line:w.s, L:it.L, zones:[{r:w.zoneAt(T.zone), reach:'main', label:it.t==='desk'?'tuolin tila':'ovien edusta'}]});
+    } else if(it.t === 'living'){
+      const w = wallEl(it.tv, 'tv', it.tv.L, 0.42, 'TV-taso', 'main'); if(!w) continue;
+      const f = w.f, tvc = it.tv.c + it.tv.L/2, sc = tvc + it.sofa.off, dv = it.sofa.dv, fr = (a0,a1,d0,d1) => ob(f.rx,f.rz,f.ux,f.uz,f.nx,f.nz,a0,a1,d0,d1);
+      push({t:'tv', label:'TV-taso + 65"', r:w.r, h:0.5, tvh:1.8, n:[f.nx,f.nz], line:w.s, tvRect:fr(tvc-0.725, tvc+0.725, 0, 0.05), zones:[]});
+      push({t:'sofa', label:`Sohva ${Math.round(it.sofa.L*100)}`, r:fr(sc-it.sofa.L/2, sc+it.sofa.L/2, dv-0.65, dv+0.35), h:0.7, n:[-f.nx,-f.nz], dv, zones:[{r:fr(tvc-0.72, tvc+0.72, 0.42, dv-0.65), reach:'main', label:'näkymä TV:hen'}]});
+    } else if(it.t === 'table'){
+      const [lw, dw] = it.size===6 ? [1.8, 0.9] : [1.4, 0.8], [ux,uz] = it.dir ? [0,1] : [1,0], [nx,nz] = it.dir ? [1,0] : [0,1];
+      const r = ob(it.x,it.z,ux,uz,nx,nz,-lw/2,lw/2,-dw/2,dw/2);
+      const seats = [], pos = it.size===6 ? [-0.6,0,0.6] : [-0.35,0.35];
+      for(const sgn of [1,-1]) for(const a of pos) seats.push({x:it.x+ux*a+nx*sgn*(dw/2+0.45), z:it.z+uz*a+nz*sgn*(dw/2+0.45), fx:-nx*sgn, fz:-nz*sgn});
+      push({t:'table', label:`Ruokapöytä ${it.size}`, r, h:0.75, seats, zones:[
+        {r:ob(it.x,it.z,ux,uz,nx,nz,-lw/2,lw/2,dw/2,dw/2+0.75), reach:'main', label:'tuolit'}, {r:ob(it.x,it.z,ux,uz,nx,nz,-lw/2,lw/2,-dw/2-0.75,-dw/2), reach:'main', label:'tuolit'}]});
+    } else if(it.t === 'kitchen'){
+      it.runs.forEach((run, ri) => {
+        const L = run.mods.reduce((s,m) => s+modW(m), 0), w = wallEl(run, 'krun', L, 0.62, 'Keittiö', 'main');
+        if(!w) return;
+        const f = w.f; let a = run.c;
+        const mods = run.mods.map(m => { const mw = modW(m), r = ob(f.rx,f.rz,f.ux,f.uz,f.nx,f.nz, a, a+mw, 0, 0.62); a += mw; return {k:m.k, r, h:KM[m.k].h}; });
+        push({t:'krun', label:`Keittiö ${Math.round(L*100)}`, r:w.r, h:0.92, n:[f.nx,f.nz], line:w.s, mods, run:ri, zones:[{r:w.zoneAt(1.0), reach:'main', label:'keittiön edusta'}]});
+      });
+      const isl = it.island;
+      if(isl){
+        const [nx,nz] = DIRS[isl.dir], ux = -nz, uz = nx, L = isl.mods.reduce((s,m) => s+modW(m), 0), dd = 0.92 + (isl.seats ? 0.3 : 0);
+        const r = ob(isl.x,isl.z,ux,uz,nx,nz,-L/2,L/2,-dd,0);
+        let a = -L/2;
+        const mods = isl.mods.map(m => { const mw = modW(m), mr = ob(isl.x,isl.z,ux,uz,nx,nz, a, a+mw, -0.62, 0); a += mw; return {k:m.k, r:mr, h:0.92}; });
+        const zones = [{r:ob(isl.x,isl.z,ux,uz,nx,nz,-L/2,L/2,0,1.0), reach:'main', label:'saarekkeen työpuoli'}], seats = [];
+        if(isl.seats){
+          zones.push({r:ob(isl.x,isl.z,ux,uz,nx,nz,-L/2,L/2,-dd-0.7,-dd), reach:'main', label:'baarijakkarat'});
+          const n = Math.floor(L/0.6);
+          for(let k=0;k<n;k++){ const a2 = -L/2 + (k+0.5)*L/n; seats.push({x:isl.x+ux*a2-nx*(dd+0.35), z:isl.z+uz*a2-nz*(dd+0.35), fx:nx, fz:nz, stool:true}); }
+        }
+        push({t:'kisl', label:`Saareke ${Math.round(L*100)}`, r, h:0.92, n:[nx,nz], mods, seats, zones});
+      }
+    }
+  }
+  return {g, S, lines, els, bad, parvi, loft, decks:[parvi, loft].filter(d => d && d.ok)};
+}
+
+// ---------- arviointi ----------
+const DEFAULT_RULES = { path:0.75, bedSide:0.55, sinkShaft:2.5, face:2.2, minSeats:2, coatDist:3.5, tvMin:2.0, tvMax:3.6, bedMin:8 };
+const SOFT = [
+  {k:'light',   label:'Olohuoneen valo (sohva ikkunan lähellä)', w:2},
+  {k:'dlight',  label:'Ruokailun valo', w:1},
+  {k:'open',    label:'Avara lattia (suurin vapaa neliö)', w:2},
+  {k:'store',   label:'Säilytystilaa (korkeat kaapit)', w:1.5},
+  {k:'top',     label:'Työtasoa keittiössä', w:1.5},
+  {k:'shaft',   label:'Allas lähellä kuilua', w:1.5},
+  {k:'tri',     label:'Työkolmio allas–liesi–jääkaappi', w:1},
+  {k:'prep',    label:'Tilaa altaan ja lieden välissä', w:1},
+  {k:'hood',    label:'Liesi seinällä (liesituuletin)', w:0.5},
+  {k:'view',    label:'TV-katseluetäisyys ≈ 2,6 m', w:1},
+  {k:'bedsz',   label:'Makuutila sopivan kokoinen', w:1},
+  {k:'sleeplight', label:'Luonnonvalo nukkumapaikalle', w:1.5},
+  {k:'bedview', label:'Sängystä ei näe koko asuntoa (ruokapöytä, keittiö, ovi)', w:1},
+  {k:'priv',    label:'Nukkumisen rauha (huone > parvi > puoliavoin > avoin)', w:0.5},
+  {k:'pshade',  label:'Parvi ei varjosta ikkunoita', w:1},
+  {k:'flow',    label:'Kulkureitit eivät kulje sängyn ohi tai TV:n edestä', w:1.5},
+  {k:'bedquiet',label:'Sänky kaukana keittiöstä, ruokapöydästä ja ovesta', w:1.5},
+  {k:'dress',   label:'Vaatekaapit sängyn lähellä', w:1},
+  {k:'south',   label:'Etelän ikkunaseinä oleskelulle (ei työpöytää, sänkyä tai kaappeja)', w:1.5},
+  {k:'tidy',    label:'Ei turhaa: yksi ruokapaikka, kaapit ryhmissä', w:1},
+  {k:'desk',    label:'Työpöytä päivänvalossa', w:1},
+  {k:'seats',   label:'Ruokapaikkoja 4+', w:1},
+  {k:'dinekit', label:'Ruokailu lähellä keittiötä', w:1},
+  {k:'entryk',  label:'Lyhyt matka ovelta keittiöön', w:0.5},
+  {k:'bedbath', label:'Lyhyt matka sängyltä kylpyyn', w:0.5},
+];
+
+function makeGrid(){ const nx = Math.round(P.W/RES), nz = Math.round(P.D/RES); return {nx, nz, a:new Uint8Array(nx*nz)}; }
+function idxRange(G, r){ return [Math.max(0, Math.ceil(r.x0/RES-0.5)), Math.min(G.nx-1, Math.floor(r.x1/RES-0.5)), Math.max(0, Math.ceil(r.z0/RES-0.5)), Math.min(G.nz-1, Math.floor(r.z1/RES-0.5))]; }
+function fill(G, r, v=1){ const [i0,i1,j0,j1] = idxRange(G, r); for(let j=j0;j<=j1;j++) for(let i=i0;i<=i1;i++) G.a[j*G.nx+i] = v; }
+function cellsOf(G, r){ const out = [], [i0,i1,j0,j1] = idxRange(G, r); for(let j=j0;j<=j1;j++) for(let i=i0;i<=i1;i++) out.push(j*G.nx+i); return out; }
+function chamfer(G){
+  const {nx, nz, a} = G, d = new Float32Array(nx*nz), S = 1.4142;
+  for(let k=0;k<d.length;k++) d[k] = a[k] ? 0 : 1e9;
+  for(let j=0;j<nz;j++) for(let i=0;i<nx;i++){ const k=j*nx+i; let v=d[k]; if(!v) continue;
+    const l = i>0 ? d[k-1]+1 : 1, u = j>0 ? d[k-nx]+1 : 1, ul = (i>0&&j>0) ? d[k-nx-1]+S : S, ur = (i<nx-1&&j>0) ? d[k-nx+1]+S : S;
+    if(l<v) v=l; if(u<v) v=u; if(ul<v) v=ul; if(ur<v) v=ur; d[k]=v; }
+  for(let j=nz-1;j>=0;j--) for(let i=nx-1;i>=0;i--){ const k=j*nx+i; let v=d[k]; if(!v) continue;
+    const r = i<nx-1 ? d[k+1]+1 : 1, b = j<nz-1 ? d[k+nx]+1 : 1, br = (i<nx-1&&j<nz-1) ? d[k+nx+1]+S : S, bl = (i>0&&j<nz-1) ? d[k+nx-1]+S : S;
+    if(r<v) v=r; if(b<v) v=b; if(br<v) v=br; if(bl<v) v=bl; d[k]=v; }
+  return d;
+}
+const NB = [[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],[1,1,1.414],[1,-1,1.414],[-1,1,1.414],[-1,-1,1.414]];
+function bfs(G, dist, r, starts){
+  const {nx, nz} = G, N = nx*nz, thr = r/RES - 1e-6;
+  const D = new Float32Array(N), q = new Int32Array(N*4), inq = new Uint8Array(N); let h=0, t=0;
+  for(let k=0;k<N;k++) D[k] = Infinity;
+  for(const s of starts) if(dist[s] >= thr && D[s]===Infinity){ D[s]=0; q[t++]=s; inq[s]=1; }
+  while(h<t){ const k=q[h++]; inq[k]=0; const i=k%nx, j=(k/nx)|0, dk=D[k];
+    for(let n=0;n<8;n++){ const di=NB[n][0], dj=NB[n][1], ii=i+di, jj=j+dj; if(ii<0||jj<0||ii>=nx||jj>=nz) continue; const kk=jj*nx+ii;
+      if(dist[kk] < thr) continue; const nd = dk+NB[n][2]; if(D[kk] <= nd) continue;
+      if(di&&dj && (dist[j*nx+ii] < thr || dist[jj*nx+i] < thr)) continue;
+      D[kk] = nd; if(!inq[kk] && t < q.length){ q[t++] = kk; inq[kk]=1; } } }
+  return D;
+}
+// reitti alueelta takaisin lähtöön (laskeva etäisyys)
+function trace(G, D, r){
+  let k = -1, m = Infinity; for(const c of cellsOf(G, r)) if(D[c] < m){ m = D[c]; k = c; }
+  const out = []; if(k < 0 || m === Infinity) return out;
+  for(let n=0; n<4000 && D[k] > 0; n++){ out.push(k); const i = k%G.nx, j = (k/G.nx)|0; let best = k;
+    for(const [di,dj] of NB){ const ii=i+di, jj=j+dj; if(ii<0||jj<0||ii>=G.nx||jj>=G.nz) continue; const kk=jj*G.nx+ii; if(D[kk] < D[best]) best = kk; }
+    if(best === k) break; k = best; }
+  return out;
+}
+function zoneDist(G, D, r){ let m = Infinity; for(const k of cellsOf(G, r)) if(D[k] < m) m = D[k]; return m*RES; }
+function maxSquare(G){ const {nx, nz, a} = G, dp = new Uint16Array(nx*nz); let best = 0;
+  for(let j=0;j<nz;j++) for(let i=0;i<nx;i++){ const k=j*nx+i; if(a[k]) continue;
+    const v = (i&&j) ? 1+Math.min(dp[k-1], dp[k-nx], dp[k-nx-1]) : 1; dp[k]=v; if(v>best) best=v; }
+  return best*RES; }
+function ray(G, x, z, fx, fz, maxD){
+  for(let t=0.05; t<=maxD; t+=RES/2){
+    const px = x+fx*t, pz = z+fz*t;
+    if(px<0||pz<0||px>P.W||pz>P.D){
+      const side = pz<0 ? 'N' : pz>P.D ? 'S' : null;
+      if(side && P.windows.some(w => w.side===side && px>=w.a && px<=w.b)) return Infinity;
+      return t;
+    }
+    const i = Math.floor(px/RES), j = Math.floor(pz/RES);
+    if(i>=0&&j>=0&&i<G.nx&&j<G.nz && G.a[j*G.nx+i]) return t;
+  }
+  return Infinity;
+}
+
+function evaluate(lay, rules=DEFAULT_RULES, weights=null){
+  const {S, els, parvi} = lay, decks = lay.decks || [], loft = lay.loft && lay.loft.ok ? lay.loft : null, g = lay.g, viol = [...lay.bad], hit = new Set(), {D} = P, room = S.room, mode = g.sleep.mode;
+  const V = (msg, ...who) => { viol.push(msg); who.forEach(e => e && hit.add(e)); };
+  const statics = [...P.fixed, ...S.walls];
+  const all = []; els.forEach(e => { if(e.mods && e.t==='krun') e.mods.forEach(m => all.push({e, r:m.r, h:m.h})); else all.push({e, r:e.r, h:e.h}); });
+  const inRoomOK = e => e.t==='bed' || e.t==='wardrobe' || e.t==='desk' || e.t==='storage';
+  // 1. päällekkäisyydet ja rajat
+  els.forEach((e,i) => {
+    const r = e.r;
+    if(outB(r, 0.005)) V(`${e.label}: ulkoseinän läpi`, e);
+    if(statics.some(s => ov(r,s))) V(`${e.label}: seinän tai kylpyhuoneen päällä`, e);
+    for(let j=i+1;j<els.length;j++) if(ov(r, els[j].r)) V(`${e.label} ja ${els[j].label} päällekkäin`, e, els[j]);
+    if(room){
+      if(!inRoomOK(e) && ov(r, room)) V(`${e.label}: makuuhuoneen puolella`, e);
+      if((e.t==='bed'||e.t==='wardrobe') && !inside(r, room)) V(`${e.label}: ei makuuhuoneessa`, e);
+      if((e.t==='desk'||e.t==='storage') && ov(r, room) && !inside(r, room)) V(`${e.label}: makuuhuoneen seinän läpi`, e);
+    }
+  });
+  // 2. vapaana pidettävät vyöhykkeet
+  const zones = [];
+  els.forEach(e => e.zones.forEach(z => zones.push({...z, e})));
+  P.doorZones.forEach(z => zones.push({r:z.r, reach:'main', label:z.label, door:z.k}));
+  if(S.door){ zones.push({r:S.door.swingIn, reach:'main', label:S.semi ? 'aukon sisäpuoli' : 'makuuhuoneen oven kääntöala', door:'bedIn'});
+              zones.push({r:S.door.landing, reach:'main', label:S.semi ? 'aukon edusta' : 'makuuhuoneen oven edusta', door:'bedOut'}); }
+  zones.forEach(z => {
+    const blk = els.find(o => o !== z.e && ov(z.r, o.r) && !(z.e && z.e.t==='krun' && o.t==='krun') && !(z.e && o.ii >= 0 && z.e.ii===o.ii && z.e.t!=='krun'));
+    if(blk) V(`${blk.label} on ${z.label}${z.e ? ` (${z.e.label})` : ''} -alueella`, blk, z.e);
+    if(outB(z.r) || statics.some(s => ov(z.r, s))) V(`${z.label}${z.e ? ` (${z.e.label})` : ''}: seinä edessä`, z.e);
+  });
+  // 3. ikkunat ja makuuhuoneen ikkuna
+  P.windows.forEach(w => { const wr = winZone(w);
+    all.forEach(o => { const h = Math.max(o.h, o.e.tvh||0); if(h > w.sill+0.01 && ov(o.r, wr)) V(`${o.e.label} peittää ikkunaa`, o.e); });
+    S.walls.forEach(s => { if(s.h > w.sill+0.01 && ov(s, wr) && (s.x1-s.x0) > 0.16) V('Makuuhuoneen seinä ikkunan edessä'); }); });   // ikkunaan päättyvä väliseinä (karmin kohdalla) sallitaan
+  if(mode==='room' && !P.windows.some(w => (w.side==='N' ? room.z0 < 0.01 : room.z1 > D-0.01) && Math.min(w.b, room.x1) - Math.max(w.a, room.x0) > 0.5)) V('Makuuhuoneessa ei ole ikkunaa');
+  // 4. parvi
+  decks.forEach(dk => {
+    if(outB(dk.deck)) V('Parvi ulkoseinän läpi');
+    if(ov(dk.deck, P.bathTop) || P.fixed.some(f => ov(dk.deck, f))) V('Parvi kylpyhuoneen teknisen tilan päällä');
+    if(decks.length > 1 && dk === decks[1] && ov(dk.deck, decks[0].deck)) V('Parvet päällekkäin');
+    all.forEach(o => { if(o.h > P.deckUnder && ov(o.r, dk.deck)) V(`${o.e.label} ei mahdu parven alle (tilaa ${P.deckUnder.toFixed(1)} m)`, o.e); });
+    S.walls.forEach(w => { if(w.h > P.deckUnder && ov(w, dk.deck)) V('Parvi makuuhuoneen seinän päällä'); });
+  });
+  // 5. kulku: ruudukko, etäisyysmuunnos ja leveyshaku ovelta
+  const G = makeGrid(); statics.forEach(s => fill(G, s)); els.forEach(e => fill(G, e.r));
+  const dist = chamfer(G), start = [Math.floor(P.entryPt[1]/RES)*G.nx + Math.floor(P.entryPt[0]/RES)];
+  const Dm = bfs(G, dist, rules.path/2, start), Dn = bfs(G, dist, rules.bedSide/2, start);
+  zones.forEach(z => { if(!z.reach) return; const d = zoneDist(G, z.reach==='narrow' ? Dn : Dm, z.r);
+    if(z.e) z.e._d = Math.min(z.e._d ?? Infinity, d);
+    if(d === Infinity) V(`Ei pääse: ${z.label}${z.e ? ` (${z.e.label})` : ''}`, z.e); });
+  // 6. keittiö
+  const kmods = els.filter(e => e.t==='krun'||e.t==='kisl').flatMap(e => e.mods.map(m => ({...m, e})));
+  const km = k => kmods.filter(m => m.k===k);
+  ['F','S','DW','H'].forEach(k => { if(!km(k).length) V(`Keittiöstä puuttuu ${KM[k].label}`); });
+  const Sk = km('S')[0], Hm = km('H')[0], F = km('F')[0], DWm = km('DW')[0];
+  let shaftD = Infinity, prepD = null;
+  if(Sk && Hm){ prepD = gapD(Sk.r, Hm.r); if(prepD < 0.6) V(`Liesi ja allas vierekkäin (${Math.round(prepD*100)} cm välissä)`, Sk.e, Hm.e); }
+  if(Sk && DWm && gapD(Sk.r, DWm.r) > 0.02) V('Astianpesukone ei ole altaan vieressä', DWm.e);
+  // keittiö kiinni kylpyhuoneen pohjois- tai eteläkyljessä; rivit yhtenäisiä; allas ja astianpesukone seinärivissä
+  { const kr = els.filter(e => e.t==='krun'), bt = P.bathTop, side = r => gapD(r, bt) < 0.02 && (r.z1 <= bt.z0+0.02 || r.z0 >= bt.z1-0.32);
+    const con = new Set(kr.filter(e => side(e.r)));
+    let grow = true; while(grow){ grow = false; kr.forEach(e => { if(!con.has(e) && [...con].some(c => gapD(c.r, e.r) < 0.02)){ con.add(e); grow = true; } }); }
+    if(kr.length && !con.size) V('Keittiö ei ole kiinni kylpyhuoneen pohjois- tai eteläpuolella', ...kr);
+    kr.filter(e => !con.has(e)).forEach(e => con.size && V('Keittiörivi irti muusta keittiöstä', e));
+    const isl = els.find(e => e.t==='kisl');
+    if(isl && isl.mods.some(m => m.k==='S' || m.k==='DW')) V('Allas saarekkeessa (ei viemäriä)', isl);
+    if(Sk && Sk.e.t==='krun' && !con.has(Sk.e)) V('Allas ei ole kylpyhuoneen vieressä olevassa keittiössä', Sk.e);
+    if(isl && kr.length && Math.min(...kr.map(k => gapD(k.r, isl.r))) > 1.5) V('Saareke kaukana keittiöstä', isl); }
+  if(Sk){ const [sx,sz] = ctr(Sk.r); shaftD = Math.min(...P.shafts.map(r => ptRect(sx,sz,r))); if(shaftD > rules.sinkShaft) V(`Allas ${shaftD.toFixed(1)} m kuilusta`, Sk.e); }
+  // 7. istumapaikat: kukaan ei syö seinään päin
+  const VG = makeGrid(); P.fixed.forEach(s => fill(VG, s)); S.walls.forEach(s => { if(s.h > 1.3) fill(VG, s); }); all.forEach(o => { if(o.h >= 1.3) fill(VG, o.r); });
+  let seats = 0;
+  els.forEach(e => (e.seats||[]).forEach(s => { seats++; const d = ray(VG, s.x, s.z, s.fx, s.fz, rules.face);
+    if(d < rules.face){ V(`${e.label}: ruokailija katsoo seinään (${d.toFixed(1)} m)`, e); s.bad = true; } }));
+  if(seats < rules.minSeats) V(`Ruokapaikkoja vain ${seats}`);
+  // 8. muut
+  const sofa = els.find(e => e.t==='sofa'), desk = els.find(e => e.t==='desk'), coat = els.find(e => e.t==='coat'), bedEl = els.find(e => e.t==='bed');
+  if(!sofa) V('Olohuone puuttuu'); else if(sofa.dv < rules.tvMin || sofa.dv > rules.tvMax) V(`TV-etäisyys ${sofa.dv.toFixed(1)} m`, sofa);
+  const deskR = desk ? desk.r : loft && loft.desk ? loft.desk : null;
+  if(!deskR) V('Työpöytä puuttuu');
+  if(!coat) V('Eteiskaapit puuttuvat'); else if((coat._d ?? Infinity) > rules.coatDist) V(`Eteiskaapit ${coat._d===Infinity?'–':coat._d.toFixed(1)} m ovelta`, coat);
+  if(!els.some(e => e.t==='wardrobe')) V('Vaatekaapit puuttuvat');
+  if(mode!=='parvi' && !bedEl) V('Sänky puuttuu');
+  const sleepA = room ? area(room) : parvi && parvi.ok ? area(parvi.deck) : 0;
+  if(mode==='room' && sleepA < rules.bedMin) V(`Makuuhuone ${sleepA.toFixed(1)} m²`);
+
+  // ---------- pehmeät pisteet (0..1) ----------
+  const s = {};
+  const winD = (x,z) => Math.min(...P.windows.map(w => w.side==='N' ? ptRect(x,z,{x0:w.a,x1:w.b,z0:0,z1:0}) * (w.sill>0.72 ? 1 : 1.6) : ptRect(x,z,{x0:w.a,x1:w.b,z0:D,z1:D})));
+  s.light = sofa ? clamp(1 - (winD(...ctr(sofa.r)) - 1)/5) : 0;
+  const dine = els.find(e => e.t==='table') || els.find(e => e.t==='kisl' && e.seats.length);
+  s.dlight = dine ? clamp(1 - (winD(...ctr(dine.r)) - 1)/5) : 0;
+  // parven alla (2,2 m) oleskelu ja ruokailu tuntuvat matalilta
+  const under = e => e && decks.some(dk => ov(e.r, dk.deck));
+  if(under(sofa)) s.light *= 0.5; if(under(dine)) s.dlight *= 0.5;
+  const OG = makeGrid(); statics.forEach(r => fill(OG, r)); if(mode==='room') fill(OG, room); els.forEach(e => fill(OG, e.r));
+  decks.forEach(dk => fill(OG, dk.deck));        // matala tila parven alla ei tunnu avaralta
+  const sq = maxSquare(OG); s.open = clamp((sq-1.6)/(3.2-1.6));
+  const storeL = els.filter(e => ['wardrobe','coat','storage'].includes(e.t)).reduce((a,e) => a + e.L, 0) + els.filter(e => e.t==='divider').length*1.0
+    + (loft && loft.use==='storage' ? 0.7*area(loft.deck) : 0);   // varastoparvi: n. 0,7 m kaappia per m²
+  s.store = clamp((storeL-3)/(8-3));
+  const topL = kmods.filter(m => m.k==='T').reduce((a,m) => a + Math.max(m.r.x1-m.r.x0, m.r.z1-m.r.z0), 0);
+  s.top = clamp((topL-0.6)/(2.2-0.6));
+  s.shaft = Sk ? clamp(1 - (shaftD-0.8)/(rules.sinkShaft-0.8+0.5)) : 0;
+  if(Sk && Hm && F){ const p = [Sk,Hm,F].map(m => ctr(m.r)), per = Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1]) + Math.hypot(p[1][0]-p[2][0],p[1][1]-p[2][1]) + Math.hypot(p[2][0]-p[0][0],p[2][1]-p[0][1]);
+    s.tri = per < 3.6 ? clamp(per/3.6) : clamp(1 - (per-6.6)/4); } else s.tri = 0;
+  s.prep = prepD == null ? 0 : Sk.e !== Hm.e ? 0.8 : prepD >= 0.8 ? (prepD <= 1.6 ? 1 : 0.8) : 0.5;
+  s.hood = Hm ? (Hm.e.t==='krun' ? 1 : 0.3) : 0;
+  s.view = sofa ? clamp(1 - Math.abs(sofa.dv-2.6)/1.2) : 0;
+  s.bedsz = mode==='room' ? (sleepA < 10 ? clamp(1-(10-sleepA)/3) : sleepA > 14 ? clamp(1-(sleepA-14)/4) : 1) : mode==='semi' ? clamp(1 - Math.abs(sleepA-9)/5) : mode==='parvi' ? clamp((sleepA-4)/3) : 0.7;
+  s.priv = {room:1, parvi:0.65, semi:0.55, open:bedEl && bedEl.free ? 0.3 : 0.2}[mode];
+  s.desk = deskR ? clamp(1 - (winD(...ctr(deskR)) - 1)/4) : 0;
+  // nukkumapaikan luonnonvalo: huoneessa oma ikkuna; puoliavoimeen valo tulee matalan seinän yli; parvella valo riippuu etäisyydestä ikkunaan
+  const roomWin = room && P.windows.some(w => (w.side==='N' ? room.z0 < 0.01 : room.z1 > D-0.01) && Math.min(w.b, room.x1) - Math.max(w.a, room.x0) > 0.5);
+  const sleepC = room ? ctr(room) : parvi && parvi.ok ? ctr(parvi.bed) : bedEl ? ctr(bedEl.r) : null;
+  const dl = sleepC ? clamp(1 - (winD(...sleepC) - 1)/5) : 0;
+  s.sleeplight = mode==='room' ? (roomWin ? 1 : 0) : mode==='semi' ? (roomWin ? 1 : 0.6*dl) : mode==='parvi' ? 0.8*dl : dl;
+  // parvi varjostaa: lähellä ikkunaa vähemmän pisteitä
+  s.pshade = decks.length ? Math.min(...decks.map(dk => clamp(Math.min(...P.windows.map(w => gapD(dk.deck, winZone(w))))/2.5))) : 1;
+  // näkymä sängystä: ruokapöytä, keittiö, sohva, työpöytä ja ulko-ovi suoraan näkyvissä vähentävät pisteitä
+  if(mode==='parvi') s.bedview = 0.8;
+  else if(bedEl){
+    const BV = makeGrid(); P.fixed.forEach(r => fill(BV, r)); S.walls.forEach(w => { if(w.h >= 1.0) fill(BV, w); }); els.forEach(e => { if(e !== bedEl && e.h >= 1.0) fill(BV, e.r); });
+    const [bx,bz] = ctr(bedEl.r), [nx,nz] = bedEl.n, ex = bx - nx*0.5, ez = bz - nz*0.5;
+    const tg = []; const dn = els.find(e => e.t==='table'); if(dn) tg.push([dn.r, 1.0]);
+    const kr = els.filter(e => e.t==='krun'||e.t==='kisl'); if(kr.length) tg.push([kr.reduce((a,e) => gapD(a.r, bedEl.r) < gapD(e.r, bedEl.r) ? a : e).r, 0.7]);
+    if(sofa) tg.push([sofa.r, 0.4]); if(desk) tg.push([desk.r, 0.3]); tg.push([P.doorZones[0].r, 0.6]);
+    let pen = 0;
+    tg.forEach(([r, w]) => { const [tx,tz] = ctr(r), d = Math.hypot(tx-ex, tz-ez); if(d < 0.3) return;
+      const fx = (tx-ex)/d, fz = (tz-ez)/d, hitD = ray(BV, ex, ez, fx, fz, d);
+      if(hitD < d - 0.6) return;                                   // jokin peittää näkymän
+      const front = fx*nx + fz*nz > -0.2 ? 1 : 0.4;                  // pään takana olevat näkyvät vähemmän
+      pen += w * front * (d < 3 ? 1 : d < 6 ? 0.6 : 0.35); });
+    s.bedview = clamp(1 - pen/1.6);
+  } else s.bedview = 0;
+  s.seats = clamp(seats/4);
+  s.dinekit = dine ? (dine.t==='kisl' ? 1 : clamp(1 - (Math.min(...els.filter(e => e.t==='krun').map(k => gapD(k.r, dine.r)), 9) - 1.2)/3)) : 0;
+  const kd = Math.min(...els.filter(e => e.t==='krun'||e.t==='kisl').map(e => e._d ?? Infinity));
+  s.entryk = clamp(1 - (kd-3)/6);
+  const Db = bfs(G, dist, rules.path/2, cellsOf(G, P.doorZones[1].r));
+  const targets = S.door ? [S.door.landing] : parvi && parvi.ok ? [parvi.land] : bedEl ? bedEl.zones.slice(0,2).map(z => z.r) : [];
+  const bb = Math.min(Infinity, ...targets.map(r => zoneDist(G, Db, r)));
+  s.bedbath = clamp(1 - (bb-2)/7);
+  // --- kaavoitus: reitit, sängyn rauha, pukeutuminen, etelän ikkunaseinä, turha tavara ---
+  const inR = (k, r) => { const x = (k%G.nx + 0.5)*RES, z = (((k/G.nx)|0) + 0.5)*RES; return x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1; };
+  const grow = (r, m) => ({x0:r.x0-m, x1:r.x1+m, z0:r.z0-m, z1:r.z1+m});
+  const routes = [P.doorZones[2].r, P.doorZones[1].r].concat(els.filter(e => e.t==='krun').slice(0,1).map(e => e.zones[0].r));
+  if(sofa) routes.push(sofa.zones[0].r);
+  const bedBox = bedEl && !room ? grow(bedEl.r, 0.5) : null, view = sofa ? sofa.zones[0].r : null;
+  let fpen = 0;
+  routes.forEach(rt => { const path = trace(G, Dm, rt);
+    if(bedBox && path.some(k => inR(k, bedBox))) fpen += 0.45;
+    if(view && rt !== view && path.some(k => inR(k, view))) fpen += 0.3; });
+  s.flow = clamp(1 - fpen);
+  const sleepR = room ? room : parvi && parvi.ok ? parvi.bed : bedEl ? bedEl.r : null;
+  if(sleepR){
+    const kd2 = Math.min(9, ...els.filter(e => e.t==='krun'||e.t==='kisl').map(e => gapD(e.r, sleepR)));
+    const td = dn2 => dn2 ? gapD(dn2.r, sleepR) : 9, ed = gapD(P.doorZones[0].r, sleepR);
+    const q = (clamp((kd2-0.8)/3) + clamp((td(els.find(e => e.t==='table'))-0.8)/3) + clamp((ed-1.2)/3)) / 3;
+    s.bedquiet = room && !S.semi ? Math.max(q, 0.85) : mode==='parvi' ? Math.max(q, 0.6) : q;
+    const wr = els.filter(e => e.t==='wardrobe');
+    s.dress = !wr.length ? 0 : room ? 1 : clamp(1 - (Math.min(...wr.map(w => gapD(w.r, mode==='parvi' && parvi.ok ? parvi.land : sleepR))) - 1.2)/3.5);
+  } else { s.bedquiet = 0; s.dress = 0; }
+  // etelän lasiseinän edusta (2 m): oleskelu ja ruokailu hyvä, työpöytä/sänky/korkeat kaapit/makuuhuone huono
+  const strip = {x0:0.83, x1:6.01, z0:D-2.0, z1:D};
+  let sp = 0.5; els.forEach(e => { if(!ov(e.r, strip)) return;
+    if(e.t==='sofa' || e.t==='table' || (e.t==='kisl' && e.seats.length)) sp += 0.25;
+    else if(e.t==='desk') sp -= 0.4;
+    else if(['bed','wardrobe','storage','coat','divider'].includes(e.t) || e.h > 1.5) sp -= 0.3; });
+  if(room && ov(room, strip)) sp -= 0.5; decks.forEach(dk => { if(ov(dk.deck, strip)) sp -= 0.3; });
+  s.south = clamp(sp);
+  // turha tavara: kaksi ruokapaikkaa, korkeat kaapit hajallaan
+  let tp = 0; const isl2 = els.find(e => e.t==='kisl');
+  if(els.some(e => e.t==='table') && isl2 && isl2.seats.length >= 2) tp += 0.4;
+  const tall = els.filter(e => ['wardrobe','coat','storage','divider'].includes(e.t) && !(room && inside(e.r, room)));
+  const lone = tall.filter(a => !tall.some(b => b !== a && gapD(a.r, b.r) < 0.3) && !els.some(b => b !== a && b.t==='krun' && gapD(a.r, b.r) < 0.3));
+  tp += 0.15 * Math.max(0, lone.length - 1);
+  s.tidy = clamp(1 - tp);
+  const wts = weights || Object.fromEntries(SOFT.map(x => [x.k, x.w]));
+  let sw = 0, st = 0; SOFT.forEach(x => { const w = wts[x.k] ?? 0; sw += w; st += w*(s[x.k]||0); });
+  const score = sw ? 100*st/sw : 0;
+  const uniq = [...new Set(viol)];
+  return {viol:uniq, hit:[...hit].map(e => els.indexOf(e)).filter(i => i>=0), soft:s, score, fit: score - 25*uniq.length, metrics:{sleepA, storeL, topL, seats, shaftD, prepD, sq, bb, mode}};
+}
+
+// ---------- MAP-Elites: kuvaajat ----------
+// nukkumismuoto x nukkumapaikka (pohjoinen/keski/etelä + länsi/itä) x altaan paikka x sohvan katsesuunta
+function descriptor(lay){
+  const g = lay.g, mode = g.sleep.mode, bed = lay.els.find(e => e.t==='bed');
+  const sc = lay.S.room ? ctr(lay.S.room) : lay.parvi && lay.parvi.ok ? ctr(lay.parvi.deck) : bed ? ctr(bed.r) : [3.45, 5.7];
+  const third = z => z < 3.8 ? 'N' : z > 7.6 ? 'S' : 'M', we = x => x < 3.45 ? 'w' : 'e';
+  const sink = lay.els.flatMap(e => e.mods ? e.mods : []).find(m => m.k==='S');
+  const kit = sink ? third(ctr(sink.r)[1]) + we(ctr(sink.r)[0]) : '-';
+  const sofa = lay.els.find(e => e.t==='sofa'), sd = sofa ? ['S','E','N','W'][DIRS.findIndex(([a,b]) => a===sofa.n[0] && b===sofa.n[1])] : '-';
+  const pos = third(sc[1]) + we(sc[0]);
+  const lf = lay.loft && lay.loft.ok ? lay.loft.use : '';
+  return {mode, pos, kit, sofa:sd, loft:lf, key:[mode + (lf ? '+' + lf : ''), pos, kit, sd].join('|')};
+}
+
+// ---------- satunnaisgenerointi ----------
+function conflicts(cand, others, lay){
+  const S = lay.S, statics = [...P.fixed, ...S.walls]; let n = 0;
+  const dz = P.doorZones.map(z => z.r).concat(S.door ? [S.door.swingIn, S.door.landing] : []);
+  for(const e of cand){
+    const r = e.r;
+    if(outB(r, 0.005)) n += 3;
+    if(statics.some(s => ov(r,s))) n += 3;
+    for(const o of others){ if(ov(r,o.r)) n += 2; o.zones.forEach(z => { if(ov(r, z.r) && !(e.t==='krun'&&o.t==='krun')) n++; }); }
+    e.zones.forEach(z => { if(others.some(o => ov(z.r, o.r) && !(e.t==='krun'&&o.t==='krun'))) n++; if(statics.some(s => ov(z.r,s)) || outB(z.r)) n++; });
+    dz.forEach(z => { if(ov(r, z)) n += 2; });
+    if(S.room && !['bed','wardrobe','desk','storage'].includes(e.t) && ov(r, S.room)) n += 3;
+    const parts = e.mods && e.t==='krun' ? e.mods : [{r, h:e.h}];
+    P.windows.forEach(w => { const wr = winZone(w); parts.forEach(p => { if(Math.max(p.h, e.tvh||0) > w.sill+0.01 && ov(p.r, wr)) n += 2; }); });
+    (lay.decks||[]).forEach(dk => parts.forEach(p => { if(p.h > P.deckUnder && ov(p.r, dk.deck)) n += 2; }));
+  }
+  return n;
+}
+// korkea kaluste ei ikkunan eteen: arvotaan paikka niin, ettei se osu ikkunan kohdalle ulkoseinällä
+const winHit = (s, c, L, h) => (s.key==='N' || s.key==='S' || s.key==='iN' || s.key==='iS') && s.h && (s.l < 0.01 || s.l > P.D-0.01) &&
+  P.windows.some(w => (w.side==='N') === (s.l < 0.01) && h > w.sill+0.01 && c < w.b && c+L > w.a);
+function wallPos(R, lines, region, L, weightFn, h=0){
+  const c = lines.filter(s => (region==='any' || s.region===region) && s.b-s.a >= L);
+  if(!c.length) return null;
+  let s, cc;
+  for(let k=0;k<8;k++){ s = wpick(R, c, s => (s.b-s.a) * (weightFn ? weightFn(s) : 1)); cc = s.a + R()*(s.b-s.a-L); if(!winHit(s, cc, L, h)) break; }
+  return {wall:s.key, c:+cc.toFixed(3)};
+}
+const ptOn = (s, a) => s.h ? [a, s.l] : [s.l, a];
+const dEnt = (s, c, L) => { const [x,z] = ptOn(s, c+L/2); return Math.hypot(x-P.entryPt[0], z-P.entryPt[1]); };
+const dShaft = (x,z) => Math.min(...P.shafts.map(r => ptRect(x,z,r)));
+const segShaft = s => { const m = (s.a+s.b)/2, [x,z] = s.h ? [m, s.l] : [s.l, m]; return Math.min(...P.shafts.map(r => ptRect(x,z,r))); };
+const tops = (R,n) => Array.from({length:n}, () => ({k:'T', w:pick(R,[0.4,0.6,0.6,0.8,1.0])}));
+// Keittiö vain kylpyhuoneen pohjois- tai eteläpuolelle, kiinni kylpyhuoneen kylkeen (viemäröinti). Allas aina seinärivissä, ei saarekkeessa.
+const KANCHOR = [{k:'N', p:[6.9,4.3]}, {k:'S', p:[6.9,7.8]}];
+function kitchenFactory(R, lay){
+  const lines = lay.lines.filter(s => s.region==='main');
+  const oven = R() < 0.5, tall = [{k:'F'}].concat(oven ? [{k:'O'}] : []);
+  const sinkG = shuffle(R, [{k:'S'},{k:'DW'}]), hobG = [{k:'H', w:pick(R,[0.6,0.8,0.8])}];
+  const isl = R() < 0.4, hobOnIsl = isl && R() < 0.35, islSeats = isl && R() < 0.75;
+  const anchor = pick(R, KANCHOR), shape = R() < 0.5 ? 'I' : 'L';
+  const Lsum = m => m.reduce((a,x) => a+modW(x), 0);
+  let runs = null;
+  if(shape==='I'){
+    // suora rivi itäseinällä, toinen pää kylpyhuoneen kuilua vasten; allas kuilun päähän
+    const mid = shuffle(R, [...(hobOnIsl ? [] : [hobG]), ...tops(R, 1+Math.floor(R()*2)).map(t => [t])]).flat();
+    const L = Lsum([...sinkG, ...mid, ...tall]);
+    const sg = anchor.k==='N' ? lines.find(q => q.key==='E' && Math.abs(q.b-4.3) < 0.01) : lines.find(q => q.key==='E' && Math.abs(q.a-7.8) < 0.01);
+    if(!sg || sg.b-sg.a < L) return null;
+    runs = anchor.k==='N' ? [{wall:'E', c:+(sg.b-L).toFixed(3), mods:[...tall, ...[...mid].reverse(), ...[...sinkG].reverse()]}] : [{wall:'E', c:+sg.a.toFixed(3), mods:[...sinkG, ...mid, ...tall]}];
+  } else {
+    const cs = corners(lines).filter(c => Math.hypot(c.p[0]-anchor.p[0], c.p[1]-anchor.p[1]) < 0.05); if(!cs.length) return null;
+    const c = pick(R, cs);
+    // ensimmäinen rivi nurkasta: allasryhmä nurkan lähelle; toinen rivi alkaa ensimmäisen syvyyden päästä
+    const restA = shuffle(R, tops(R, Math.floor(R()*2)).map(t => [t])).flat();
+    const restB = shuffle(R, [...(hobOnIsl ? [] : [hobG]), ...tops(R, 1+Math.floor(R()*2)).map(t => [t])]).flat();
+    let m0 = [...sinkG, ...restA], m1 = [...restB];
+    (R() < 0.5 ? m1 : m0).push(...tall);
+    const fit = (q, m, off) => { const L = Lsum(m); return q.b-q.a-off >= L; };
+    if(!fit(c.A, m0, 0)){ if(fit(c.A, [...sinkG], 0)) { m1 = [...m1, ...restA.filter(x => x.k==='T'), ...m0.filter(x => x.k==='F'||x.k==='O')]; m0 = [...sinkG]; } else return null; }
+    if(!m1.length) m1 = [{k:'T', w:0.6}];
+    if(!fit(c.B, m1, 0.62)) return null;
+    const L0 = Lsum(m0), L1 = Lsum(m1) + 0.62;
+    const r0 = c.wa ? {wall:c.A.key, c:+(c.A.b-L0).toFixed(3), mods:[...m0].reverse()} : {wall:c.A.key, c:+c.A.a.toFixed(3), mods:m0};
+    const r1 = c.wb ? {wall:c.B.key, c:+(c.B.b-L1).toFixed(3), mods:[...m1].reverse()} : {wall:c.B.key, c:+(c.B.a+0.62).toFixed(3), mods:m1};
+    runs = [r0, r1];
+  }
+  let island = null;
+  if(isl){
+    // saareke rinnakkain pisimmän rivin kanssa, ilman allasta
+    const run = runs.reduce((a,r) => Lsum(r.mods) > Lsum(a.mods) ? r : a), L = Lsum(run.mods), s = findSeg(lay.lines, run.wall, run.c, L); if(!s) return null;
+    const mods = [...(hobOnIsl ? hobG : []), ...tops(R, 1+Math.floor(R()*2))]; while(Lsum(mods) < 1.6) mods.push({k:'T', w:0.4});
+    const f = lineFrame(s), ac = run.c + L/2 + U(R,-0.4,0.4), d = 0.62 + U(R,1.0,1.3);
+    island = {x:+(f.rx+f.ux*ac+f.nx*d).toFixed(3), z:+(f.rz+f.uz*ac+f.nz*d).toFixed(3), dir:DIRS.findIndex(([a,b]) => a===-f.nx && b===-f.nz), mods:shuffle(R,mods), seats:islSeats};
+  }
+  return {t:'kitchen', runs, island};
+}
+const FACT = {
+  bed:(R,lay,g) => {
+    if(g.sleep.mode==='parvi') return null;
+    if(g.sleep.mode==='open' && R() < 0.45) return {t:'bed', free:true, x:+U(R,0.9,6.0).toFixed(2), z:+U(R,0.6,10.4).toFixed(2), dir:Math.floor(R()*4)};
+    const p = wallPos(R, lay.lines, bedRegion(g), 1.6); return p && {t:'bed', ...p};
+  },
+  wardrobe:(R,lay,g) => { const reg = bedRegion(g), segs = lay.lines.filter(s => s.region===reg); if(!segs.length) return null;
+    const m = Math.max(...segs.map(s=>s.b-s.a)), L = Math.min(+U(R,1.6,3.0).toFixed(2), +(m-0.01).toFixed(2)); const p = wallPos(R, lay.lines, reg, L, null, 2.4); return p && {t:'wardrobe', ...p, L}; },
+  coat:(R,lay) => { const L = +U(R,1.0,2.2).toFixed(2), [ex,ez] = P.entryPt;
+    const near = lay.lines.filter(s => s.region==='main' && s.b-s.a >= L && ptRect(ex, ez, lineRect(s)) < 3.0);
+    if(!near.length) return null;
+    const s = pick(R, near), lo = s.a, hi = s.b-L, cs = [0,1,2,3,4,5].map(() => lo + R()*(hi-lo)).filter(c => !winHit(s, c, L, 2.4)).sort((a,b) => dEnt(s,a,L) - dEnt(s,b,L)); if(!cs.length) return null; const best = cs[R()<0.7||cs.length<2?0:1];
+    return {t:'coat', wall:s.key, c:+best.toFixed(3), L}; },
+  storage:(R,lay) => { const L = +U(R,0.8,2.6).toFixed(2), p = wallPos(R, lay.lines, 'main', L, null, 2.4); return p && {t:'storage', ...p, L, d:pick(R,[0.4,0.6])}; },
+  desk:(R,lay,g) => { const L = +U(R,1.4,2.6).toFixed(2), p = wallPos(R, lay.lines, hasRoom(g) && R()<0.25 ? 'bed' : 'main', L); return p && {t:'desk', ...p, L}; },
+  living:(R,lay) => { const L = +U(R,1.6,3.0).toFixed(2), p = wallPos(R, lay.lines, 'main', L, null, 1.8); return p && {t:'living', tv:{...p, L}, sofa:{dv:+U(R,2.1,3.2).toFixed(2), off:+U(R,-0.3,0.3).toFixed(2), L:+U(R,2.2,2.9).toFixed(2)}}; },
+  table:(R) => ({t:'table', x:+U(R,0.9,6.0).toFixed(2), z:+U(R,1.0,10.6).toFixed(2), dir:R()<0.5?0:1, size:R()<0.8?4:6}),
+  kitchen:kitchenFactory,
+};
+const ORDER = ['bed','wardrobe','kitchen','coat','living','desk','table','storage'];
+function layFor(g){ const S = sleepGeom(g.sleep), lines = buildLines(S), parvi = g.sleep.mode==='parvi' ? parviGeom(g.sleep.parvi, lines, 'bed') : null, loft = hasLoft(g) ? parviGeom(g.loft, lines, g.loft.use) : null;
+  return {g, S, lines, parvi, loft, decks:[parvi, loft].filter(d => d && d.ok)}; }
+function placeItem(R, g, t, tries=40){
+  const lay = layFor(g), others = resolve({...g, items:g.items.filter(i => i.t!==t)}).els;
+  let best = null, bestN = Infinity;
+  for(let k=0;k<tries;k++){
+    if(t==='desk' && hasLoft(g) && g.loft.use==='work') return null;
+    const it = FACT[t](R, lay, g); if(!it) continue;
+    const r = resolve({...g, items:[it]}); if(r.bad.some(b => !/^Parv/.test(b))) continue;
+    const mine = r.els.filter(e => e.ii === 0); if(!mine.length) continue;
+    const n = conflicts(mine, others, lay); if(n < bestN){ best = it; bestN = n; if(!n) break; }
+  }
+  return best;
+}
+// parven kansi seinälle (ei kylpyhuoneen seinille: tekninen tila), porras kannen päähän samalle seinälle
+function randomDeck(R, lines, use){
+  const L = +(use==='bed' ? U(R,2.6,3.4) : U(R,2.0,3.4)).toFixed(2), segs = lines.filter(s => s.region==='main' && !['bathW','shN','bathS','shS'].includes(s.key) && s.b-s.a >= L+2.0);
+  if(!segs.length) return null;
+  const sg = wpick(R, segs, s => s.b-s.a), p = sg.a + R()*(sg.b-sg.a-L-2.0), side = R() < 0.5 ? 1 : 0;
+  return {type:'wall', wall:sg.key, c:+(p + (side ? 0 : 2.0)).toFixed(3), L, dd:+(use==='bed' ? U(R,2.2,2.7) : U(R,1.6,2.6)).toFixed(2), side};
+}
+function randomSleep(R, mode){
+  mode = mode || wpick(R, ['room','semi','open','parvi'], m => ({room:0.3, semi:0.25, open:0.25, parvi:0.2})[m]);
+  if(mode==='open') return {mode};
+  if(mode==='parvi'){ const d = randomDeck(R, buildLines(sleepGeom({mode:'open'})), 'bed'); return d ? {mode, parvi:d} : {mode:'open'}; }
+  // suljettu huone tarvitsee ikkunan: vain päätyihin; puoliavoin voi olla myös keskellä. Itäpuolella vain kylpyhuoneen eteläpuolelle.
+  const side = R() < 0.75 ? 'W' : 'E', anchor = side==='E' ? (mode==='room' || R()<0.6 ? 'S' : 'N') : wpick(R, ['N','S','M'], a => ({N:0.45, S:0.3, M:mode==='room' ? 0 : 0.5})[a]);
+  const wb = +(side==='W' ? U(R,2.3,3.6) : U(R,2.0,2.9)).toFixed(2), len = +U(R, mode==='semi' ? 2.6 : 3.0, side==='E' ? 3.6 : 5.0).toFixed(2);
+  let z0 = anchor==='N' ? 0 : anchor==='S' ? P.D-len : U(R, 1.0, P.D-len-1.0);
+  if(side==='E') z0 = anchor==='N' ? 1.15 : Math.max(7.8+P.WT, P.D-len);   // itäpuolella vain kylpyhuoneen pohjois- tai eteläpuolelle
+  return {mode, side, z0:+z0.toFixed(2), len, wb, door:{side:pick(R,['V','V','N','S']), t:+R().toFixed(2)}};
+}
+function furnish(R, g){
+  if(g.sleep.mode !== 'parvi' && R() < 0.3){ const use = R() < 0.5 ? 'storage' : 'work', d = randomDeck(R, layFor(g).lines, use); if(d) g.loft = {...d, use}; }
+  const rest = shuffle(R, ['kitchen','coat','living','desk','table','storage']).filter(t => !(t==='desk' && g.loft && g.loft.use==='work'));
+  for(const t of ['bed','wardrobe', ...rest]){
+    if(t==='table'){ const k = g.items.find(i => i.t==='kitchen'); if(k && k.island && k.island.seats && R() < 0.55) continue; }
+    if(t==='storage' && R() < 0.5) continue;
+    const it = placeItem(R, g, t); if(it) g.items.push(it);
+  }
+  return g;
+}
+function generate(R, mode){ return furnish(R, {sleep:randomSleep(R, mode), items:[]}); }
+// nukkumismuodon vaihto: uusi nukkumisratkaisu, sänky ja vaatekaapit uusiksi, muut pysyvät
+function resleep(R, g0, mode){
+  const g = clone(g0); g.sleep = randomSleep(R, mode); if(!g.sleep.parvi && mode==='parvi') return g0; if(mode==='parvi') delete g.loft; g.items = g.items.filter(i => i.t!=='bed' && i.t!=='wardrobe');
+  for(const t of ['bed','wardrobe']){ const it = placeItem(R, g, t); if(it) g.items.unshift(it); }
+  return g;
+}
+
+// ---------- mutaatio ja risteytys ----------
+function nudge(R, it){
+  const N = s => (R()+R()+R()-1.5)*s;
+  if('wall' in it && !it.free){ it.c = +(it.c + N(0.5)).toFixed(3); if(it.L && it.t!=='bed') it.L = +clamp(it.L + N(0.3), it.t==='coat'?0.8:it.t==='desk'?1.4:1.2, 3.4).toFixed(2); }
+  if(it.t==='bed' && it.free){ if(R()<0.2) it.dir = (it.dir+1)%4; else { it.x = +(it.x+N(0.6)).toFixed(2); it.z = +(it.z+N(0.6)).toFixed(2); } }
+  if(it.t==='living'){ const r = R(); if(r<0.35) it.tv.c = +(it.tv.c+N(0.5)).toFixed(3); else if(r<0.6) it.sofa.dv = +clamp(it.sofa.dv+N(0.4),1.9,3.6).toFixed(2); else if(r<0.8) it.sofa.off = +clamp(it.sofa.off+N(0.3),-0.6,0.6).toFixed(2); else it.sofa.L = +clamp(it.sofa.L+N(0.3),2.0,3.0).toFixed(2); }
+  if(it.t==='table'){ it.x = +(it.x+N(0.6)).toFixed(2); it.z = +(it.z+N(0.6)).toFixed(2); if(R()<0.15) it.dir ^= 1; }
+  if(it.t==='kitchen'){
+    const r = R();
+    if(r < 0.3 && it.island){ it.island.x = +(it.island.x+N(0.3)).toFixed(3); it.island.z = +(it.island.z+N(0.3)).toFixed(3); }
+    else if(r < 0.55){ const run = pick(R, it.runs); const mid = run.mods.map((m,i)=>i).filter(i => !['F','O'].includes(run.mods[i].k)); if(mid.length>1){ const a = pick(R,mid), b = pick(R,mid); [run.mods[a], run.mods[b]] = [run.mods[b], run.mods[a]]; } }
+    else if(r < 0.8){ const all = [...it.runs.flatMap(x=>x.mods), ...(it.island?it.island.mods:[])].filter(m => m.k==='T'); if(all.length){ const m = pick(R,all); m.w = pick(R,[0.3,0.4,0.6,0.8,1.0,1.2]); } }
+    else { const run = pick(R, it.runs); run.c = +(run.c + N(0.4)).toFixed(3); }
+  }
+}
+function setLoft(R, g, use){
+  use = use || (R() < 0.5 ? 'storage' : 'work');
+  const d = randomDeck(R, layFor({...g, loft:null}).lines, use); if(!d) return;
+  g.loft = {...d, use};
+  if(use==='work') g.items = g.items.filter(i => i.t!=='desk');
+  else if(!g.items.some(i => i.t==='desk')){ const it = placeItem(R, g, 'desk'); if(it) g.items.push(it); }
+}
+function nudgeSleep(R, g){
+  if(g.loft && g.sleep.mode!=='parvi' && R() < 0.3){ const p = g.loft, N = k => (R()-0.5)*k, q = R();
+    if(q < 0.5) p.c = +(p.c + N(1.0)).toFixed(3); else if(q < 0.7) p.L = +clamp(p.L + N(0.6), 1.8, 3.8).toFixed(2); else if(q < 0.9) p.dd = +clamp(p.dd + N(0.4), 1.5, 3.0).toFixed(2); else p.side ^= 1; return; }
+  const s = g.sleep, N = k => (R()-0.5)*k;
+  if(s.mode==='open') return;
+  if(s.mode==='parvi'){ const p = s.parvi; if(p.type!=='wall') return; const q = R();
+    if(q < 0.4) p.c = +(p.c + N(1.0)).toFixed(3); else if(q < 0.6) p.L = +clamp(p.L + N(0.6), 2.4, 3.8).toFixed(2); else if(q < 0.8) p.dd = +clamp(p.dd + N(0.4), 2.1, 3.0).toFixed(2); else p.side ^= 1; return; }
+  const q = R();
+  if(q < 0.25) s.wb = +clamp(s.wb + N(0.6), 2.0, 4.4).toFixed(2);
+  else if(q < 0.5) s.len = +clamp(s.len + N(0.8), 2.4, 6.0).toFixed(2);
+  else if(q < 0.7) s.z0 = +clamp(s.z0 + N(1.0), 0, P.D - s.len).toFixed(2);
+  else if(q < 0.9) s.door.t = +clamp(s.door.t + N(0.5)).toFixed(2);
+  else s.door.side = pick(R, ['V','N','S']);
+}
+const REPAIR = {bed:'bed', divider:'bed', wardrobe:'wardrobe', coat:'coat', storage:'storage', desk:'desk', tv:'living', sofa:'living', table:'table', krun:'kitchen', kisl:'kitchen'};
+function mutate(R, g0, ev, lay){
+  let g = clone(g0);
+  // kohdennettu korjaus: arvo uusi paikka kalusteelle, joka rikkoo sääntöä
+  if(ev && ev.viol.length && lay && R() < 0.6){
+    const bad = ev.hit.map(i => lay.els[i]).filter(Boolean).map(e => e.t==='stair' ? (e.ii===-2 ? 'loft' : 'sleep') : REPAIR[e.t]).filter(Boolean);
+    if(ev.viol.some(v => /^Parvi/.test(v))) bad.push(g.sleep.mode==='parvi' ? 'sleep' : 'loft');
+    const t = bad.length ? pick(R, bad) : null;
+    if(t==='sleep') return g.sleep.mode==='parvi' ? resleep(R, g, 'parvi') : g;
+    if(t==='loft'){ delete g.loft; if(R() < 0.5) setLoft(R, g, null); return g; }
+    if(t){ const it = placeItem(R, g, t, 40); if(it){ g.items = g.items.filter(i => i.t!==t); g.items.push(it); } return g; }
+    if(R() < 0.3) return resleep(R, g, g.sleep.mode);
+  }
+  const ops = 1 + (R() < 0.35 ? 1 : 0);
+  for(let o=0;o<ops;o++){
+    const r = R();
+    if(r < 0.05) g = resleep(R, g, pick(R, Object.keys(MODES).filter(m => m !== g.sleep.mode)));
+    else if(r < 0.09 && g.sleep.mode !== 'parvi'){ if(g.loft && R() < 0.5) delete g.loft; else setLoft(R, g, null); }
+    else if(r < 0.17) nudgeSleep(R, g);
+    else if(r < 0.55 && g.items.length) nudge(R, pick(R, g.items));
+    else if(r < 0.9){ const t = pick(R, ORDER.filter(x => x!=='storage' || R()<0.5)); const it = placeItem(R, g, t, 25); if(it){ g.items = g.items.filter(i => i.t!==t); g.items.push(it); } }
+    else { const has = g.items.some(i => i.t==='table'); if(has && R()<0.5) g.items = g.items.filter(i => i.t!=='table'); else { const t = R()<0.5 ? 'table' : 'storage'; const it = placeItem(R, g, t, 25); if(it){ g.items = g.items.filter(i => i.t!==t); g.items.push(it); } } }
+  }
+  return g;
+}
+function crossover(R, a, b){
+  const g = clone(a), take = pick(R, ['sleep','kitchen','living','desk','table','coat','loft']);
+  if(take==='loft'){ if(b.loft && g.sleep.mode!=='parvi'){ g.loft = clone(b.loft); if(g.loft.use==='work') g.items = g.items.filter(i => i.t!=='desk'); } else delete g.loft; return g; }
+  if(take==='sleep'){ g.sleep = clone(b.sleep); g.items = g.items.filter(i => i.t!=='bed'&&i.t!=='wardrobe').concat(clone(b.items.filter(i => i.t==='bed'||i.t==='wardrobe'))); }
+  else { g.items = g.items.filter(i => i.t!==take).concat(clone(b.items.filter(i => i.t===take))); }
+  return g;
+}
+// vanhan v1-genomin muunto (suosikit)
+function upgrade(g){
+  if(!g) return null;
+  if(g.sleep) return g;
+  if(!g.bed) return null;
+  const b = g.bed, NW = b.corner==='NW';
+  const map = {iOut: NW ? 'iN' : 'iS', iW:'iO', iE:'iV', iH: NW ? 'iS' : 'iN', oE:'oV', oH: NW ? 'oS' : 'oN'};
+  const items = clone(g.items); items.forEach(it => { if(it.wall && map[it.wall]) it.wall = map[it.wall]; if(it.tv && map[it.tv.wall]) it.tv.wall = map[it.tv.wall]; (it.runs||[]).forEach(r => { if(map[r.wall]) r.wall = map[r.wall]; }); });
+  return {sleep:{mode:'room', side:'W', z0:NW?0:P.D-b.db, len:b.db, wb:b.wb, door:{side:b.doorWall==='E'?'V':(NW?'S':'N'), t:b.doorT}}, items};
+}
+
+const API = {hasLoft, setLoft, RES, P, MODES, TYPES, KM, SOFT, DEFAULT_RULES, ORDER, rng, resolve, evaluate, descriptor, generate, resleep, mutate, crossover, placeItem, layFor, sleepGeom, buildLines, corners, clone, modW, ctr, upgrade};
+if(typeof module !== 'undefined') module.exports = API; else root.PG = API;
+})(this);
+
+</script>
+<script>
+// Tilageneraattori: toiminnot paikkoihin, toteutukset luettelosta. Käyttää core.js:n arviointia (PG.evaluate).
+// Paikat (A33):  A pohjoispää länsi 0–2.95 x 0–4.3 | käytävä 2.95–4.2 (ranskalainen parveke) | B tasku 4.2–6.9 x 1.75–4.3 (eteiskaappien takana)
+//                C keskiosa kylpyhuoneen länsipuolella 0–4.75 x 4.3–7.8 | D eteläpää 0–6.9 x 7.8–11.45: yksi tila tai Dw (0–3.0) + kulku parvekeovelle + De (3.9–6.9)
+// Keittiö vain kylpyhuoneen pohjois- (B) tai eteläkylkeen (De). Ruokailu sijoitetaan viimeisenä.
+(function(root){
+const PG = root.PG || (typeof require !== 'undefined' ? require('./core.js') : null);
+const {P} = PG;
+const W = P.W, D = P.D;
+const DIRS = [[0,1],[1,0],[0,-1],[-1,0]];
+const R4 = (x0,z0,x1,z1) => ({x0:Math.min(x0,x1), x1:Math.max(x0,x1), z0:Math.min(z0,z1), z1:Math.max(z0,z1)});
+// suorakulmio kehyksessä: ref + u*a + n*d
+function ob(rx,rz,u,n,a0,a1,d0,d1){ const xs=[], zs=[]; for(const a of [a0,a1]) for(const d of [d0,d1]){ xs.push(rx+u[0]*a+n[0]*d); zs.push(rz+u[1]*a+n[1]*d); }
+  return {x0:Math.min(...xs), x1:Math.max(...xs), z0:Math.min(...zs), z1:Math.max(...zs)}; }
+const front = (r, n, d0, d1) => n[0]===1 ? {x0:r.x1+d0, x1:r.x1+d1, z0:r.z0, z1:r.z1} : n[0]===-1 ? {x0:r.x0-d1, x1:r.x0-d0, z0:r.z0, z1:r.z1}
+  : n[1]===1 ? {x0:r.x0, x1:r.x1, z0:r.z1+d0, z1:r.z1+d1} : {x0:r.x0, x1:r.x1, z0:r.z0-d1, z1:r.z0-d0};
+let II = 0;
+const box = (t, label, r, h, n, zd, zl, extra={}) => ({t, label, r, h, n, ii:II++, zones: zd ? [{r:front(r, n, 0, zd), reach:'main', label:zl}] : [], ...extra});
+const cab = (t, label, r, n, h=2.4) => box(t, `${label} ${Math.round(Math.max(r.x1-r.x0, r.z1-r.z0)*100)}`, r, h, n, t==='coat' ? 0.8 : 0.7, 'ovien edusta', {L:Math.max(r.x1-r.x0, r.z1-r.z0)});
+// sänky: pääty (hx,hz), n = pään suunnasta jalkopäähän
+function bed(hx, hz, n){ const u = [-n[1], n[0]], fr = (a0,a1,d0,d1) => ob(hx,hz,u,n,a0,a1,d0,d1);
+  return {t:'bed', label:'Sänky 160', r:fr(-0.8,0.8,0,2.0), h:0.5, n, ii:II++, zones:[{r:fr(-1.4,-0.8,0.3,2.0), reach:'narrow', label:'sängyn vierus'}, {r:fr(0.8,1.4,0.3,2.0), reach:'narrow', label:'sängyn vierus'}, {r:fr(-0.8,0.8,2.0,2.5), label:'sängyn jalkopää'}]}; }
+const desk = (r, n, L) => box('desk', `Työpöytä ${Math.round(L*100)}`, r, 0.75, n, 1.0, 'tuolin tila', {L});
+// TV-seinä: seinäpiste (rx,rz), u seinän suunta, n huoneeseen; tvc = TV:n keskikohta u-akselilla
+function living(rx, rz, u, n, tvc, benchL, dv, sofaL, off=0){
+  const fr = (a0,a1,d0,d1) => ob(rx,rz,u,n,a0,a1,d0,d1), sc = tvc + off;
+  return [{t:'tv', label:'TV-taso + 65"', r:fr(tvc-benchL/2, tvc+benchL/2, 0, 0.42), h:0.5, tvh:1.8, n, ii:II++, tvRect:fr(tvc-0.725, tvc+0.725, 0, 0.05), zones:[]},
+          {t:'sofa', label:`Sohva ${Math.round(sofaL*100)}`, r:fr(sc-sofaL/2, sc+sofaL/2, dv-0.65, dv+0.35), h:0.7, n:[-n[0],-n[1]], dv, ii:II++, zones:[{r:fr(tvc-0.72, tvc+0.72, 0.42, dv-0.65), reach:'main', label:'näkymä TV:hen'}]}];
+}
+// keittiörivi: seinäpiste, u kulkusuunta, n huoneeseen, a0 alku, moduulit järjestyksessä
+function krun(rx, rz, u, n, a0, mods, label='Keittiö'){
+  let a = a0; const ms = mods.map(m => { const w = m.w ?? PG.KM[m.k].w, r = ob(rx,rz,u,n,a,a+w,0,0.62); a += w; return {k:m.k, r, h:PG.KM[m.k].h}; });
+  const r = ob(rx,rz,u,n,a0,a,0,0.62);
+  return {t:'krun', label:`${label} ${Math.round((a-a0)*100)}`, r, h:0.92, n, mods:ms, ii:II++, zones:[{r:ob(rx,rz,u,n,a0,a,0.62,1.62), reach:'main', label:'keittiön edusta'}]};
+}
+function island(cx, cz, n, L, seats, mods=[]){
+  const u = [-n[1], n[0]], dd = 0.92 + (seats ? 0.3 : 0), fr = (a0,a1,d0,d1) => ob(cx,cz,u,n,a0,a1,d0,d1);
+  const all = [...mods]; while(all.reduce((s,m) => s + (m.w ?? PG.KM[m.k].w), 0) < L - 0.01) all.push({k:'T', w:Math.min(0.6, L - all.reduce((s,m) => s + (m.w ?? PG.KM[m.k].w), 0))});
+  let a = -L/2; const ms = all.map(m => { const w = m.w ?? PG.KM[m.k].w, r = fr(a, a+w, -0.62, 0); a += w; return {k:m.k, r, h:0.92}; });
+  const zones = [{r:fr(-L/2, L/2, 0, 1.0), reach:'main', label:'saarekkeen työpuoli'}], st = [];
+  if(seats){ zones.push({r:fr(-L/2, L/2, -dd-0.7, -dd), reach:'main', label:'baarijakkarat'}); const k = Math.floor(L/0.6);
+    for(let i=0;i<k;i++){ const a2 = -L/2 + (i+0.5)*L/k; st.push({x:cx+u[0]*a2-n[0]*(dd+0.35), z:cz+u[1]*a2-n[1]*(dd+0.35), fx:n[0], fz:n[1], stool:true}); } }
+  return {t:'kisl', label:`Saareke ${Math.round(L*100)}`, r:fr(-L/2, L/2, -dd, 0), h:0.92, n, mods:ms, seats:st, ii:II++, zones};
+}
+function table(x, z, dir, size=4){
+  const [lw, dw] = size===6 ? [1.8, 0.9] : [1.4, 0.8], u = dir ? [0,1] : [1,0], n = dir ? [1,0] : [0,1], fr = (a0,a1,d0,d1) => ob(x,z,u,n,a0,a1,d0,d1);
+  const seats = []; (size===6 ? [-0.6,0,0.6] : [-0.35,0.35]).forEach(a => [1,-1].forEach(sg => seats.push({x:x+u[0]*a+n[0]*sg*(dw/2+0.45), z:z+u[1]*a+n[1]*sg*(dw/2+0.45), fx:-n[0]*sg, fz:-n[1]*sg})));
+  return {t:'table', label:`Ruokapöytä ${size}`, r:fr(-lw/2,lw/2,-dw/2,dw/2), h:0.75, seats, ii:II++, zones:[{r:fr(-lw/2,lw/2,dw/2,dw/2+0.75), reach:'main', label:'tuolit'}, {r:fr(-lw/2,lw/2,-dw/2-0.75,-dw/2), reach:'main', label:'tuolit'}]};
+}
+// huone: ovi/aukko seinässä. walls: [{r, h}], door: {rect, swingIn, landing}
+const wall = (x0,z0,x1,z1,h=P.H,side='') => ({...R4(x0,z0,x1,z1), h, side});
+
+// ---------- toteutukset ----------
+// kukin: {f: toiminto, id, label, uses: [paikat], build() -> {els, walls, room, door, semi, mode, parvi, loft}}
+const T = [];
+const add = (f, id, label, uses, build, note='') => T.push({f, id, label, uses, build, note});
+
+// --- keittiö ---
+add('kitchen','kN','Keittiö pohjoiseen: L itäseinälle ja kylpyhuoneen kuilun kylkeen', ['B'], () => ({els:[
+  krun(W, 0, [0,1], [-1,0], 1.75, [{k:'F'},{k:'O'},{k:'T',w:0.4},{k:'H',w:0.8}], 'Keittiö'),
+  krun(0, 4.3, [1,0], [0,-1], 4.75, [{k:'S'},{k:'DW'},{k:'T',w:0.13}], 'Keittiö')]}));
+add('kitchen','kS','Keittiö etelään: suora rivi itäseinällä kylpyhuoneesta ikkunaan', ['De'], () => ({els:[
+  krun(W, 0, [0,1], [-1,0], 7.8, [{k:'S'},{k:'DW'},{k:'T',w:0.6},{k:'H',w:0.8},{k:'F'}])]}));
+add('kitchen','kSi','Keittiö etelään + saareke jakkaroilla', ['De','Dm'], () => ({els:[
+  krun(W, 0, [0,1], [-1,0], 7.8, [{k:'S'},{k:'DW'},{k:'T',w:0.6},{k:'H',w:0.8},{k:'F'}]),
+  island(W-0.62-1.05, 9.4, [1,0], 1.8, true)]}));
+// --- nukkuminen ---
+const roomA = (d, semi) => () => {
+  const h = semi ? 1.1 : P.H, ws = semi
+    ? [wall(2.83,0,2.95,2.3,h,'V'), wall(2.83,3.6,2.95,d+0.1,h,'V'), wall(0,d,2.95,d+0.1,P.H,'S')]
+    : [wall(2.83,0,2.95,2.5,h,'V'), wall(2.83,3.4,2.95,d+0.1,h,'V'), wall(0,d,2.95,d+0.1,P.H,'S')];
+  const gap = semi ? [2.3,3.6] : [2.5,3.4];
+  return {mode:semi?'semi':'room', semi, room:{x0:0,z0:0,x1:2.83,z1:d}, walls:ws,
+    door:{rect:{x0:2.83,x1:2.95,z0:gap[0],z1:gap[1]}, swingIn:{x0:1.98,x1:2.83,z0:gap[0],z1:gap[1]}, landing:{x0:2.95,x1:3.85,z0:gap[0],z1:gap[1]}, gap, axis:'v', side:'V', swing:false},
+    els:[bed(1.415, 0, [0,1]), cab('wardrobe','Vaatekaapit', {x0:0,x1:2.83,z0:d-0.6,z1:d}, [0,-1])]};
+};
+add('sleep','sA','Makuuhuone pohjoispäässä (12 m²), kaapit väliseinänä', ['A'], roomA(4.3, false));
+add('sleep','sA2','Makuuhuone pohjoispäässä, jatkuu keskiosaan (15 m²) kuten /13', ['A','Cn'], roomA(5.2, false));
+add('sleep','sAs','Puoliavoin makuusyvennys pohjoispäässä (matala seinä, aukko)', ['A'], roomA(4.3, true));
+add('sleep','sAo','Avoin makuusyvennys pohjoispäässä, sänky länsiseinää vasten, kaapisto rajaa', ['A'], () => ({mode:'open', walls:[],
+  els:[bed(0, 1.85, [1,0]), cab('wardrobe','Vaatekaapit', {x0:0,x1:2.83,z0:3.7,z1:4.3}, [0,-1])]}));
+const roomDw = zr => () => ({mode:'room', room:{x0:0,z0:zr,x1:2.95,z1:D}, walls:[wall(2.95,zr-0.1,3.05,zr+0.7), wall(2.95,zr+1.6,3.05,D), wall(0,zr-0.1,3.05,zr)],
+  door:{rect:{x0:2.95,x1:3.05,z0:zr+0.7,z1:zr+1.6}, swingIn:{x0:2.1,x1:2.95,z0:zr+0.7,z1:zr+1.6}, landing:{x0:3.05,x1:3.95,z0:zr+0.7,z1:zr+1.6}, gap:[zr+0.7,zr+1.6], axis:'v', side:'V', swing:false},
+  els:[bed(0, (zr+0.6+D)/2+0.1, [1,0]), cab('wardrobe','Vaatekaapit', {x0:0,x1:2.4,z0:zr,z1:zr+0.6}, [0,1])]});
+add('sleep','sDw','Makuuhuone eteläpään länsiosassa (lasiseinä), kulku parvekeovelle vieressä', ['Dw'], roomDw(7.8));
+add('sleep','sDe','Makuuhuone eteläpään itäosassa (lasiseinä)', ['De'], () => ({mode:'room', room:{x0:3.97,z0:7.8,x1:W,z1:D},
+  walls:[wall(3.87,7.8,3.97,8.0), wall(3.87,8.9,3.97,D), wall(3.87,7.7,4.75,7.8)],
+  door:{rect:{x0:3.87,x1:3.97,z0:8.0,z1:8.9}, swingIn:{x0:3.97,x1:4.82,z0:8.0,z1:8.9}, landing:{x0:2.97,x1:3.87,z0:8.0,z1:8.9}, gap:[8.0,8.9], axis:'v', side:'V', swing:false},
+  els:[bed(W, 9.9, [-1,0]), cab('wardrobe','Vaatekaapit', {x0:4.9,x1:W,z0:7.8,z1:8.4}, [0,1])]}));
+add('sleep','sCs','Puoliavoin makuusyvennys keskiosassa (ei omaa ikkunaa)', ['C'], () => ({mode:'semi', semi:true, room:{x0:0,z0:4.45,x1:2.9,z1:7.65},
+  walls:[wall(0,4.35,3.0,4.45,1.1,'N'), wall(2.9,4.35,3.0,6.85,1.1,'V'), wall(0,7.65,3.0,7.75,1.1,'S')],
+  door:{rect:{x0:2.9,x1:3.0,z0:6.85,z1:7.65}, swingIn:{x0:2.1,x1:2.9,z0:6.85,z1:7.65}, landing:{x0:3.0,x1:3.9,z0:6.85,z1:7.65}, gap:[6.85,7.65], axis:'v', side:'V', swing:false},
+  els:[bed(0, 5.95, [1,0]), cab('wardrobe','Vaatekaapit', {x0:0,x1:1.9,z0:4.45,z1:4.95}, [0,1])]}));
+const parviC = use => () => { const deck = {x0:0,x1:2.4,z0:4.5,z1:7.6}, stair = {x0:2.4,x1:3.05,z0:5.6,z1:7.6}, land = {x0:2.4,x1:3.05,z0:4.8,z1:5.6};
+  const dk = {use, deck, stair, land, ok:true, stairOn:true, bed:use==='bed' ? {x0:0.05,x1:2.05,z0:4.6,z1:6.2} : null, desk:use==='work' ? {x0:0.02,x1:0.72,z0:5.5,z1:7.3} : null};
+  return {mode: use==='bed' ? 'parvi' : null, [use==='bed' ? 'parvi' : 'loft']:dk,
+    els:[{t:'stair', label:'Parven porras 65', r:stair, h:2.0, ii:II++, zones:[{r:land, reach:'main', label:'portaan juuri'}]},
+         ...(use==='bed' ? [cab('wardrobe','Vaatekaapit parven alla', {x0:0,x1:0.6,z0:4.6,z1:7.5}, [1,0], 2.1)] : [])]}; };
+add('sleep','sCp','Nukkumaparvi keskiosassa, vaatekaapit parven alla', ['C'], parviC('bed'));
+
+// --- työ ---
+add('work','wB','Työhuone eteiskaappien takana: pöytä kuilun seinällä, kaapisto selän takana (/7)', ['B'], () => ({els:[
+  desk({x0:4.25,x1:6.85,z0:3.5,z1:4.3}, [0,-1], 2.6), cab('storage','Kaapisto', {x0:4.3,x1:6.85,z0:1.75,z1:2.2}, [0,1])]}));
+add('work','wBp','Työparvi eteiskaappien takana (/13), alla vapaa lattia', ['B'], () => { const deck = {x0:4.2,x1:W,z0:1.75,z1:4.3}, stair = {x0:4.3,x1:6.3,z0:3.65,z1:4.3}, land = {x0:3.5,x1:4.3,z0:3.65,z1:4.3};
+  return {loft:{use:'work', deck, stair, land, ok:true, stairOn:true, desk:{x0:4.3,x1:6.8,z0:1.8,z1:2.4}},
+    els:[{t:'stair', label:'Parven porras 65', r:stair, h:2.0, ii:II++, zones:[{r:land, reach:'main', label:'portaan juuri'}]}]}; });
+add('work','wA','Työpöytä pohjoispäässä länsiseinällä, ikkunavalo sivulta', ['A'], () => ({els:[desk({x0:0,x1:0.8,z0:0.3,z1:2.3}, [1,0], 2.0)]}));
+add('work','wC','Työpöytä keskiosassa länsiseinällä (ei ikkunaa)', ['C'], () => ({els:[desk({x0:0,x1:0.8,z0:5.0,z1:7.0}, [1,0], 2.0)]}));
+add('work','wCp','Työparvi keskiosassa', ['C'], parviC('work'));
+add('work','wDe','Työpöytä eteläpään itäseinällä, lasiseinä vieressä', ['De'], () => ({els:[desk({x0:W-0.8,x1:W,z0:9.0,z1:11.0}, [-1,0], 2.0)]}));
+add('work','wDw','Työpöytä eteläpään länsiseinällä, lasiseinä vieressä', ['Dw'], () => ({els:[desk({x0:0,x1:0.8,z0:9.2,z1:11.2}, [1,0], 2.0)]}));
+
+// --- olohuone ---
+add('living','lDw','Olohuone eteläpäässä: TV länsiseinällä, sohva kohti länttä (/13)', ['Dw'], () => ({els:living(0, 0, [0,1], [1,0], 9.6, 2.2, 2.6, 2.6)}));
+add('living','lDe','Olohuone eteläpään itäosassa: TV itäseinällä', ['De'], () => ({els:living(W, 0, [0,1], [-1,0], 9.6, 2.2, 2.5, 2.6)}));
+add('living','lC','Olohuone keskiosassa: TV länsiseinällä (ei omaa ikkunaa)', ['C'], () => ({els:living(0, 0, [0,1], [1,0], 6.05, 2.2, 2.5, 2.6)}));
+add('living','lA','Olohuone pohjoispäässä ranskalaisen parvekkeen luona', ['A'], () => ({els:living(0, 0, [0,1], [1,0], 2.2, 2.0, 2.4, 2.4)}));
+
+// --- kiinteät: eteiskaapit oven vieressä (/13) ---
+const fixedEls = () => [cab('coat','Eteiskaapit', {x0:4.2,x1:W,z0:1.15,z1:1.75}, [0,-1])];
+
+// ---------- paikat ----------
+const SLOT = {A:{x0:0,x1:2.95,z0:0,z1:4.3}, Cn:{x0:0,x1:2.95,z0:4.3,z1:5.3}, B:{x0:4.2,x1:W,z0:1.75,z1:4.3}, C:{x0:0,x1:4.75,z0:4.3,z1:7.8},
+  Dw:{x0:0,x1:3.05,z0:7.8,z1:D}, Dm:{x0:3.05,x1:3.9,z0:7.8,z1:D}, De:{x0:3.9,x1:W,z0:7.8,z1:D}};
+const inSlots = (e, us) => { const cx = (e.r.x0+e.r.x1)/2, cz = (e.r.z0+e.r.z1)/2; return us.some(u => { const r = SLOT[u]; return cx >= r.x0-0.05 && cx <= r.x1+0.05 && cz >= r.z0-0.05 && cz <= r.z1+0.05; }); };
+// siirto: kaluste ja sen vyöhykkeet, istumapaikat, moduulit
+function shiftEl(e, dx, dz){
+  const m = r => r && Object.assign(r, {x0:r.x0+dx, x1:r.x1+dx, z0:r.z0+dz, z1:r.z1+dz});
+  m(e.r); e.zones.forEach(z => m(z.r)); (e.mods||[]).forEach(q => m(q.r)); m(e.tvRect); (e.seats||[]).forEach(q => { q.x += dx; q.z += dz; });
+}
+// ---------- kokoaminen ----------
+function compose(pick, diningIdx=null){
+  II = 0;
+  const parts = ['kitchen','sleep','work','living'].map(f => T.find(t => t.id === pick[f]).build());
+  const els = [...fixedEls()], walls = []; let S = {mode:'open', room:null, walls, door:null}, parvi = null, loft = null, mode = 'open';
+  const funcs = ['kitchen','sleep','work','living'];
+  parts.forEach((p, pi) => { const us = T.find(t => t.id === pick[funcs[pi]]).uses; (p.els||[]).forEach(e => { e.slots = us; e.fn = funcs[pi]; }); els.push(...(p.els||[])); walls.push(...(p.walls||[]));
+    if(p.room){ S = {mode:p.mode, semi:!!p.semi, room:p.room, walls, door:p.door, side:'W'}; }
+    if(p.mode) mode = p.mode; if(p.parvi) parvi = p.parvi; if(p.loft) loft = p.loft; });
+  if(diningIdx != null && diningIdx >= 0){ const t = DINE[diningIdx](); t.fn = 'dining'; els.push(t); }
+  // jalostuksen siirrot: seinää vasten olevat liikkuvat seinän suuntaan, vapaat (pöytä, saareke) mihin vain; sohva myös kohti TV:tä
+  const off = pick.off || {}, bad = [];
+  els.forEach((e, i) => { const o = off[i]; if(!o) return;
+    if(e.t==='sofa'){ shiftEl(e, o[0], o[1]); e.dv -= o[1]*e.n[1]*-1 + o[0]*e.n[0]*-1; return; }
+    shiftEl(e, o[0], o[1]); });
+  els.forEach(e => { if(e.slots && off[els.indexOf(e)] && !inSlots(e, e.slots)) bad.push(`${e.label} karkasi tilastaan`); });
+  const decks = [parvi, loft].filter(Boolean);
+  return {g:{sleep:{mode}, items:[], pick, dining:diningIdx}, S, lines:[], els, bad, parvi, loft, decks};
+}
+// ruokailu viimeisenä: kokeillaan ehdokaspaikat ja "ei pöytää"
+const DINE = [];
+for(const [x,z] of [[3.45,9.1],[3.45,9.8],[4.6,9.3],[4.9,10.2],[1.6,6.0],[2.2,6.1],[3.4,2.2],[1.5,9.4],[5.4,2.7],[2.0,2.0],[4.6,8.7]]) for(const dir of [0,1]) DINE.push(() => table(x, z, dir, 4));
+
+function usesOK(pick){
+  const used = new Set();
+  for(const f of ['kitchen','sleep','work','living']){ const t = T.find(q => q.id === pick[f]); for(const u of t.uses){ if(used.has(u)) return false; used.add(u); } }
+  if(used.has('Cn') && used.has('C')) return false;
+  return true;
+}
+function* combos(){
+  const by = f => T.filter(t => t.f === f);
+  for(const k of by('kitchen')) for(const s of by('sleep')) for(const w of by('work')) for(const l of by('living')){
+    const pick = {kitchen:k.id, sleep:s.id, work:w.id, living:l.id}; if(usesOK(pick)) yield pick; }
+}
+function evalPick(pick, rules, weights){
+  let best = null;
+  for(let i=-1;i<DINE.length;i++){ const lay = compose(pick, i), ev = PG.evaluate(lay, rules, weights); if(!best || ev.fit > best.ev.fit) best = {pick, lay, ev, dining:i}; }
+  return best;
+}
+// jalostus tilojen sisällä: siirrä 1–2 kalustetta, pidä jos parempi. Kiinteät eteiskaapit ja portaat pysyvät.
+const MOVABLE = e => !['coat','stair'].includes(e.t);
+function refine(start, steps, R, rules, weights){
+  let cur = start, best = start;
+  const lay0 = compose(cur.pick, cur.dining), idx = lay0.els.map((e,i) => MOVABLE(e) ? i : -1).filter(i => i >= 0);
+  const N = s => (R()+R()+R()-1.5)*s;
+  for(let k=0;k<steps;k++){
+    const pick = JSON.parse(JSON.stringify(cur.pick)); pick.off = pick.off || {};
+    let dining = cur.dining;
+    if(R() < 0.1){ dining = Math.floor(R()*(DINE.length+1)) - 1; }
+    else for(let m = R() < 0.3 ? 2 : 1; m > 0; m--){
+      const i = idx[Math.floor(R()*idx.length)], e = lay0.els[i], o = pick.off[i] || [0,0], step = R() < 0.7 ? 0.3 : 0.8;
+      const free = e.t==='table' || e.t==='kisl' || e.t==='sofa';
+      if(free){ o[0] += N(step); o[1] += N(step); }
+      else if(e.n && e.n[0] !== 0){ o[1] += N(step); } else { o[0] += N(step); }
+      o[0] = +o[0].toFixed(2); o[1] = +o[1].toFixed(2); pick.off[i] = o;
+      if(e.t==='tv'){ const j = i+1, oj = pick.off[j] || [0,0]; pick.off[j] = [+(oj[0] + (e.n[0] ? 0 : o[0] - (cur.pick.off && cur.pick.off[i] ? cur.pick.off[i][0] : 0))).toFixed(2), +(oj[1] + (e.n[0] ? o[1] - (cur.pick.off && cur.pick.off[i] ? cur.pick.off[i][1] : 0) : 0)).toFixed(2)]; }
+    }
+    const lay = compose(pick, dining), ev = PG.evaluate(lay, rules, weights), cand = {pick, lay, ev, dining};
+    if(ev.fit >= cur.ev.fit - 0.05){ cur = cand; if(ev.fit > best.ev.fit) best = cand; }
+  }
+  return best;
+}
+const API = {T, SLOT, compose, combos, evalPick, refine, DINE};
+if(typeof module !== 'undefined') module.exports = API; else root.SP = API;
+})(typeof window !== 'undefined' ? window : this);
+
+</script>
+<script>
+(function(){
+const {P, SOFT, DEFAULT_RULES} = PG;
+const $ = id => document.getElementById(id);
+const store = { get(k, d){ try{ const v = localStorage.getItem('tg-'+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } }, set(k, v){ try{ localStorage.setItem('tg-'+k, JSON.stringify(v)); }catch(e){} } };
+let rules = {...DEFAULT_RULES, ...store.get('rules', {})};
+let weights = {...Object.fromEntries(SOFT.map(s => [s.k, s.w])), ...store.get('weights', {})};
+const R = PG.rng((Date.now() % 1e9) | 0);
+let res = [], sel = null, busy = false;
+const SHORT = {kN:'Pohjoinen, L', kS:'Etelä, suora', kSi:'Etelä + saareke',
+  sA:'Huone A 12 m²', sA2:'Huone A+C 15 m²', sAs:'Puoliavoin A', sAo:'Avoin A', sDw:'Huone etelä-länsi', sDe:'Huone etelä-itä', sCs:'Puoliavoin C', sCp:'Parvi C',
+  wB:'Työhuone B', wBp:'Työparvi B', wA:'Pöytä A', wC:'Pöytä C', wCp:'Työparvi C', wDe:'Pöytä etelä-itä', wDw:'Pöytä etelä-länsi',
+  lDw:'Etelä, TV länsiseinällä', lDe:'Etelä, TV itäseinällä', lC:'Keskiosa', lA:'Pohjoispää'};
+const FN = {kitchen:['fK','Keittiö'], sleep:['fS','Nukkuminen'], work:['fW','Työ'], living:['fL','Olohuone']};
+Object.entries(FN).forEach(([f, [id, l]]) => { $(id).innerHTML = `<option value="">${l}: kaikki</option>` + SP.T.filter(t => t.f===f).map(t => `<option value="${t.id}">${SHORT[t.id]}</option>`).join(''); $(id).addEventListener('change', render); });
+$('onlyOk').addEventListener('change', render);
+
+// paikkakartta
+{ const s = [], T = 0.15; s.push(`<rect x="${-T}" y="${-T}" width="${P.W+2*T}" height="${P.D+2*T}" class="pl-wall"/><rect x="0" y="0" width="${P.W}" height="${P.D}" class="pl-floor"/>`);
+  P.fixed.forEach(r => s.push(`<rect x="${r.x0}" y="${r.z0}" width="${r.x1-r.x0}" height="${r.z1-r.z0}" class="${r.k==='bath'?'pl-bath':'pl-shaft'}"/>`));
+  P.windows.forEach(w => { const z = w.side==='N' ? -T/2 : P.D+T/2; s.push(`<line x1="${w.a}" y1="${z}" x2="${w.b}" y2="${z}" class="pl-glass"/>`); });
+  Object.entries({A:'A', B:'B', C:'C', Dw:'Dw', Dm:'', De:'De'}).forEach(([k, l]) => { const r = SP.SLOT[k]; s.push(`<rect x="${r.x0+0.05}" y="${r.z0+0.05}" width="${r.x1-r.x0-0.1}" height="${r.z1-r.z0-0.1}" class="sl"/>`);
+    if(l) s.push(`<text x="${(r.x0+r.x1)/2}" y="${(r.z0+r.z1)/2+0.18}" class="slt" text-anchor="middle">${l}</text>`); });
+  $('slotmap').innerHTML = `<svg viewBox="-0.3 -0.3 7.5 12.05" role="img" aria-label="Paikat A, B, C, Dw ja De asunnon pohjassa">${s.join('')}</svg>`; }
+
+const RULES_UI = [['path','Kulkuväylä vähintään (m)',0.05], ['bedSide','Sängyn vierus vähintään (m)',0.05], ['sinkShaft','Allas enintään kuilusta (m)',0.25], ['face','Ruokailijan edessä vähintään (m)',0.1], ['minSeats','Ruokapaikkoja vähintään',1], ['tvMin','TV-etäisyys vähintään (m)',0.1], ['tvMax','TV-etäisyys enintään (m)',0.1], ['bedMin','Suljettu makuuhuone vähintään (m²)',0.5]];
+$('rules').innerHTML = RULES_UI.map(([k,l,st]) => `<label class="rule"><span>${l}</span><input type="number" step="${st}" data-r="${k}" value="${rules[k]}"></label>`).join('');
+$('weights').innerHTML = SOFT.map(s => `<label class="w"><span style="text-align:left;font:12.5px var(--f-body);color:var(--ink)">${s.label}</span><input type="range" min="0" max="3" step="0.5" data-w="${s.k}" value="${weights[s.k]}"><span id="wv-${s.k}">${weights[s.k]}</span></label>`).join('');
+let reT = null;
+$('rules').addEventListener('change', e => { const k = e.target.dataset.r; if(!k) return; rules[k] = +e.target.value; store.set('rules', rules); reevaluate(); });
+$('weights').addEventListener('input', e => { const k = e.target.dataset.w; if(!k) return; weights[k] = +e.target.value; $('wv-'+k).textContent = weights[k]; store.set('weights', weights); clearTimeout(reT); reT = setTimeout(reevaluate, 150); });
+function reevaluate(){ res = res.map(r => { const lay = SP.compose(r.pick, r.dining); return {...r, lay, ev:PG.evaluate(lay, rules, weights)}; }); if(sel){ const lay = SP.compose(sel.pick, sel.dining); sel = {...sel, lay, ev:PG.evaluate(lay, rules, weights)}; } render(); }
+
+const tick = () => new Promise(r => setTimeout(r, 0));
+async function task(label, items, fn){
+  if(busy) return; busy = true; ['bAll','bRef'].forEach(id => $(id).disabled = true);
+  const t0 = performance.now(); let last = t0;
+  for(let i=0;i<items.length;i++){ fn(items[i], i); if(performance.now() - last > 40){ last = performance.now(); $('status').textContent = `${label}: ${Math.round(100*i/items.length)} %`; await tick(); } }
+  busy = false; ['bAll','bRef'].forEach(id => $(id).disabled = false);
+  const ok = res.filter(r => !r.ev.viol.length).length;
+  $('status').textContent = `${label} valmis (${((performance.now()-t0)/1000).toFixed(1)} s). ${res.length} yhdistelmää, joista ${ok} täyttää säännöt.`;
+  render();
+}
+const key = p => ['kitchen','sleep','work','living'].map(f => p[f]).join('|');
+$('bAll').onclick = () => { res = []; return task('Yhdistelmät', [...SP.combos()], pick => { const r = SP.evalPick(pick, rules, weights); r.seed = {pick:r.pick, dining:r.dining}; res.push(r); }); };
+function refineMany(list, steps){ return task('Jalostus', list, r => { const b = SP.refine(r, steps, R, rules, weights); const i = res.findIndex(q => key(q.pick) === key(r.pick)); if(i >= 0 && b.ev.fit > res[i].ev.fit) res[i] = {...b, seed:res[i].seed}; if(sel && key(sel.pick) === key(r.pick)) sel = res[i]; }); }
+$('bRef').onclick = () => refineMany(ranked().slice(0, 12), 250);
+
+// ---------- piirto ----------
+const f3 = v => +v.toFixed(3);
+const rect = (r, cls, extra='') => `<rect x="${f3(r.x0)}" y="${f3(r.z0)}" width="${f3(r.x1-r.x0)}" height="${f3(r.z1-r.z0)}" class="${cls}" ${extra}/>`;
+const SYM = {F:'JK', O:'U', DW:'AP'};
+function draw(p, big){
+  const {lay, ev} = p, {S, els, parvi} = lay, s = [], hit = new Set(ev.hit), T = 0.22;
+  s.push(`<rect x="${-T}" y="${-T}" width="${P.W+2*T}" height="${P.D+2*T}" class="pl-wall"/>`);
+  s.push(rect({x0:0,z0:0,x1:P.W,z1:P.D}, 'pl-floor'));
+  if(S.room) s.push(rect(S.room, 'pl-bed'));
+  P.windows.forEach(w => { const z = w.side==='N' ? -T/2 : P.D+T/2; s.push(`<line x1="${w.a}" y1="${z}" x2="${w.b}" y2="${z}" class="pl-glass"/>`); });
+  s.push(rect({x0:P.W, z0:0.12, x1:P.W+T, z1:1.08}, 'pl-floor'));
+  s.push(`<path d="M${P.W} 0.12 A0.96 0.96 0 0 0 ${P.W-0.96} 1.08 L${P.W} 1.08" class="pl-door"/>`);
+  P.fixed.forEach(r => s.push(rect(r, r.k==='bath' ? 'pl-bath' : 'pl-shaft')));
+  if(big) s.push(`<text x="5.82" y="6.15" class="lbl" text-anchor="middle">KPH</text>`);
+  S.walls.forEach(w => s.push(rect(w, ((w.h ?? 4) < 2 ? 'pl-low' : 'pl-wall') + (big ? ' drag' : ''), big ? `data-bw="${w.side}"` : '')));
+  if(S.door && S.door.swing){ const d = S.door, r = 0.9;
+    if(d.axis==='v'){ const hx = S.side==='W' ? d.rect.x0 : d.rect.x1, hz = d.gap[1], ex = S.side==='W' ? hx - r : hx + r;
+      s.push(`<path d="M${f3(hx)} ${f3(hz)} L${f3(ex)} ${f3(hz)} A${r} ${r} 0 0 ${S.side==='W'?1:0} ${f3(hx)} ${f3(hz-r)}" class="pl-door"/>`); }
+    else { const hx = d.gap[0], hz = d.side==='N' ? d.rect.z1 : d.rect.z0, ez = d.side==='N' ? hz + r : hz - r;
+      s.push(`<path d="M${f3(hx)} ${f3(hz)} L${f3(hx)} ${f3(ez)} A${r} ${r} 0 0 ${d.side==='N'?0:1} ${f3(hx+r)} ${f3(hz)}" class="pl-door"/>`); } }
+  if(big) els.forEach(e => e.zones.forEach(z => s.push(rect(z.r, 'z'))));
+  els.forEach((e, i) => {
+    const cls = `e e-${e.t}` + (hit.has(i) ? ' hit' : '') + (big && e.t!=='stair' ? ' drag' : '');
+    s.push(`<g data-i="${i}">` + rect(e.r, cls));
+    if(e.mods) e.mods.forEach(m => { s.push(rect(m.r, 'm'));
+      const [cx, cz] = PG.ctr(m.r);
+      if(m.k==='S') s.push(rect({x0:cx-0.22,x1:cx+0.22,z0:cz-0.17,z1:cz+0.17}, 'm'));
+      if(m.k==='H') [[-0.15,-0.15],[0.15,-0.15],[-0.15,0.15],[0.15,0.15]].forEach(([a,b]) => s.push(`<circle cx="${f3(cx+a)}" cy="${f3(cz+b)}" r="0.08" class="m"/>`));
+      if(SYM[m.k] && big) s.push(`<text x="${f3(cx)}" y="${f3(cz+0.06)}" class="lbl inv" text-anchor="middle">${SYM[m.k]}</text>`); });
+    if(e.t==='bed'){ const [cx,cz] = PG.ctr(e.r), [nx,nz] = e.n, px = cx - nx*0.75, pz = cz - nz*0.75; s.push(rect({x0:px-(nz?0.7:0.18),x1:px+(nz?0.7:0.18),z0:pz-(nx?0.7:0.18),z1:pz+(nx?0.7:0.18)}, 'm', 'style="stroke:var(--ink)"')); }
+    if(e.t==='stair'){ const r = e.r, along = (r.x1-r.x0) > (r.z1-r.z0); for(let k=1;k<10;k++){ const t = k/10; s.push(along ? `<line x1="${f3(r.x0+t*(r.x1-r.x0))}" y1="${f3(r.z0)}" x2="${f3(r.x0+t*(r.x1-r.x0))}" y2="${f3(r.z1)}" class="pl-door"/>` : `<line x1="${f3(r.x0)}" y1="${f3(r.z0+t*(r.z1-r.z0))}" x2="${f3(r.x1)}" y2="${f3(r.z0+t*(r.z1-r.z0))}" class="pl-door"/>`); } }
+    if(e.tvRect) s.push(rect(e.tvRect, 'pl-wall'));
+    (e.seats||[]).forEach(q => s.push(`<circle cx="${f3(q.x)}" cy="${f3(q.z)}" r="${q.stool?0.17:0.2}" class="seat${q.bad?' bad':''}"/>`));
+    if(e.t==='desk'){ const [cx,cz] = PG.ctr(e.r), [nx,nz] = e.n, d = 0.85; s.push(`<circle cx="${f3(cx+nx*d)}" cy="${f3(cz+nz*d)}" r="0.25" class="seat"/>`); }
+    if(big){ const [cx,cz] = PG.ctr(e.r), vert = (e.r.z1-e.r.z0) > (e.r.x1-e.r.x0)*1.3 && (e.r.x1-e.r.x0) < 0.8;
+      const lbl = e.t==='krun' || e.t==='kisl' || e.t==='stair' ? '' : e.label.replace(/ \d+$/,'');
+      if(lbl) s.push(`<text x="${f3(cx)}" y="${f3(cz)}" class="lbl${['wardrobe','coat','storage','sofa','divider'].includes(e.t)?' inv':''}" text-anchor="middle" dominant-baseline="middle" ${vert?`transform="rotate(-90 ${f3(cx)} ${f3(cz)})"`:''}>${lbl}</text>`); }
+    s.push('</g>');
+  });
+  [[parvi, 'parvi'], [lay.loft, 'loft']].forEach(([dk, k]) => { if(!dk || !dk.ok) return;
+    s.push(rect(dk.deck, 'deck' + (big ? ' drag' : ''), big ? `data-deck="${k}"` : ''));
+    if(dk.bed) s.push(rect(dk.bed, 'deckbed'));
+    if(dk.desk){ s.push(rect(dk.desk, 'deckbed')); }
+    if(dk.use==='storage') for(let t=0.25; t<1; t+=0.25) s.push(`<line x1="${f3(dk.deck.x0+t*(dk.deck.x1-dk.deck.x0))}" y1="${f3(dk.deck.z0)}" x2="${f3(dk.deck.x0+t*(dk.deck.x1-dk.deck.x0))}" y2="${f3(dk.deck.z1)}" class="pl-door" style="stroke:var(--oak)"/>`);
+    if(big){ const [cx] = PG.ctr(dk.deck); s.push(`<text x="${f3(cx)}" y="${f3(dk.deck.z0+0.3)}" class="lbl" text-anchor="middle">${{bed:'NUKKUMAPARVI', storage:'VARASTOPARVI', work:'TYÖPARVI'}[dk.use]}</text>`); }
+  });
+  return `<svg viewBox="${-T-0.05} ${-T-0.05} ${P.W+2*T+0.1} ${P.D+2*T+0.1}" role="img" aria-label="Pohjapiirros">${s.join('')}</svg>`;
+}
+
+
+const ranked = () => [...res].sort((a,b) => (a.ev.viol.length ? 1 : 0) - (b.ev.viol.length ? 1 : 0) || b.ev.fit - a.ev.fit);
+const dineLabel = r => { const t = r.lay.els.find(e => e.t==='table'), i = r.lay.els.find(e => e.t==='kisl'); return t ? 'Pöytä 4' : i ? `Saareke, ${i.seats.length} jakkaraa` : '–'; };
+let shown = [];
+function render(){
+  let list = ranked();
+  if($('onlyOk').checked) list = list.filter(r => !r.ev.viol.length);
+  Object.entries(FN).forEach(([f, [id]]) => { const v = $(id).value; if(v) list = list.filter(r => r.pick[f] === v); });
+  shown = list.slice(0, 60);
+  $('count').textContent = res.length ? `näytetään ${shown.length} / ${list.length}` : '';
+  $('rows').innerHTML = shown.length ? shown.map((r, i) => `<button class="rowc" data-k="${i}" aria-pressed="${!!sel && key(sel.pick)===key(r.pick)}">${draw(r, false)}
+    <span>${SHORT[r.pick.kitchen]}</span><span>${SHORT[r.pick.sleep]}</span><span class="opt">${SHORT[r.pick.work]}</span><span class="opt">${SHORT[r.pick.living]}</span><span class="opt">${dineLabel(r)}</span>
+    <span class="sc">${r.ev.score.toFixed(1)}${r.ev.viol.length ? `<br><small class="ko" style="font:500 11px var(--f-body)">${r.ev.viol.length} rikettä</small>` : ''}${r.pick.off ? '<br><small class="ok" style="font:500 11px var(--f-body)">jalostettu</small>' : ''}</span></button>`).join('')
+    : `<div class="empty">${res.length ? 'Ei tuloksia näillä suodattimilla.' : 'Paina ”Käy läpi kaikki”.'}</div>`;
+  renderDetail();
+}
+$('rows').addEventListener('click', e => { const c = e.target.closest('.rowc'); if(!c) return; sel = shown[+c.dataset.k]; render(); $('detailWrap').scrollIntoView({behavior:'smooth', block:'start'}); });
+
+function renderDetail(){
+  if(!sel){ $('detailWrap').innerHTML = ''; return; }
+  const r = sel, ev = r.ev, m = ev.metrics, T = f => SP.T.find(t => t.id === r.pick[f]);
+  $('detailWrap').innerHTML = `<section class="detail" aria-label="Valittu ratkaisu" style="margin-bottom:16px">
+    <div><div id="big">${draw(r, true)}</div></div>
+    <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+      <div class="row" style="justify-content:space-between"><div><div class="eyebrow">Tilajako ja toteutus</div><div style="font:800 30px/1 var(--f-display)">${ev.score.toFixed(1)} <span class="${ev.viol.length?'ko':'ok'}" style="font:500 14px var(--f-body)">${ev.viol.length ? ev.viol.length + ' rikettä' : 'kaikki kovat säännöt täyttyvät'}</span></div></div>
+        <div class="row"><button id="dRef">Jalosta tätä (400 askelta)</button><button id="dReset">Takaisin lähtöratkaisuun</button><button id="dJson">Lataa JSON</button><button id="dClose" aria-label="Sulje">✕</button></div></div>
+      <ul style="margin:0;padding-left:18px">${['kitchen','sleep','work','living'].map(f => `<li><b>${FN[f][1]}:</b> ${T(f).label}</li>`).join('')}<li><b>Ruokailu:</b> ${dineLabel(r)}</li></ul>
+      <div class="metrics"><span>${m.mode==='parvi'?'parvi':'makuutila'} <b>${m.sleepA ? m.sleepA.toFixed(1)+' m²' : 'avoin'}</b></span><span>kaapit <b>${m.storeL.toFixed(1)} m</b></span><span>työtaso <b>${m.topL.toFixed(1)} m</b></span><span>paikat <b>${m.seats}</b></span><span>vapaa neliö <b>${m.sq.toFixed(1)} m</b></span><span>sänky–KPH <b>${isFinite(m.bb)?m.bb.toFixed(1)+' m':'–'}</b></span></div>
+      ${ev.viol.length ? `<div><h2 class="ko">Rikkeet</h2><ul>${ev.viol.map(v => `<li>${v}</li>`).join('')}</ul></div>` : ''}
+      <div><h2>Osapisteet</h2>${SOFT.filter(s => weights[s.k] > 0).map(s => `<div class="bar"><span style="text-align:left;font:12.5px var(--f-body)">${s.label}</span><i><b style="width:${Math.round(100*(ev.soft[s.k]||0))}%"></b></i><span>${Math.round(100*(ev.soft[s.k]||0))}</span></div>`).join('')}</div>
+    </div></section>`;
+  $('dClose').onclick = () => { sel = null; render(); };
+  $('dRef').onclick = () => refineMany([sel], 400);
+  $('dReset').onclick = () => { const i = res.findIndex(q => key(q.pick) === key(sel.pick)), s0 = res[i].seed, lay = SP.compose(s0.pick, s0.dining); res[i] = {pick:s0.pick, dining:s0.dining, lay, ev:PG.evaluate(lay, rules, weights), seed:s0}; sel = res[i]; render(); };
+  $('dJson').onclick = () => { const out = {plan:'A33', score:+ev.score.toFixed(1), violations:ev.viol, pick:r.pick, dining:r.dining, rooms:{room:r.lay.S.room, walls:r.lay.S.walls}, parvi:r.lay.parvi, loft:r.lay.loft,
+      elements:r.lay.els.map(e => ({type:e.t, label:e.label, rect:e.r, front:e.n, height:e.h, modules:e.mods && e.mods.map(q => ({k:q.k, rect:q.r})), seats:e.seats}))};
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], {type:'application/json'})); a.download = `a33-tilat-${ev.score.toFixed(0)}.json`; a.click(); };
+}
+render();
+setTimeout(async () => { await $('bAll').onclick(); await refineMany(ranked().slice(0, 12), 250); if(/demo/.test(location.search)){ sel = ranked()[+((location.search.match(/pick=(\d+)/)||[])[1]||0)]; render(); } }, 100);
+
+})();
+</script>
+</body>
+</html>

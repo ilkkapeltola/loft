@@ -497,7 +497,7 @@ function evaluate(lay, rules=DEFAULT_RULES, weights=null){
   // 3. ikkunat ja makuuhuoneen ikkuna
   P.windows.forEach(w => { const wr = winZone(w);
     all.forEach(o => { const h = Math.max(o.h, o.e.tvh||0); if(h > w.sill+0.01 && ov(o.r, wr)) V(`${o.e.label} peittää ikkunaa`, o.e); });
-    S.walls.forEach(s => { if(s.h > w.sill+0.01 && ov(s, wr)) V('Makuuhuoneen seinä ikkunan edessä'); }); });
+    S.walls.forEach(s => { if(s.h > w.sill+0.01 && ov(s, wr) && (s.x1-s.x0) > 0.16) V('Makuuhuoneen seinä ikkunan edessä'); }); });   // ikkunaan päättyvä väliseinä (karmin kohdalla) sallitaan
   if(mode==='room' && !P.windows.some(w => (w.side==='N' ? room.z0 < 0.01 : room.z1 > D-0.01) && Math.min(w.b, room.x1) - Math.max(w.a, room.x0) > 0.5)) V('Makuuhuoneessa ei ole ikkunaa');
   // 4. parvi
   decks.forEach(dk => {
@@ -969,7 +969,7 @@ function draw(p, big){
   s.push(`<path d="M${P.W} 0.12 A0.96 0.96 0 0 0 ${P.W-0.96} 1.08 L${P.W} 1.08" class="pl-door"/>`);
   P.fixed.forEach(r => s.push(rect(r, r.k==='bath' ? 'pl-bath' : 'pl-shaft')));
   if(big) s.push(`<text x="5.82" y="6.15" class="lbl" text-anchor="middle">KPH</text>`);
-  S.walls.forEach(w => s.push(rect(w, (S.semi ? 'pl-low' : 'pl-wall') + (big ? ' drag' : ''), big ? `data-bw="${w.side}"` : '')));
+  S.walls.forEach(w => s.push(rect(w, ((w.h ?? 4) < 2 ? 'pl-low' : 'pl-wall') + (big ? ' drag' : ''), big ? `data-bw="${w.side}"` : '')));
   if(S.door && S.door.swing){ const d = S.door, r = 0.9;
     if(d.axis==='v'){ const hx = S.side==='W' ? d.rect.x0 : d.rect.x1, hz = d.gap[1], ex = S.side==='W' ? hx - r : hx + r;
       s.push(`<path d="M${f3(hx)} ${f3(hz)} L${f3(ex)} ${f3(hz)} A${r} ${r} 0 0 ${S.side==='W'?1:0} ${f3(hx)} ${f3(hz-r)}" class="pl-door"/>`); }
@@ -1003,6 +1003,7 @@ function draw(p, big){
   });
   return `<svg viewBox="${-T-0.05} ${-T-0.05} ${P.W+2*T+0.1} ${P.D+2*T+0.1}" role="img" aria-label="Pohjapiirros">${s.join('')}</svg>`;
 }
+
 const POS = {N:'pohjoispää', M:'keskiosa', S:'eteläpää'};
 function tags(p){
   const g = p.g, k = g.items.find(i => i.t==='kitchen'), m = p.ev.metrics, mode = g.sleep.mode;
