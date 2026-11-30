@@ -1082,7 +1082,108 @@ function refine(start, steps, R, rules, weights){
   }
   return best;
 }
-const API = {T, SLOT, compose, combos, evalPick, refine, DINE};
+
+// ---------- toteutusten arvonta tilan sisällä ----------
+// Lähtöratkaisun kalusteet muutetaan kuvauksiksi {t, x, z, dir, ...}: (x,z) = takareunan keskikohta (sängyllä pääty), dir = katsesuunta.
+// Keittiörivit, portaat, parvet, eteiskaapit ja huoneiden seinät pysyvät; muut kalusteet saa arpoa, kääntää, siirtää ja vaihtaa keskenään.
+const dirOf = n => DIRS.findIndex(d => d[0]===n[0] && d[1]===n[1]);
+const FIXED_T = ['krun','stair','coat'];
+function toSpecs(lay){
+  const specs = [], els = lay.els;
+  for(let i=0;i<els.length;i++){
+    const e = els[i]; if(FIXED_T.includes(e.t) || e.t==='sofa') continue;
+    const [cx,cz] = [(e.r.x0+e.r.x1)/2, (e.r.z0+e.r.z1)/2], sp = {t:e.t, fn:e.fn, slots:e.slots, label:e.label};
+    if(e.t==='bed'){ Object.assign(sp, {x:cx-e.n[0]*1.0, z:cz-e.n[1]*1.0, dir:dirOf(e.n)}); }
+    else if(['wardrobe','storage','desk'].includes(e.t)){ const d = Math.abs(e.n[0]) ? e.r.x1-e.r.x0 : e.r.z1-e.r.z0;
+      Object.assign(sp, {x:cx-e.n[0]*d/2, z:cz-e.n[1]*d/2, dir:dirOf(e.n), L:e.L, d, h:e.h}); }
+    else if(e.t==='tv'){ const so = els[i+1], u = [-e.n[1], e.n[0]], L = Math.abs(e.n[0]) ? e.r.z1-e.r.z0 : e.r.x1-e.r.x0;
+      const sc = [(so.r.x0+so.r.x1)/2, (so.r.z0+so.r.z1)/2], bx = cx-e.n[0]*0.21, bz = cz-e.n[1]*0.21;
+      Object.assign(sp, {x:bx, z:bz, dir:dirOf(e.n), L, dv:so.dv, sofaL:Math.abs(e.n[0]) ? so.r.z1-so.r.z0 : so.r.x1-so.r.x0, off:+((sc[0]-bx)*u[0] + (sc[1]-bz)*u[1]).toFixed(2)}); }
+    else if(e.t==='table'){ Object.assign(sp, {x:cx, z:cz, dir:(e.r.z1-e.r.z0) > (e.r.x1-e.r.x0) ? 1 : 0}); }
+    else if(e.t==='kisl'){ const dd = Math.abs(e.n[0]) ? e.r.x1-e.r.x0 : e.r.z1-e.r.z0, L = Math.abs(e.n[0]) ? e.r.z1-e.r.z0 : e.r.x1-e.r.x0;
+      Object.assign(sp, {x:cx+e.n[0]*dd/2, z:cz+e.n[1]*dd/2, dir:dirOf(e.n), L, seats:e.seats.length > 0}); }
+    else continue;
+    specs.push(sp);
+  }
+  return specs;
+}
+function fromSpec(sp){
+  const n = DIRS[sp.dir], u = [-n[1], n[0]];
+  let out;
+  if(sp.t==='bed') out = [bed(sp.x, sp.z, n)];
+  else if(sp.t==='desk') out = [desk(ob(sp.x,sp.z,u,n,-sp.L/2,sp.L/2,0,sp.d), n, sp.L)];
+  else if(sp.t==='wardrobe' || sp.t==='storage') out = [cab(sp.t, sp.t==='wardrobe' ? 'Vaatekaapit' : 'Kaapisto', ob(sp.x,sp.z,u,n,-sp.L/2,sp.L/2,0,sp.d), n, sp.h)];
+  else if(sp.t==='tv') out = living(sp.x, sp.z, u, n, 0, sp.L, sp.dv, sp.sofaL, sp.off);
+  else if(sp.t==='table') out = [table(sp.x, sp.z, sp.dir & 1, 4)];
+  else if(sp.t==='kisl') out = [island(sp.x, sp.z, n, sp.L, sp.seats)];
+  out.forEach(e => { e.fn = sp.fn; e.slots = sp.slots; });
+  return out;
+}
+// kokoa: lähtöratkaisun kiinteät osat + kuvauksista rakennetut kalusteet
+function composeSpecs(base, specs){
+  II = 1000;
+  const keep = base.els.filter(e => FIXED_T.includes(e.t));
+  const els = [...keep, ...specs.flatMap((sp, si) => fromSpec(sp).map(e => (e.si = si, e)))], bad = [];
+  els.forEach(e => { if(e.slots && !FIXED_T.includes(e.t) && e.fn !== 'dining' && !inSlots(e, e.slots)) bad.push(`${e.label} karkasi tilastaan`); });
+  return {...base, els, bad, g:{...base.g, specs}};
+}
+// seinään veto: siirrä kalustetta taaksepäin (−dir) kunnes takareuna osuu seinään, kylpyhuoneeseen tai ulkoseinään
+function staticGrid(base){ const G = {nx:Math.round(W/0.05), nz:Math.round(D/0.05)}; G.a = new Uint8Array(G.nx*G.nz);
+  const fill = r => { for(let j=Math.max(0,Math.ceil(r.z0/0.05-0.5)); j<=Math.min(G.nz-1,Math.floor(r.z1/0.05-0.5)); j++) for(let i=Math.max(0,Math.ceil(r.x0/0.05-0.5)); i<=Math.min(G.nx-1,Math.floor(r.x1/0.05-0.5)); i++) G.a[j*G.nx+i] = 1; };
+  P.fixed.forEach(fill); base.S.walls.forEach(fill); base.els.filter(e => e.t==='krun' || e.t==='coat' || e.t==='stair').forEach(e => fill(e.r)); return G; }
+function snap(G, sp){
+  const n = DIRS[sp.dir], u = [-n[1], n[0]], half = (sp.t==='bed' ? 0.8 : sp.L/2) - 0.05;
+  const blocked = (x, z) => { for(const a of [-half, 0, half]){ const px = x + u[0]*a, pz = z + u[1]*a;
+    if(px <= 0 || pz <= 0 || px >= W || pz >= D) return true; const i = Math.floor(px/0.05), j = Math.floor(pz/0.05); if(G.a[j*G.nx+i]) return true; } return false; };
+  for(let t=0; t<5; t+=0.05){ const x = sp.x - n[0]*t, z = sp.z - n[1]*t; if(blocked(x - n[0]*0.03, z - n[1]*0.03)){ sp.x = +x.toFixed(3); sp.z = +z.toFixed(3); return true; } }
+  return false;
+}
+const WALLED = ['bed','wardrobe','storage','desk','tv'];
+function slotUnion(us){ const rs = us.map(u => SLOT[u]); return {x0:Math.min(...rs.map(r=>r.x0)), x1:Math.max(...rs.map(r=>r.x1)), z0:Math.min(...rs.map(r=>r.z0)), z1:Math.max(...rs.map(r=>r.z1))}; }
+function randomize(sp, G, R, base){
+  const room = base.S.room && (sp.t==='bed' || sp.t==='wardrobe') && (base.g.sleep.mode==='room' || base.g.sleep.mode==='semi') ? base.S.room : null;
+  const area = sp.fn==='dining' ? {x0:0.5,x1:W-0.5,z0:0.5,z1:D-0.5} : room || slotUnion(sp.slots || ['A']);
+  for(let k=0;k<12;k++){
+    sp.dir = Math.floor(R()*4); sp.x = +(area.x0 + R()*(area.x1-area.x0)).toFixed(2); sp.z = +(area.z0 + R()*(area.z1-area.z0)).toFixed(2);
+    if(!WALLED.includes(sp.t) || snap(G, sp)){ const c = fromSpec(sp)[0].r; if(sp.fn==='dining' || inSlots({r:c}, room ? ['__'] : sp.slots) || (room && c.x0>=room.x0-0.01 && c.x1<=room.x1+0.01 && c.z0>=room.z0-0.01 && c.z1<=room.z1+0.01)) return; }
+  }
+}
+SLOT.__ = {x0:-1,x1:-1,z0:-1,z1:-1};
+const sig = specs => specs.map(s => `${s.t}${s.dir}${Math.round(s.x*2)}${Math.round(s.z*2)}`).join('');
+// haku: satunnaiset aloitukset + mäennousu (siirto, käännös, uusi arvonta, vaihto)
+function explore(start, R, rules, weights, starts=24, steps=320, onProgress, allRandom=false){
+  const base = start.lay, specs0 = toSpecs(base), G = staticGrid(base), out = [];
+  const ev = sp => { const lay = composeSpecs(base, sp); return {lay, ev:PG.evaluate(lay, rules, weights), specs:sp}; };
+  const N = s => (R()+R()+R()-1.5)*s;
+  for(let st=0; st<starts; st++){
+    let specs = JSON.parse(JSON.stringify(specs0));
+    if(st > 0 || allRandom) specs.forEach(sp => randomize(sp, G, R, base));
+    let cur = ev(specs);
+    for(let k=0;k<steps;k++){
+      const hitSi = cur.ev.hit.map(h => cur.lay.els[h] && cur.lay.els[h].si).filter(v => v != null);
+      const sp2 = JSON.parse(JSON.stringify(cur.specs)), i = hitSi.length && R() < 0.7 ? hitSi[Math.floor(R()*hitSi.length)] : Math.floor(R()*sp2.length), sp = sp2[i], r = R();
+      if(r < 0.35){ const n = DIRS[sp.dir], u = [-n[1], n[0]], d = N(R() < 0.7 ? 0.3 : 0.9); sp.x = +(sp.x + u[0]*d).toFixed(3); sp.z = +(sp.z + u[1]*d).toFixed(3);
+        if(!WALLED.includes(sp.t)){ const d2 = N(0.3); sp.x = +(sp.x + n[0]*d2).toFixed(3); sp.z = +(sp.z + n[1]*d2).toFixed(3); } }
+      else if(r < 0.5){ sp.dir = (sp.dir + (R() < 0.5 ? 1 : 3)) % 4; if(WALLED.includes(sp.t) && !snap(G, sp)) continue; }
+      else if(r < 0.65){ randomize(sp, G, R, base); }
+      else if(r < 0.75){ const j = sp2.findIndex((q, k2) => k2 !== i && q.fn === sp.fn); if(j < 0) continue; const q = sp2[j];
+        [sp.x, q.x] = [q.x, sp.x]; [sp.z, q.z] = [q.z, sp.z]; [sp.dir, q.dir] = [q.dir, sp.dir]; if(WALLED.includes(sp.t)) snap(G, sp); if(WALLED.includes(q.t)) snap(G, q); }
+      else if(r < 0.85 && sp.t==='tv'){ sp.dv = +Math.min(3.4, Math.max(2.0, sp.dv + N(0.3))).toFixed(2); sp.off = +Math.min(0.6, Math.max(-0.6, sp.off + N(0.3))).toFixed(2); }
+      else if(r < 0.85 && WALLED.includes(sp.t)){ snap(G, sp); }
+      else if(sp.L && sp.t!=='tv' && sp.t!=='kisl'){ sp.L = +Math.min(3.2, Math.max(sp.t==='desk' ? 1.4 : 1.0, sp.L + N(0.3))).toFixed(2); }
+      else continue;
+      const c = ev(sp2);
+      if(c.ev.fit >= cur.ev.fit - 0.05) cur = c;
+    }
+    out.push(cur);
+    if(onProgress) onProgress(st, starts);
+  }
+  // erilaiset ratkaisut talteen: paras kustakin karkeasta järjestyksestä
+  const seen = new Map();
+  out.sort((a,b) => b.ev.fit - a.ev.fit).forEach(c => { const k = sig(c.specs.map(s => ({...s, x:Math.round(s.x), z:Math.round(s.z)}))); if(!seen.has(k)) seen.set(k, c); });
+  return [...seen.values()].map(c => ({pick:start.pick, dining:start.dining, lay:c.lay, ev:c.ev, specs:c.specs}));
+}
+const API = {T, SLOT, compose, combos, evalPick, refine, explore, composeSpecs, toSpecs, DINE};
 if(typeof module !== 'undefined') module.exports = API; else root.SP = API;
 })(typeof window !== 'undefined' ? window : this);
 
@@ -1095,7 +1196,8 @@ const store = { get(k, d){ try{ const v = localStorage.getItem('tg-'+k); return 
 let rules = {...DEFAULT_RULES, ...store.get('rules', {})};
 let weights = {...Object.fromEntries(SOFT.map(s => [s.k, s.w])), ...store.get('weights', {})};
 const R = PG.rng((Date.now() % 1e9) | 0);
-let res = [], sel = null, busy = false;
+let res = [], sel = null, busy = false, variants = [];
+const vlist = () => $('onlyOk').checked ? variants.filter(v => !v.ev.viol.length) : variants;
 const SHORT = {kN:'Pohjoinen, L', kS:'Etelä, suora', kSi:'Etelä + saareke',
   sA:'Huone A 12 m²', sA2:'Huone A+C 15 m²', sAs:'Puoliavoin A', sAo:'Avoin A', sDw:'Huone etelä-länsi', sDe:'Huone etelä-itä', sCs:'Puoliavoin C', sCp:'Parvi C',
   wB:'Työhuone B', wBp:'Työparvi B', wA:'Pöytä A', wC:'Pöytä C', wCp:'Työparvi C', wDe:'Pöytä etelä-itä', wDw:'Pöytä etelä-länsi',
@@ -1185,6 +1287,14 @@ function draw(p, big){
 }
 
 
+// uudet toteutukset: kalusteet arvotaan tilojensa sisällä ja jalostetaan; keittiö, portaat ja huoneiden seinät pysyvät
+async function explore(r){
+  const starts = Array.from({length:40}, (_, i) => i), found = [{...r}], seen = new Set();
+  await task('Toteutukset', starts, i => { const o = SP.explore(r, R, rules, weights, 1, 320, null, i > 0); found.push(...o); });
+  variants = found.filter(v => { const k = v.lay.els.filter(e => !['krun','coat','stair'].includes(e.t)).map(e => `${e.t}${Math.round(e.r.x0)}${Math.round(e.r.z0)}${Math.round(e.r.x1-e.r.x0)}`).sort().join(''); if(seen.has(k)) return false; seen.add(k); return true; })
+    .sort((a,b) => (a.ev.viol.length ? 1 : 0) - (b.ev.viol.length ? 1 : 0) || b.ev.fit - a.ev.fit);
+  render();
+}
 const ranked = () => [...res].sort((a,b) => (a.ev.viol.length ? 1 : 0) - (b.ev.viol.length ? 1 : 0) || b.ev.fit - a.ev.fit);
 const dineLabel = r => { const t = r.lay.els.find(e => e.t==='table'), i = r.lay.els.find(e => e.t==='kisl'); return t ? 'Pöytä 4' : i ? `Saareke, ${i.seats.length} jakkaraa` : '–'; };
 let shown = [];
@@ -1209,12 +1319,16 @@ function renderDetail(){
     <div><div id="big">${draw(r, true)}</div></div>
     <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
       <div class="row" style="justify-content:space-between"><div><div class="eyebrow">Tilajako ja toteutus</div><div style="font:800 30px/1 var(--f-display)">${ev.score.toFixed(1)} <span class="${ev.viol.length?'ko':'ok'}" style="font:500 14px var(--f-body)">${ev.viol.length ? ev.viol.length + ' rikettä' : 'kaikki kovat säännöt täyttyvät'}</span></div></div>
-        <div class="row"><button id="dRef">Jalosta tätä (400 askelta)</button><button id="dReset">Takaisin lähtöratkaisuun</button><button id="dJson">Lataa JSON</button><button id="dClose" aria-label="Sulje">✕</button></div></div>
+        <div class="row"><button id="dExp" class="primary">Etsi uusia toteutuksia tähän tilajakoon</button><button id="dRef">Jalosta tätä (400 askelta)</button><button id="dReset">Takaisin lähtöratkaisuun</button><button id="dJson">Lataa JSON</button><button id="dClose" aria-label="Sulje">✕</button></div></div>
       <ul style="margin:0;padding-left:18px">${['kitchen','sleep','work','living'].map(f => `<li><b>${FN[f][1]}:</b> ${T(f).label}</li>`).join('')}<li><b>Ruokailu:</b> ${dineLabel(r)}</li></ul>
       <div class="metrics"><span>${m.mode==='parvi'?'parvi':'makuutila'} <b>${m.sleepA ? m.sleepA.toFixed(1)+' m²' : 'avoin'}</b></span><span>kaapit <b>${m.storeL.toFixed(1)} m</b></span><span>työtaso <b>${m.topL.toFixed(1)} m</b></span><span>paikat <b>${m.seats}</b></span><span>vapaa neliö <b>${m.sq.toFixed(1)} m</b></span><span>sänky–KPH <b>${isFinite(m.bb)?m.bb.toFixed(1)+' m':'–'}</b></span></div>
       ${ev.viol.length ? `<div><h2 class="ko">Rikkeet</h2><ul>${ev.viol.map(v => `<li>${v}</li>`).join('')}</ul></div>` : ''}
       <div><h2>Osapisteet</h2>${SOFT.filter(s => weights[s.k] > 0).map(s => `<div class="bar"><span style="text-align:left;font:12.5px var(--f-body)">${s.label}</span><i><b style="width:${Math.round(100*(ev.soft[s.k]||0))}%"></b></i><span>${Math.round(100*(ev.soft[s.k]||0))}</span></div>`).join('')}</div>
-    </div></section>`;
+    </div></section>
+    ${variants.length && key(variants[0].pick) === key(r.pick) ? `<h2>Toteutukset tälle tilajaolle (${vlist().length}${$('onlyOk').checked ? ' sääntöjen mukaista' : ''}, paras ensin)</h2><div class="grid" id="vars" style="margin-bottom:18px">${vlist().slice(0,18).map((v,i) => `<button class="card" data-v="${i}" aria-pressed="${v===sel}">${draw(v,false)}<div class="sc"><b>${v.ev.score.toFixed(1)}</b><span class="${v.ev.viol.length?'ko':'ok'}">${v.ev.viol.length ? v.ev.viol.length+' rikettä' : 'kelpaa'}</span></div></button>`).join('')}</div>` : ''}`;
+  $('dExp').onclick = () => explore(r);
+  const vg = $('vars'); if(vg) vg.onclick = e => { const c = e.target.closest('.card'); if(!c) return; const v = vlist()[+c.dataset.v]; sel = v;
+    const i = res.findIndex(q => key(q.pick) === key(v.pick)); if(i >= 0 && v.ev.fit > res[i].ev.fit) res[i] = {...v, seed:res[i].seed}; render(); };
   $('dClose').onclick = () => { sel = null; render(); };
   $('dRef').onclick = () => refineMany([sel], 400);
   $('dReset').onclick = () => { const i = res.findIndex(q => key(q.pick) === key(sel.pick)), s0 = res[i].seed, lay = SP.compose(s0.pick, s0.dining); res[i] = {pick:s0.pick, dining:s0.dining, lay, ev:PG.evaluate(lay, rules, weights), seed:s0}; sel = res[i]; render(); };
@@ -1223,7 +1337,7 @@ function renderDetail(){
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], {type:'application/json'})); a.download = `a33-tilat-${ev.score.toFixed(0)}.json`; a.click(); };
 }
 render();
-setTimeout(async () => { await $('bAll').onclick(); await refineMany(ranked().slice(0, 12), 250); if(/demo/.test(location.search)){ sel = ranked()[+((location.search.match(/pick=(\d+)/)||[])[1]||0)]; render(); } }, 100);
+setTimeout(async () => { await $('bAll').onclick(); await refineMany(ranked().slice(0, 12), 250); if(/demo/.test(location.search)){ sel = ranked()[+((location.search.match(/pick=(\d+)/)||[])[1]||0)]; render(); if(/explore/.test(location.search)) await explore(sel); } }, 100);
 
 })();
 </script>
