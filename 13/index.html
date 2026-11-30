@@ -509,11 +509,24 @@ function wallAlongX(z0, z1, openings, g){
   if(cur < W+T) B(cur, W+T, 0, H, z0, z1, mat.wall, g);
 }
 function glazing(a0,a1,y0,y1,zc,cols,transom,g){
-  const f = 0.055, d = 0.07;
-  B(a0,a1,y0,y0+f,zc-d/2,zc+d/2,mat.frame,g); B(a0,a1,y1-f,y1,zc-d/2,zc+d/2,mat.frame,g);
-  for(let i=0;i<=cols;i++){ const x = a0 + (a1-a0)*i/cols; B(x-f/2,x+f/2,y0,y1,zc-d/2,zc+d/2,mat.frame,g); }
-  if(transom) B(a0,a1,transom-f/2,transom+f/2,zc-d/2,zc+d/2,mat.frame,g);
-  B(a0,a1,y0,y1,zc-0.005,zc+0.005,mat.glass,g,{cast:false});
+  // as built: white aluminium, one frame unit per bay (13 cm sightline where two meet), a 9 cm transom, opening sashes with their own
+  // 5 cm frame and a lever, a 9 cm sill rail; the balcony door is a full sash with a low threshold
+  const u = 0.065, d = 0.12, tb = 0.09, s = 0.05, door = cols === 1 && y0 === 0, room = zc < 0 ? 1 : -1;
+  const fr = (x0, x1, ya, yb, dd = d) => B(x0, x1, ya, yb, zc-dd/2, zc+dd/2, mat.frame, g);
+  B(a0, a1, y0, y1, zc-0.005, zc+0.005, mat.glass, g, {cast:false});
+  for(let i=0;i<cols;i++){
+    const x0 = a0+(a1-a0)*i/cols, x1 = a0+(a1-a0)*(i+1)/cols, bot = y0 + (door ? 0.03 : 0.09), top = transom ? transom-tb/2 : y1-u;
+    fr(x0, x0+u, y0, y1); fr(x1-u, x1, y0, y1); fr(x0, x1, y0, bot); fr(x0, x1, y1-u, y1);
+    if(transom) fr(x0, x1, transom-tb/2, transom+tb/2);
+    if(door || i % 2 === 0){                                   // opening sash in the lower light
+      const sx0 = x0+u, sx1 = x1-u, sd = d*0.7, sw = door ? 0.09 : s;
+      fr(sx0, sx0+sw, bot, top, sd); fr(sx1-sw, sx1, bot, top, sd); fr(sx0, sx1, bot, bot+sw, sd); fr(sx0, sx1, top-sw, top, sd);
+      if(y0 === 0 && !door) fr(sx0, sx1, 0.88, 0.93, sd);      // safety bar in a floor-level sash
+      const hx = (i % 4 === 0) ? sx1-sw/2 : sx0+sw/2, hy = door ? 1.05 : Math.min(top-0.3, y0+1.2), hz = zc + room*(sd/2+0.02);
+      B(hx-0.012, hx+0.012, hy-0.02, hy+0.02, Math.min(zc+room*sd/2, hz), Math.max(zc+room*sd/2, hz), mat.frame, g);
+      B(hx-0.012, hx+0.012, hy-0.16, hy+0.0, hz-0.01, hz+0.01, mat.frame, g);   // lever, pointing down
+    }
+  }
 }
 const northWin = [{a0:0.89,a1:1.97,y0:0.7,y1:3.3},{a0:3.1,a1:4.05,y0:0.0,y1:3.3},{a0:5.2,a1:6.16,y0:0.7,y1:3.3}];
 wallAlongX(-T, 0, northWin, walls.N);
