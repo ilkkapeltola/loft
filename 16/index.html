@@ -148,6 +148,7 @@ a{color:var(--oak)}
       <div class="toggles">
         <label><input type="checkbox" id="t-bdoor"> Open bedroom door</label>
         <label><input type="checkbox" id="t-cdoor"> Open closet door</label>
+        <small style="color:var(--muted);flex-basis:100%">Tip: click a door in the model (or point at it in VR and pull the trigger) to open or close it.</small>
         <label hidden><input type="checkbox" id="t-wr"> Open the wardrobes</label>
         <label><input type="checkbox" id="t-measure"> Measure: click two points</label>
         <label><input type="checkbox" id="t-evening"> Evening light</label>
@@ -564,6 +565,7 @@ B(SH_S[0], W, 0, H, BATH_Z1, SH_S[1], mat.wall);
 /* ---------- New concrete wall: bedroom | hall, with a flush door (as in A21 /9) ---------- */
 B(BW[0], BW[1], 0, H, 0, BEDDOOR[0], mat.wall);
 B(BW[0], BW[1], 0, H, BEDDOOR[1], GW[1], mat.wall);   // on past the closet to the living room
+B(BW[0], BW[1], DOOR_H, H, BEDDOOR[0], BEDDOOR[1], mat.wall);   // wall over the bedroom door
 // bedroom | walk-in closet: an open doorway at the bed's foot end
 B(0, CL_DOOR[0], 0, H, CW1[0], CW1[1], mat.wall); B(CL_DOOR[1], BW[0], 0, H, CW1[0], CW1[1], mat.wall); B(CL_DOOR[0], CL_DOOR[1], DOOR_H, H, CW1[0], CW1[1], mat.wall);
 // concealed closet door: frameless concrete-finish leaf flush with the bedroom face, push latch, no handle on the bedroom side;
@@ -573,7 +575,8 @@ B(0.002, CL_DOOR[1]-CL_DOOR[0]-0.002, 0.012, DOOR_H-0.003, -0.045, 0, mat.wall, 
 B(CL_DOOR[1]-CL_DOOR[0]-0.12, CL_DOOR[1]-CL_DOOR[0]-0.1, 0.95, 1.1, 0, 0.02, mat.black, cdoor);   // small pull on the closet side
 [[CL_DOOR[0], CL_DOOR[0]+0.003, 0, DOOR_H], [CL_DOOR[1]-0.003, CL_DOOR[1], 0, DOOR_H], [CL_DOOR[0], CL_DOOR[1], DOOR_H-0.003, DOOR_H]].forEach(([a, b, y0, y1]) =>
   B(a, b, y0, y1, CW1[0]-0.002, CW1[0], mat.black, scene, {cast:false}));   // 3 mm shadow joints: all that shows from the bedroom
-document.getElementById('t-cdoor').addEventListener('change', e => { cdoor.rotation.y = e.target.checked ? -Math.PI/2 : 0; });
+let cdTarget = 0, cdNow = 0; var DOORS = [];   // DOORS: clickable doors (mouse + VR trigger), filled once the toggles exist
+document.getElementById('t-cdoor').addEventListener('change', e => { cdTarget = e.target.checked ? 1 : 0; });
 function hinged(px, pz, parent){ const g = group(parent); g.position.set(px, 0, pz); return g; }
 // concrete-finish leaf flush with the hall face, opens INTO the bedroom, hinged at its south end, so open it folds back across the
 // wardrobes' east section (accepted: those two doors are used with the bedroom door shut). Touch latch outside, lever on the bedroom side only.
@@ -1277,6 +1280,8 @@ function setView(name){
 camera.position.set(...views.overview.p); controls.target.set(...views.overview.t);
 document.getElementById('t-evening').addEventListener('change', e => setEvening(e.target.checked));
 tBdoor.addEventListener('change', () => { bdTarget = tBdoor.checked ? 1 : 0; });
+DOORS.push({g:bdoor, toggle(){ tBdoor.checked = !tBdoor.checked; bdTarget = tBdoor.checked ? 1 : 0; }},
+           {g:cdoor, toggle(){ const t = document.getElementById('t-cdoor'); t.checked = !t.checked; cdTarget = t.checked ? 1 : 0; }});
 tWr.addEventListener('change', () => { wrTarget = tWr.checked ? 1 : 0; });
 document.getElementById('views').addEventListener('click', e => { const b = e.target.closest('button[data-view]'); if(b) setView(b.dataset.view); });
 document.getElementById('plan').addEventListener('click', e => { const z = e.target.closest('[data-view]'); if(z) setView(z.dataset.view); });
@@ -1298,7 +1303,12 @@ renderer.domElement.addEventListener('pointerup', e => {
   ndc.set((e.clientX-r.left)/r.width*2-1, -(e.clientY-r.top)/r.height*2+1);
   ray.setFromCamera(ndc, camera);
   if(measureOn){ measureClick(); return; }
-  if(ray.intersectObjects(bdoor.children, false)[0]){ tBdoor.checked = !tBdoor.checked; bdTarget = tBdoor.checked ? 1 : 0; }
+  // a click on a door leaf toggles it, unless something else is in front of it
+  const shown = o => { for(; o; o = o.parent) if(!o.visible) return false; return true; };
+  const solid = h => shown(h.object) && !(h.object.material && (h.object.material.depthWrite === false || h.object.material.transparent));
+  const first = ray.intersectObjects(scene.children, true).find(solid);
+  const door = first && DOORS.find(d => d.g.children.includes(first.object));
+  if(door) door.toggle();
 });
 
 /* ---------- Measuring tape: click two surfaces, shows the distance + its x / y / z parts ---------- */
@@ -1346,6 +1356,7 @@ function tick(now){
     if(k >= 1) fly = null;
   }
   if(Math.abs(bdNow - bdTarget) > 0.002){ bdNow += (bdTarget - bdNow) * 0.1; bdoor.rotation.y = Math.PI/2 * bdNow; }
+  if(Math.abs(cdNow - cdTarget) > 0.002){ cdNow += (cdTarget - cdNow) * 0.1; cdoor.rotation.y = -Math.PI/2 * cdNow; }
   if(Math.abs(wrNow - wrTarget) > 0.002){ wrNow += (wrTarget - wrNow) * 0.1; wrDoors.forEach(d => d.g.rotation.y = d.sg * 1.75 * wrNow); }
   if(mItems.length) measureLabels();      // labels follow last frame's camera
   if(renderer.xr.isPresenting){ xrFrame(); renderer.render(scene, camera); return; }
@@ -1368,12 +1379,13 @@ const ctrls = [0, 1].map(i => {
   const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([V(0,0,0), V(0,0,-1)]), new THREE.LineBasicMaterial({color:'#7ec8f2'}));
   line.scale.z = 6; c.add(line); rig.add(c);
   const st = {c, line, hit:null, turnArmed:true};
-  c.addEventListener('selectend', () => { if(st.door){ vrToggleDoor(); return; } if(st.hit) teleport(st.hit); });
+  c.addEventListener('selectend', () => { if(st.door){ st.door.toggle(); return; } if(st.hit) teleport(st.hit); });
   return st;
 });
 // pointing at the bedroom door and pulling the trigger opens / closes it (pages without that door just teleport)
-const vrDoor = (typeof bdoor !== 'undefined' && typeof tBdoor !== 'undefined') ? bdoor : null;
-function vrToggleDoor(){ tBdoor.checked = !tBdoor.checked; bdTarget = tBdoor.checked ? 1 : 0; }
+// pages that list their doors in DOORS ({g: hinged group, toggle()}) get every door; older pages just the bedroom door
+const bdoorEntry = (typeof bdoor !== 'undefined' && typeof tBdoor !== 'undefined') ? [{g:bdoor, toggle(){ tBdoor.checked = !tBdoor.checked; bdTarget = tBdoor.checked ? 1 : 0; }}] : [];
+const vrDoorList = () => (typeof DOORS !== 'undefined' && DOORS && DOORS.length) ? DOORS : bdoorEntry;
 function isFloor(h){
   if(!h.face) return false;
   nrm.getNormalMatrix(h.object.matrixWorld);
@@ -1402,8 +1414,9 @@ function xrFrame(){
     xray.ray.origin.setFromMatrixPosition(st.c.matrixWorld);
     xray.ray.direction.set(0,0,-1).applyMatrix4(tmpM);
     const h = xray.intersectObjects(xrTargets, true)[0];
-    const dh = vrDoor ? xray.intersectObjects(vrDoor.children, true)[0] : null;
-    st.door = !!(dh && (!h || dh.distance <= h.distance + 0.02));
+    let dh = null, dd = null;
+    for(const d of vrDoorList()){ const x = xray.intersectObjects(d.g.children, true)[0]; if(x && (!dh || x.distance < dh.distance)){ dh = x; dd = d; } }
+    st.door = dh && (!h || dh.distance <= h.distance + 0.02) ? dd : null;
     st.line.material.color.set(st.door ? '#f2c27e' : '#7ec8f2');
     st.hit = !st.door && h && isFloor(h) ? h.point.clone() : null;
     st.line.scale.z = h ? h.distance : 6;
