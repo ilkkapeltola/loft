@@ -115,7 +115,7 @@ a{color:var(--oak)}
     <header>
       <div class="eyebrow">Vanha talvitie 31 A33 · 6th floor · version 15 · four metres</div>
       <h1>Artus A33 Four Metres</h1>
-      <p class="lede">Version 14 tuned to make the 4 m height felt: a low dark-wood lid over the entry and kitchen, all joinery stopping at its 2.45 m line, 4 m linen curtains along the glass, one oversized pendant, a tall tree and walls lit from the floor. The rest as before. A new start. Step in from the front door and the coat wardrobes are straight away on your left: one dark-wood block, out to the same front line as new cabinets on the bathroom wall. The kitchen is built behind them: two matt anthracite runs facing each other, one on the wardrobes' back and one on the bathroom's shaft, open to a hall by the French balcony. The bedroom takes the north-west corner the way A21 /9 does it: a concrete wall with a hidden flush door, the bed's headboard on the outer wall, and tall wardrobes as its south wall. The lounge sits in the south-west window corner: a green corduroy Blok-style L corner sofa (290 × 230 cm) floating on a big rug, facing the west wall with its short leg along the window, and a rectangular oak table in the L. The TV is left out for now. A workstation under one backlit mesh sheet is on the east wall. No parvi; 4 m everywhere.</p>
+      <p class="lede">Version 14 tuned to make the 4 m height felt: full-height coat cabinets and kitchen as in version 14, 4 m linen curtains along the glass, one oversized pendant, a tall tree and walls lit from the floor.</p>
       <div class="stats">
         <div class="stat"><b>~10 m²</b><span>bedroom</span></div>
         <div class="stat"><b>2.7 m</b><span>coat wardrobes</span></div>
@@ -138,7 +138,7 @@ a{color:var(--oak)}
 <button type="button" id="v-living" data-view="living">Lounge corner</button>
 <button type="button" id="v-tvwall" data-view="tvwall">Lounge, evening</button>
 <button type="button" id="v-sofa" data-view="sofa">Sofa from the west wall</button>
-                <button type="button" id="v-arrival" data-view="arrival">The lid from the hall</button>
+                <button type="button" id="v-arrival" data-view="arrival">Entry from the hall</button>
         <button type="button" id="v-height" data-view="height">4 m, evening</button>
         <button type="button" id="v-plan" data-view="plan">Plan from above</button>
       </div>
@@ -156,12 +156,10 @@ a{color:var(--oak)}
     <section>
       <h2>Making the 4 m count</h2>
       <ul class="notes">
-        <li><b>Low, then high.</b> The entry and the kitchen block sit under one lid, with a 30 cm slot of full height left along the north wall for the entry window (and the duct). Coming in, you walk under a dark-wood lid at 2.45 m, then step out into the full 4 m. The contrast is what makes the height land (compression and release).</li>
-        <li><b>One datum line.</b> All built joinery (coat cabinets, kitchen wall units and columns, bathroom-wall cabinets, the shelving) stops at the lid's 2.45 m. Above that line it's raw concrete only, so the top 1.55 m of every wall reads as pure height.</li>
-        <li><b>4 m curtains.</b> Linen on a ceiling track, the full height in front of the glass. Open, they stack at the ends as two 4 m pleated columns; drawn (toggle), the whole window wall becomes one soft 4 m surface, and it tames the echo.</li>
+                        <li><b>4 m curtains.</b> Linen on a ceiling track, the full height in front of the glass. Open, they stack at the ends as two 4 m pleated columns; drawn (toggle), the whole window wall becomes one soft 4 m surface, and it tames the echo.</li>
         <li><b>One big thing instead of many small ones.</b> A 1 m black dome pendant on a long cable over the lounge, and a 2.8 m tree by the glass. The low sofa keeps everything else under 70 cm.</li>
-        <li><b>Light the walls, not the floor.</b> In the evening, an LED line in a floor slot grazes the west concrete wall behind the sofa from the floor to the ceiling, and the lid's edge is washed from below. No downlights in the 4 m ceiling.</li>
-        <li>Not modelled: taller doors (2.4–2.6 m pivot or full-height flush doors would add to it), and a lid this size needs the ventilation and any services above it planned with EKE.</li>
+        <li><b>Light the walls, not the floor.</b> In the evening, an LED line in a floor slot grazes the west concrete wall behind the sofa from the floor to the ceiling. No downlights in the 4 m ceiling.</li>
+        <li>Not modelled: taller doors (2.4–2.6 m pivot or full-height flush doors would add to it), </li>
       </ul>
     </section>
     <section>
@@ -219,7 +217,8 @@ const BC_N = [SH_N[2], BDOOR[0]-0.06], BC_S = [BDOOR[1]+0.06, SH_S[1]];   // bat
 const BEDDOOR = [2.5, 3.4];                       // flush bedroom door in that wall (z extent)
 const WR_X = [0, BW[0]], WR_Z = [3.5, 4.1], WR_H = 3.4, WR_N = 6;   // tall wardrobes: the bedroom's south wall (as in A21 /9)
 const BED_C = [BW[0]/2, 1.14];                    // headboard on the north wall under the window (sill 0.7 m), bed runs south; 1.26 m to the wardrobes
-const LID_Y = 2.45, WARD_TOP = LID_Y - 0.03;   // all built joinery stops at the entry lid's underside (2.45 m)
+const LID_Y = 2.45, WARD_TOP = 3.42;   // lid removed (user): joinery back to full height, 13 cm under the duct; LID_Y only kept for the unused lidBox helper
+//   // all built joinery stops at the entry lid's underside (2.45 m)
                             // 13 cm under the duct (its underside is at 3.55)
 const WE_X = [HALL_X, W], WE_Z = [1.15, 1.75];    // coat wardrobes left of the front door, out to the same front line as the bathroom-wall cabinets
 const K_Z = [WE_Z[1], SH_N[2]], K_D = 0.62, KS = SH_N[2] - K_D, KN = WE_Z[1] + K_D, KE = W - 0.6;   // kitchen behind them: north leg, east columns, south leg on the shaft
@@ -515,7 +514,7 @@ B(0.8,6.4,-0.22,0,D+T,D+1.85,mat.slabX);
 B(0.8,6.4,0.05,1.1,D+1.81,D+1.83,mat.glass,scene,{cast:false});
 B(0.8,6.4,1.1,1.14,D+1.79,D+1.85,mat.steel);
 rod(V(W-0.32,3.7,0.05), V(W-0.32,3.7,SH_N[2]), 0.15, mat.duct, ceiling);   // existing duct over the entrance
-[[5.8,1.0],[3.9,2.0],[3.4,7.5]].forEach(([x,z]) => cyl(0.05,0.05,0.03,mat.bulb,x,(x > HALL_X && z > 0.3 && z < SH_N[2]) ? LID_Y : H-0.015,z,ceiling));   // spots in the lid; none over the lounge
+[[5.8,1.0],[3.9,2.0],[3.4,7.5]].forEach(([x,z]) => cyl(0.05,0.05,0.03,mat.bulb,x,H-0.015,z,ceiling));   // ceiling spots; none over the lounge
 
 /* ---------- Bathroom + shafts (as built) ---------- */
 B(BATH_X, W, 0, H, BATH_Z0, BATH_Z1, mat.paint);
@@ -1031,7 +1030,6 @@ function plant(x,z,s,parent,y0){
   }
   return g;
 }
-plant(4.35, 0.45, 1.0);   // by the French balcony
 
 
 /* ================= Four metres: the moves that make the height read =================
@@ -1088,9 +1086,6 @@ function tallTree(x, z, h = 2.8){
   return g;
 }
 
-// the lid over the entry and the kitchen block (x HALL_X..W, z 0.3..SH_N[2]); a 30 cm full-height light slot stays along the north wall, so the
-// entry window keeps its 3.3 m head and the old duct only shows where it dives into the box
-lidBox([{x:[HALL_X, W], z:[0.3, SH_N[2]]}], [{x0:HALL_X, z:[0.3, SH_N[2]]}, {x:[HALL_X, W], z0:0.3}]);
 curtainRun(0.83, 6.01, D-0.12, 0.5);
 bigPendant(1.7, 8.9, 2.2, 0.5);
 tallTree(4.75, 10.85, 2.8);
@@ -1197,9 +1192,8 @@ function wallWash(g, face, at, a, y0, y1, strength, fromTop){
   if(face[0] === 'x'){ const x = at + (face === 'x+' ? d : -d); B(x-0.01, x+0.01, sy-0.004, sy+0.004, a[0], a[1], ledMat, g, {cast:false}); }
   else { const z = at + (face === 'z+' ? d : -d); B(a[0], a[1], sy-0.004, sy+0.004, z-0.01, z+0.01, ledMat, g, {cast:false}); }
 }
-element('graze', 'Grazing light up the west concrete wall + the lid edge', true, 0.04, [scene], g => {
+element('graze', 'Grazing light up the west concrete wall', true, 0.04, [scene], g => {
   wallWash(g, 'x+', 0, [WR_Z[1]+0.15, D-0.2], 0, H, 0.75, false);                       // floor slot along the west wall, sofa side
-  wallWash(g, 'x-', HALL_X-0.01, [0.35, SH_N[2]-0.05], LID_Y+0.04, H, 0.55, false);          // the lid's west face, lit from its bottom edge
 });
 const hemiDay = {c:hemi.color.clone(), g:hemi.groundColor.clone()}, groundDay = mat.ground.color.clone();
 let indirectOn = false;
@@ -1349,9 +1343,12 @@ const ctrls = [0, 1].map(i => {
   const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([V(0,0,0), V(0,0,-1)]), new THREE.LineBasicMaterial({color:'#7ec8f2'}));
   line.scale.z = 6; c.add(line); rig.add(c);
   const st = {c, line, hit:null, turnArmed:true};
-  c.addEventListener('selectend', () => { if(st.hit) teleport(st.hit); });
+  c.addEventListener('selectend', () => { if(st.door){ vrToggleDoor(); return; } if(st.hit) teleport(st.hit); });
   return st;
 });
+// pointing at the bedroom door and pulling the trigger opens / closes it (pages without that door just teleport)
+const vrDoor = (typeof bdoor !== 'undefined' && typeof tBdoor !== 'undefined') ? bdoor : null;
+function vrToggleDoor(){ tBdoor.checked = !tBdoor.checked; bdTarget = tBdoor.checked ? 1 : 0; }
 function isFloor(h){
   if(!h.face) return false;
   nrm.getNormalMatrix(h.object.matrixWorld);
@@ -1380,7 +1377,10 @@ function xrFrame(){
     xray.ray.origin.setFromMatrixPosition(st.c.matrixWorld);
     xray.ray.direction.set(0,0,-1).applyMatrix4(tmpM);
     const h = xray.intersectObjects(xrTargets, true)[0];
-    st.hit = h && isFloor(h) ? h.point.clone() : null;
+    const dh = vrDoor ? xray.intersectObjects(vrDoor.children, true)[0] : null;
+    st.door = !!(dh && (!h || dh.distance <= h.distance + 0.02));
+    st.line.material.color.set(st.door ? '#f2c27e' : '#7ec8f2');
+    st.hit = !st.door && h && isFloor(h) ? h.point.clone() : null;
     st.line.scale.z = h ? h.distance : 6;
     if(st.hit){ reticle.position.copy(st.hit).y += 0.01; reticle.visible = true; }
   });
@@ -1400,7 +1400,7 @@ let saved = null;
 renderer.xr.addEventListener('sessionstart', () => {
   saved = {p:camera.position.clone(), q:camera.quaternion.clone()};
   fly = null; controls.enabled = false;
-  setParvi(true);
+  if(typeof setParvi === 'function') setParvi(true);   // not every model has a parvi toggle
   Object.values(walls).forEach(g => g.visible = true); ceiling.visible = true;
   pts.forEach(o => o.p.visible = evening);                 // fewer lights = faster on the headset
   xrTargets = scene.children.filter(o => o !== rig && o !== reticle);
