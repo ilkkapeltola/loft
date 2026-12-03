@@ -107,7 +107,7 @@ a{color:var(--oak)}
   <div class="viewer" id="viewer">
     <div class="loading" id="loading">Building the model…</div>
     <button type="button" class="vrbtn" id="vrbtn" disabled>Checking for VR…</button>
-    <div class="hint">VR: point at any floor, step, bed or sofa and pull the trigger to teleport · point at the bedroom door and pull the trigger to open or close it · A/X jumps up to the parvi and back · thumbstick left/right to turn</div>
+    <div class="hint">VR: you start outside the front door: point at it and pull the trigger to open it · point at any floor, step, bed or sofa and pull the trigger to teleport · point at the bedroom door and pull the trigger to open or close it · A/X jumps up to the parvi and back · thumbstick left/right to turn</div>
     <div id="m-labels" style="position:absolute;inset:0;pointer-events:none;overflow:hidden"></div>
   </div>
 
@@ -510,8 +510,15 @@ B(-T, 0, 0, H, -T, D+T, mat.wall, walls.W);
 B(W, W+T, 0, H, -T, DOOR0, mat.wall, walls.E);
 B(W, W+T, 2.1, H, DOOR0, DOOR1, mat.wall, walls.E);
 B(W, W+T, 0, H, DOOR1, D+T, mat.wall, walls.E);
-B(W+0.08, W+0.13, 0, 2.08, DOOR0+0.02, DOOR1-0.02, mat.oak, walls.E);
-B(W+0.04, W+0.08, 1.02, 1.05, DOOR1-0.2, DOOR1-0.08, mat.chrome, walls.E);
+// front door: hinged at the south jamb (z = DOOR1) on the outer face, opens outwards into the stairwell
+const fdoor = new THREE.Group(); fdoor.position.set(W+T, 0, DOOR1-0.02); walls.E.add(fdoor);
+const FD_OPEN = -Math.PI/2, FD_L = DOOR1-DOOR0-0.04;
+B(-0.05, 0, 0, 2.08, -FD_L, 0, mat.oak, fdoor);
+B(-0.09, -0.05, 1.02, 1.05, -FD_L+0.08, -FD_L+0.2, mat.chrome, fdoor);   // handle inside
+B(0, 0.04, 1.02, 1.05, -FD_L+0.08, -FD_L+0.2, mat.chrome, fdoor);        // handle outside
+const FD_START = V(W+T+1.6, 0, (DOOR0+DOOR1)/2), FD_YAW = Math.PI/2;      // in the stairwell, facing the door (west)
+const FD_PAD = [W+T, W+T+2.6, DOOR0-1.4, DOOR1+1.6];                     // stairwell floor: x0, x1, z0, z1
+
 
 function wallAlongX(z0, z1, openings, g){
   let cur = -T;
@@ -1586,6 +1593,44 @@ if(navigator.xr){
   });
 } else vrbtn.textContent = window.isSecureContext ? 'VR not available in this browser' : 'VR needs https or localhost';
 vrbtn.addEventListener('click', () => toggleVR().catch(e => { vrbtn.textContent = 'VR failed: ' + e.message; }));
-renderer.setAnimationLoop(tick);
+/* ---------- front door: VR starts in the stairwell; trigger or click opens it ---------- */
+let fdNow = 0, fdTarget = 0;
+const fdToggle = () => { fdTarget = fdTarget ? 0 : 1; };
+function fdStep(){
+  if(Math.abs(fdNow - fdTarget) < 0.002) return;
+  fdNow += (fdTarget - fdNow) * 0.1; if(Math.abs(fdNow - fdTarget) < 0.002) fdNow = fdTarget;
+  fdoor.rotation.y = FD_OPEN * fdNow; renderer.shadowMap.needsUpdate = true;
+}
+// a plain concrete landing outside the door, only shown in VR (the stairwell itself is not modelled)
+const fdPad = B(FD_PAD[0], FD_PAD[1], -0.2, 0, FD_PAD[2], FD_PAD[3], new THREE.MeshStandardMaterial({color:'#8a8986', roughness:0.95}), scene, {cast:false});
+fdPad.visible = false;
+const fdIsDoor = o => { for(; o; o = o.parent) if(o === fdoor) return true; return false; };
+const fdShown = o => { for(; o; o = o.parent) if(!o.visible) return false; return true; };
+const fdRay = new THREE.Raycaster(), fdM = new THREE.Matrix4();
+function fdFirstHit(){   // first visible, solid thing along fdRay (the rig and its pointer lines excluded)
+  const hits = fdRay.intersectObjects(scene.children.filter(o => o !== rig), true);
+  return hits.find(h => h.object.isMesh && fdShown(h.object) && !(h.object.material && h.object.material.transparent && h.object.material.opacity < 0.5));
+}
+// VR: pulling the trigger while pointing at the front door opens / closes it (pointing at a door never teleports)
+[0, 1].forEach(i => renderer.xr.getController(i).addEventListener('selectend', e => {
+  const c = e.target; fdM.identity().extractRotation(c.matrixWorld);
+  fdRay.ray.origin.setFromMatrixPosition(c.matrixWorld); fdRay.ray.direction.set(0,0,-1).applyMatrix4(fdM);
+  const h = fdFirstHit(); if(h && fdIsDoor(h.object) && h.distance < 8) fdToggle();
+}));
+renderer.xr.addEventListener('sessionstart', () => {
+  fdPad.visible = true;
+  rig.position.copy(FD_START); rig.rotation.y = FD_YAW;                      // outside the closed front door
+});
+renderer.xr.addEventListener('sessionend', () => { fdPad.visible = false; });
+// mouse: a click (not a drag) on the front door opens / closes it
+{ let down = null; const el = renderer.domElement;
+  el.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
+  el.addEventListener('pointerup', e => {
+    if(!down || Math.hypot(e.clientX-down[0], e.clientY-down[1]) > 5) return; down = null;
+    const r = el.getBoundingClientRect();
+    fdRay.setFromCamera({x:(e.clientX-r.left)/r.width*2-1, y:-(e.clientY-r.top)/r.height*2+1}, camera);
+    const h = fdFirstHit(); if(h && fdIsDoor(h.object)) fdToggle();
+  }); }
+renderer.setAnimationLoop((...a) => { fdStep(); tick(...a); });
 })();
 </script>
