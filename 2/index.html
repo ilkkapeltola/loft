@@ -230,7 +230,7 @@ const WE_X = [HALL_X, W], WE_Z = [1.15, 1.75];    // coat wardrobes left of the 
 // kitchen behind the coat wardrobes, as in version 15 (/11): two runs facing each other between the wardrobes' back and the
 // bathroom's north shaft (hob on the north run, sink + dishwasher on the south run), fridge-freezer and oven columns at the east wall
 const K_Z = [WE_Z[1], SH_N[2]], K_D = 0.62, KS = SH_N[2] - K_D, KN = WE_Z[1] + K_D, KE = W - 0.6;
-const HOB_X = [5.0, 5.6], SINK_X = [5.35, 5.95], DW_X = [BATH_X, BATH_X+0.6], KSX = BATH_X;   // south run starts at the bathroom wall line
+const HOB_X = [5.0, 5.6], SINK_X = [5.2, 5.8], DW_X = [4.6, 5.2], KSX = BATH_X;   // south run's wall units start at the bathroom wall line
 const DOOR_H = 2.05;
 const DESK_D = 0.8, DESK_TOP = 0.75, DESK_Z = [WE_Z[1]+0.05, SH_N[2]-0.05];   // study behind the coat wardrobes: desk on the east wall, 80 cm deep, tight to the concrete
 const MON_Z = 2.85;
@@ -335,7 +335,7 @@ function planSVG(){
   [BC_N, BC_S].forEach(([a,b]) => R(HALL_X,a,BATH_X,b,'plan-solid'));
   R(BATH_X,BATH_Z1,BATH_X+0.1,SH_S[1],'plan-wall'); R(BATH_X+0.1,BATH_Z1,SH_S[0],SH_S[1],'plan-thin'); Tx((BATH_X+SH_S[0])/2,SH_S[1]+0.22,'shelves','plan-ts');
   for(let k=1;k<5;k++){ const x = WE_X[0] + k*(WE_X[1]-WE_X[0])/5; L(x,WE_Z[0],x,WE_Z[0]+0.1,'plan-door'); }
-  R(HALL_X,K_Z[0],KE,KN,'plan-fix'); R(KSX,KS,KE,K_Z[1],'plan-fix'); R(KE,K_Z[0],W,KN,'plan-dark'); R(KE,KS,W,K_Z[1],'plan-dark');
+  R(HALL_X,K_Z[0],KE,KN,'plan-fix'); R(HALL_X,KS,KE,K_Z[1],'plan-fix'); R(KE,K_Z[0],W,KN,'plan-dark'); R(KE,KS,W,K_Z[1],'plan-dark');
   [[0.1,KN-0.42],[0.5,KN-0.42],[0.1,KN-0.2],[0.5,KN-0.2]].forEach(([x,z]) => C(HOB_X[0]+x,z,.09,'plan-thin'));
   R(SINK_X[0],KS+0.12,SINK_X[1],KS+0.5,'plan-thin'); L(DW_X[0],KS,DW_X[0],K_Z[1],'plan-door'); Tx((DW_X[0]+DW_X[1])/2,K_Z[1]-0.24,'DW','plan-ts');
   Tx(KE+0.3,K_Z[0]+0.36,'fridge','plan-ts'); Tx(KE+0.3,K_Z[1]-0.24,'oven','plan-ts');
@@ -1220,11 +1220,11 @@ function plinth(x0, x1, z0, z1){ B(x0, x1, 0, 0.08, z0, z1, mat.kitPlinth); }
   for(let x = 4.91; x < 5.69; x += 0.045) B(x, x+0.022, 1.12, 1.5, K_Z[0]+0.3, K_Z[0]+0.33, mat.kitchen);
   B(HOB_X[0], HOB_X[1], 0.92, 0.926, K_Z[0]+0.06, K_Z[0]+0.56, mat.hob);                          // induction hob
   // south run: base, worktop, splashback, wall units to 2.4 m
-  plinth(KSX, KE, KS+0.06, K_Z[1]); B(KSX, KE, 0.08, KT, KS+0.02, K_Z[1], mat.kitchen); B(KSX-0.01, KE, KT, 0.92, KS, K_Z[1], mat.stoneGrey);
-  B(KSX, KE, 0.92, 1.5, K_Z[1]-0.02, K_Z[1], mat.stoneGrey);
+  plinth(HALL_X, KE, KS+0.06, K_Z[1]); B(HALL_X, KE, 0.08, KT, KS+0.02, K_Z[1], mat.kitchen); B(HALL_X-0.01, KE, KT, 0.92, KS, K_Z[1], mat.stoneGrey);
+  B(HALL_X, KE, 0.92, 1.5, K_Z[1]-0.02, K_Z[1], mat.stoneGrey);
   B(KSX, KE, 1.5, WARD_TOP, K_Z[1]-0.36, K_Z[1], mat.kitchen);
   B(SINK_X[0], SINK_X[1], 0.905, 0.921, KS+0.12, KS+0.5, mat.sink);
-  cyl(0.015,0.015,0.26,mat.chrome,5.65,1.05,K_Z[1]-0.06); rod(V(5.65,1.18,K_Z[1]-0.06),V(5.65,1.18,K_Z[1]-0.24),0.013,mat.chrome);   // tap
+  cyl(0.015,0.015,0.26,mat.chrome,5.5,1.05,K_Z[1]-0.06); rod(V(5.5,1.18,K_Z[1]-0.06),V(5.5,1.18,K_Z[1]-0.24),0.013,mat.chrome);   // tap
   // the two corner columns, to the wardrobe top
   plinth(KE, W, K_Z[0], KN-0.06); B(KE, W, 0.08, WARD_TOP, K_Z[0], KN-0.02, mat.kitchen);   // fridge-freezer, integrated
   plinth(KE, W, KS+0.06, K_Z[1]); B(KE, W, 0.08, WARD_TOP, KS+0.02, K_Z[1], mat.kitchen);   // oven + microwave combi at eye level, cupboards over and under
@@ -1236,8 +1236,8 @@ function plinth(x0, x1, z0, z1){ B(x0, x1, 0, 0.08, z0, z1, mat.kitPlinth); }
   J(KE, W, 2.4-0.002, 2.4+0.002, KN-0.023, KN-0.019); J(KE, W, 0.9, 0.904, KN-0.023, KN-0.019);   // fridge | freezer | top cupboard
   J(KE, W, 2.4-0.002, 2.4+0.002, KS+0.016, KS+0.02); J(KE, W, 0.98, 0.984, KS+0.016, KS+0.02);   // oven column: drawers | combi | cupboard
   [5.0, 5.6].forEach(x => J(x-0.002, x+0.002, 0.1, KT-0.01, KN-0.023, KN-0.02));
-  [5.35, 5.95].forEach(x => J(x-0.002, x+0.002, 0.1, KT-0.01, KS+0.017, KS+0.02));
-  J(HALL_X, KE, 0.49, 0.495, KN-0.023, KN-0.02); J(DW_X[1], KE, 0.49, 0.495, KS+0.017, KS+0.02);
+  [5.2, 5.8].forEach(x => J(x-0.002, x+0.002, 0.1, KT-0.01, KS+0.017, KS+0.02));
+  J(HALL_X, KE, 0.49, 0.495, KN-0.023, KN-0.02); J(HALL_X, DW_X[0], 0.49, 0.495, KS+0.017, KS+0.02); J(DW_X[1], KE, 0.49, 0.495, KS+0.017, KS+0.02);
   J(BATH_X-0.002, BATH_X+0.002, 0.1, KT-0.01, KN-0.023, KN-0.02);
   J(DW_X[0]-0.002, DW_X[0]+0.002, 0.1, KT-0.01, KS+0.017, KS+0.02);   // 60 cm dishwasher west of the sink
   [5.3, 5.85].forEach(x => J(x-0.002, x+0.002, 1.52, WARD_TOP-0.01, K_Z[0]+0.36, K_Z[0]+0.363));
