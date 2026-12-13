@@ -115,7 +115,7 @@ a{color:var(--oak)}
     <header>
       <div class="eyebrow">Vanha talvitie 31 A33 · 6th floor · version 24 · /15 with an L kitchen and a table for four</div>
       <h1>Artus A33 Walk-in Dining</h1>
-      <p class="lede">Version 17 (/7) with a small walk-in closet and a storage room side by side. The bedroom gets 1.2 m shorter and loses its wardrobe wall; behind it, one 1.8 m deep band: a 1.55 × 1.8 m walk-in closet on the west wall, through an open doorway at the foot of the bed, and a 1.2 × 1.8 m storage room on the hall side with its own door. Both use the full 4 m height with rail ladders. The living room starts only 0.7 m further south than in /7, and the sofa is a straight Blok without the chaise, with the footstool kept. The kitchen is an L now: the peninsula and its bar stools are gone, and a table for four stands in front of the window.</p>
+      <p class="lede">Version 17 (/7) with a small walk-in closet and a storage room side by side. The bedroom gets 1.2 m shorter and loses its wardrobe wall; behind it, one 1.8 m deep band: a 1.55 × 1.8 m walk-in closet on the west wall, through an open doorway at the foot of the bed, and a 1.2 × 1.8 m storage room on the hall side with its own door. Both use the full 4 m height with rail ladders. The living room starts only 0.7 m further south than in /7, and the sofa is a straight Blok without the chaise, with the footstool kept. The kitchen is an L now: the peninsula and its bar stools are gone, and a table for four stands in front of the window. The balcony door opens outwards onto the 4.8 × 1.36 m balcony, and outside is the courtyard: 16 m down to the deck, about 30 m across to the opposite block, whose top floor is level with this one.</p>
       <div class="stats">
         <div class="stat"><b>~11 m²</b><span>bedroom</span></div>
         <div class="stat"><b>2.8 m²</b><span>walk-in</span></div>
@@ -145,10 +145,14 @@ a{color:var(--oak)}
 <button type="button" id="v-living" data-view="living">Lounge corner</button>
 <button type="button" id="v-tvwall" data-view="tvwall">Lounge, evening</button>
 <button type="button" id="v-sofa" data-view="sofa">Sofa from the west wall</button>
+        <button type="button" id="v-baldoor" data-view="baldoor">Balcony door, open</button>
+        <button type="button" id="v-balcony" data-view="balcony">Out on the balcony</button>
         <button type="button" id="v-plan" data-view="plan">Plan from above</button>
       </div>
       <div class="toggles">
         <label><input type="checkbox" id="t-bdoor"> Open bedroom door</label>
+        <label><input type="checkbox" id="t-baldoor"> Open balcony door</label>
+        <label><input type="checkbox" id="t-env" checked> Courtyard + opposite block</label>
         <label hidden><input type="checkbox" id="t-wr"> Open the wardrobes</label>
         <label><input type="checkbox" id="t-measure"> Measure: click two points</label>
         <label><input type="checkbox" id="t-evening"> Evening light</label>
@@ -494,7 +498,7 @@ const parvi = group();
 const lamps = [];
 
 B(-T, W+T, -0.3, 0, -T, D+T, mat.floor);
-B(-30, 40, -20.6, -20.4, -30, 45, mat.ground, scene, {cast:false});
+B(-40, 60, -16.3, -16.1, -30, 70, mat.ground, scene, {cast:false});
 B(-T, W+T, H, H+0.25, -T, D+T, mat.ceil, ceiling);
 B(-T, 0, 0, H, -T, D+T, mat.wall, walls.W);
 B(W, W+T, 0, H, -T, DOOR0, mat.wall, walls.E);
@@ -545,11 +549,10 @@ wallAlongX(-T, 0, northWin, walls.N);
 northWin.forEach(o => { glazing(o.a0,o.a1,o.y0,o.y1,-T/2,2,2.5,walls.N); B(o.a0,o.a1,1.05,1.08,-T-0.12,-T-0.08,mat.steel,walls.N); });
 wallAlongX(D, D+T, [{a0:0.83,a1:6.01,y0:0,y1:3.3}], walls.S);
 glazing(0.83,3.05,0,3.3,D+T/2,3,2.4,walls.S);
-glazing(3.05,3.86,0,3.3,D+T/2,1,2.3,walls.S);
+{ const zc = D+T/2, fr = (a, b, c, e) => B(a, b, c, e, zc-0.06, zc+0.06, mat.frame, walls.S);   // balcony door frame + fixed light over it; the leaf is hinged below
+  fr(3.05, 3.115, 0, 3.3); fr(3.795, 3.86, 0, 3.3); fr(3.05, 3.86, 3.235, 3.3); fr(3.05, 3.86, 2.255, 2.345); fr(3.05, 3.86, 0, 0.03);
+  B(3.115, 3.795, 2.345, 3.235, zc-0.005, zc+0.005, mat.glass, walls.S, {cast:false}); }
 glazing(3.86,6.01,0,3.3,D+T/2,3,2.4,walls.S);
-B(0.8,6.4,-0.22,0,D+T,D+1.85,mat.slabX);
-B(0.8,6.4,0.05,1.1,D+1.81,D+1.83,mat.glass,scene,{cast:false});
-B(0.8,6.4,1.1,1.14,D+1.79,D+1.85,mat.steel);
 rod(V(W-0.32,3.7,0.05), V(W-0.32,3.7,SH_N[2]), 0.15, mat.duct, ceiling);   // existing duct over the entrance
 [[5.8,0.6],[3.9,2.0],[3.4,7.5],[3.4,9.6]].forEach(([x,z]) => cyl(0.05,0.05,0.03,mat.bulb,x,H-0.015,z,ceiling));
 
@@ -590,6 +593,95 @@ const BD_W = BEDDOOR[1]-BEDDOOR[0];
 const bdoor = hinged(BW[1]-0.045, BEDDOOR[1]);
 B(0, 0.045, 0.012, DOOR_H-0.003, -BD_W+0.003, -0.003, mat.wall, bdoor);
 B(-0.05, 0, 1.0, 1.02, -BD_W+0.06, -BD_W+0.18, mat.black, bdoor);
+/* ---------- Balcony (as on the sales plan: 4.8 x 1.36 m, x 1.2-6.0) and the courtyard outside ----------
+   The south glass faces the inner courtyard. Floors are 4 m; the courtyard deck sits on the garage, 16 m below this floor
+   (floors 2-5 under it, one more floor above). Across the deck, about 30 m from the facade and slightly skewed, the opposite
+   block: its top floor is level with this one, so its roof hides everything behind. To the side (past the west end wall) the
+   block steps down to a lower wing, and a cross wing closes the courtyard. Proportions from the aerial photo, roughly. */
+const railM = M({color:'#46554b', roughness:0.5, metalness:0.4});
+function inst(material, boxes, parent){
+  if(!boxes.length) return null;
+  const m = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), material, boxes.length), o = new THREE.Object3D();
+  boxes.forEach((b, i) => { o.position.set((b[0]+b[1])/2, (b[2]+b[3])/2, (b[4]+b[5])/2); o.scale.set(b[1]-b[0], b[3]-b[2], b[5]-b[4]); o.updateMatrix(); m.setMatrixAt(i, o.matrix); });
+  m.frustumCulled = false; (parent || scene).add(m); return m;
+}
+const SKY = new THREE.Color('#c3d3df').convertSRGBToLinear(); let bgBase = null;
+const BAL = {x:[1.2, 6.0], d:1.36};
+// one hung steel balcony: concrete slab, flat-bar railing 1.1 m high (bars at 11 cm), hangers up the front corners
+function balcony(x0, x1, y, slabs, bars){
+  const z0 = D+T, z1 = D+T+BAL.d;
+  slabs.push([x0, x1, y-0.2, y, z0, z1]);
+  [[x0, x0+0.04, z1-0.04, z1], [x1-0.04, x1, z1-0.04, z1]].forEach(([a, b, c, d]) => bars.push([a, b, y, y+1.12, c, d]));
+  bars.push([x0, x1, y+1.08, y+1.12, z1-0.05, z1]); bars.push([x0, x1, y+0.08, y+0.11, z1-0.035, z1-0.01]);       // top + bottom rails, front
+  [x0, x1-0.04].forEach(a => { bars.push([a, a+0.04, y+1.08, y+1.12, z0, z1]); bars.push([a+0.005, a+0.035, y+0.08, y+0.11, z0, z1]); });
+  for(let x = x0+0.1; x < x1-0.06; x += 0.11) bars.push([x-0.006, x+0.006, y+0.11, y+1.08, z1-0.035, z1-0.01]);
+  [x0+0.015, x1-0.025].forEach(a => { for(let z = z0+0.1; z < z1-0.06; z += 0.11) bars.push([a, a+0.012, y+0.11, y+1.08, z-0.02, z+0.02]); });
+  [x0+0.01, x1-0.03].forEach(a => bars.push([a, a+0.02, y+1.12, y+3.8, z1-0.03, z1-0.01]));               // hangers to the slab above
+}
+{ const s = [], b = []; balcony(BAL.x[0], BAL.x[1], 0, s, b);
+  inst(mat.slabX, s).receiveShadow = true; const r = inst(railM, b); r.castShadow = true; }
+
+// the balcony door: opens outwards, hinged on its west jamb; a full sash with its own frame, glass and a lever both sides
+const balDoor = hinged(3.05+0.065, D+T/2+0.06, walls.S);
+{ const lw = 3.86-3.05-0.13, sd = 0.084, fy0 = 0.03, fy1 = 2.3-0.045;
+  B(0.0, lw, fy0, fy1, -sd/2-0.005, -sd/2+0.005, mat.glass, balDoor, {cast:false});
+  [[0, 0.09, fy0, fy1], [lw-0.09, lw, fy0, fy1], [0, lw, fy0, fy0+0.09], [0, lw, fy1-0.09, fy1]].forEach(([a, b, c, d]) => B(a, b, c, d, -sd, 0, mat.frame, balDoor));
+  [[-sd-0.04, -sd], [0, 0.04]].forEach(([a, b]) => { B(lw-0.06, lw-0.035, 1.03, 1.07, a, b, mat.frame, balDoor); B(lw-0.06, lw-0.035, 0.89, 1.07, (a+b)/2-0.01, (a+b)/2+0.01, mat.frame, balDoor); }); }
+let balNow = 0, balTarget = 0;
+const DOORS = [{g:bdoor, toggle(){ tBdoor.checked = !tBdoor.checked; bdTarget = tBdoor.checked ? 1 : 0; }},
+               {g:balDoor, toggle(){ setBalDoor(!balTarget); }}];
+function setBalDoor(on){ balTarget = on ? 1 : 0; const t = document.getElementById('t-baldoor'); if(t) t.checked = on; }
+
+const env = group();
+{ const FL = 4, DECK = -4*FL, ROOF = 2*FL;                       // this floor at 0; deck 16 m down; our roof 8 m up
+  const brickL = M({color:'#d8d2c4', roughness:0.95}), brickD = M({color:'#8c6a55', roughness:0.95}), glassD = M({color:'#2c353d', roughness:0.15, metalness:0.3}),
+        frameW = M({color:'#e9e7e1', roughness:0.6}), frameG = M({color:'#3e5446', roughness:0.6}), sedum = M({color:'#a99a4e', roughness:1}),
+        grass = M({color:'#4f6b3a', roughness:1}), pave = M({color:'#8d8c86', roughness:1}), leaf = M({color:'#3f5a32', roughness:1}), bark = M({color:'#4a3b2e', roughness:1});
+  const NC = {cast:false};
+  // our block's courtyard facade: below this floor, above it, and the neighbours eastwards (the block runs on ~45 m)
+  B(-T, W+T, DECK, -0.22, D, D+T, brickL, env, NC); B(-T, W+T, H+0.25, ROOF+0.6, D, D+T, brickL, env, NC);
+  B(W+T, 45, DECK, ROOF+0.6, D, D+T, brickL, env, NC);
+  B(-T, 0, H, ROOF+0.6, -T, D+T, brickL, env, NC);                                       // our end wall above this floor
+  const glz = [], frm = [], slabs = [], bars = [], cans = [];
+  for(let k = 0; k <= 6; k++) for(let f = -3; f <= 1; f++){
+    const x = k*W + (k ? T : 0), y = f*FL;
+    if(!(k === 0 && f === 0)){
+      glz.push([x+0.83, x+6.01, y, y+3.3, D+T, D+T+0.02]);
+      for(let i = 0; i <= 7; i++){ const a = x+0.83+i*(5.18/7); frm.push([a-0.035, a+0.035, y, y+3.3, D+T, D+T+0.04]); }
+      frm.push([x+0.83, x+6.01, y+2.35, y+2.44, D+T, D+T+0.04]); frm.push([x+0.83, x+6.01, y+3.24, y+3.3, D+T, D+T+0.04]);
+      balcony(x+BAL.x[0], x+BAL.x[1], y, slabs, bars);
+    }
+    if(f === 1) cans.push([x+BAL.x[0]-0.1, x+BAL.x[1]+0.1, y+3.5, y+3.62, D+T, D+T+BAL.d+0.15]);   // canopy over the top floor's balcony
+  }
+  inst(glassD, glz, env); inst(frameW, frm, env); inst(mat.slabX, slabs, env); inst(railM, bars, env); inst(mat.slabX, cans, env);
+  // the lower wing past our west end wall: four floors, roof level with this floor, sedum on it
+  B(-21, -T, DECK, -0.02, -T, D+T+0.3, brickL, env, NC); B(-21, -T, -0.02, 0.06, -T, D+T+0.3, sedum, env, NC);
+  // the cross wing closing the courtyard on that side, five floors
+  B(-19.7, -12.6, DECK, FL+0.6, D+T+0.3, D+T+32, brickL, env, NC);
+  // the opposite block, ~30 m off, skewed ~10 degrees (further away towards the cross wing); brick, white-framed windows
+  const opp = group(env); opp.position.set(3, 0, D+T+30); opp.rotation.y = Math.atan(0.17);
+  B(-15.5, 29, DECK, FL, 0, 13, brickD, opp, NC); B(-15.5, 29, FL, FL+0.6, 0, 13, brickD, opp, NC);
+  const ow = [], og = [], lw = [], lg = [], ww = [], wg = [];
+  for(let f = -4; f <= 0; f++){ const y = f*FL;
+    for(let u = -14.4; u < 28; u += 3.0){ ow.push([u-0.87, u+0.87, y+0.75, y+3.15, -0.03, 0]); og.push([u-0.8, u+0.8, y+0.82, y+3.08, -0.045, -0.02]); ow.push([u-0.8, u+0.8, y+2.3, y+2.36, -0.05, -0.03]); ow.push([u-0.03, u+0.03, y+0.82, y+2.3, -0.05, -0.03]); }
+    for(let u = -19; u < -1.5; u += 3.4) if(f < 0){ lw.push([u-0.9, u+0.9, y+0.7, y+3.2, D+T+0.3, D+T+0.33]); lg.push([u-0.83, u+0.83, y+0.77, y+3.13, D+T+0.33, D+T+0.35]); }
+    for(let z = D+T+2.5; z < D+T+30; z += 3.4){ ww.push([-12.6, -12.57, y+0.7, y+3.2, z-0.9, z+0.9]); wg.push([-12.57, -12.55, y+0.77, y+3.13, z-0.83, z+0.83]); }
+  }
+  inst(frameW, ow, opp); inst(glassD, og, opp); inst(frameW, lw, env); inst(glassD, lg, env); inst(frameW, ww, env); inst(glassD, wg, env);
+  // the courtyard deck: lawn, planted beds and paths crossing on the diagonal, a few trees
+  B(-12.6, 40, DECK, DECK+0.02, D+T+0.3, D+T+44, grass, env, NC);
+  [[0.6, 4], [-0.55, 14], [0.6, 24], [-0.55, 30]].forEach(([a, x]) => { const p = group(env); p.position.set(x, DECK+0.03, D+T+15); p.rotation.y = a; B(-1.2, 1.2, 0, 0.02, -22, 22, pave, p, NC); });
+  [[2, 6], [9, 12], [16, 7], [22, 16], [-6, 9], [5, 20], [13, 22], [27, 10]].forEach(([x, dz]) => { const z = D+T+dz;
+    cyl(0.12, 0.15, 2.2, bark, x, DECK+1.1, z, env); const c = new THREE.Mesh(new THREE.SphereGeometry(1.5, 14, 10), leaf); c.position.set(x, DECK+3.2, z); c.scale.y = 1.2; env.add(c); });
+}
+// visibility: the south wall stays up while you stand on the balcony; the outside only shows from inside or out on the balcony
+// (the dollhouse views from outside would look straight into the neighbours otherwise). Getters, so the render loop's own
+// wall cut-away line can't switch them.
+const onBalcony = c => c.z < D+T+BAL.d+0.3 && c.y < H && c.x > BAL.x[0]-0.3 && c.x < BAL.x[1]+0.3;
+Object.defineProperty(walls.S, 'visible', {get(){ const c = camera.position; return renderer.xr.isPresenting || c.z < D+T || onBalcony(c); }, set(v){}});
+Object.defineProperty(env, 'visible', {get(){ const c = camera.position, t = document.getElementById('t-env');
+  return (!t || t.checked) && (renderer.xr.isPresenting || (c.y < H+0.5 && c.x > -0.5 && c.x < W+0.5 && c.z > -0.5 && (c.z < D+T || onBalcony(c)))); }, set(v){}});
+
 let bdTarget = 0, bdNow = 0;
 
 /* ---------- Bedroom wardrobes: the bedroom's south wall, 3.4 m tall; all six doors open into the bedroom ---------- */
@@ -1287,15 +1379,18 @@ const views = {
 lounge:   {p:[0.45, 2.3, 11.15],  t:[2.4, 1.0, 7.4]},
 tv:       {p:[2.85, 1.1, 8.4],    t:[0, 1.2, 8.4]},
   desk:     {p:[4.1, 1.65, 3.9],    t:[6.6, 1.1, 1.75]},
+  baldoor:  {p:[3.45, 1.6, 10.3],  t:[3.45, 1.2, 30], bal:true},
+  balcony:  {p:[1.7, 1.65, D+T+0.35], t:[7, -4.5, D+19], bal:true},
   plan:     {p:[3.45, 19, 5.75],   t:[3.45, 0, 5.72]},
 };
 let fly = null;
-const tBdoor = document.getElementById('t-bdoor'), tWr = document.getElementById('t-wr');
+const tEnv = document.getElementById('t-env'), tBdoor = document.getElementById('t-bdoor'), tWr = document.getElementById('t-wr');
 function setParvi(on){ parvi.visible = on; }   // no parvi in this version; kept for the VR build
 function setView(name){
   const v = views[name]; if(!v) return;
   if(v.open === 'bed'){ tBdoor.checked = true; bdTarget = 1; }
   if(v.open === 'wr'){ tWr.checked = true; wrTarget = 1; }
+  if(v.bal) setBalDoor(true);
   if(v.ind && !tInd.checked){ tInd.checked = true; tInd.dispatchEvent(new Event('change')); }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   fly = {p0:camera.position.clone(), t0:controls.target.clone(), p1:V(...v.p), t1:V(...v.t), start:performance.now(), ms: reduce ? 1 : 1100};
@@ -1305,6 +1400,7 @@ camera.position.set(...views.overview.p); controls.target.set(...views.overview.
 document.getElementById('t-evening').addEventListener('change', e => setEvening(e.target.checked));
 tBdoor.addEventListener('change', () => { bdTarget = tBdoor.checked ? 1 : 0; });
 tWr.addEventListener('change', () => { wrTarget = tWr.checked ? 1 : 0; });
+document.getElementById('t-baldoor').addEventListener('change', e => setBalDoor(e.target.checked));
 document.getElementById('views').addEventListener('click', e => { const b = e.target.closest('button[data-view]'); if(b) setView(b.dataset.view); });
 document.getElementById('plan').addEventListener('click', e => { const z = e.target.closest('[data-view]'); if(z) setView(z.dataset.view); });
 
@@ -1325,6 +1421,7 @@ renderer.domElement.addEventListener('pointerup', e => {
   ndc.set((e.clientX-r.left)/r.width*2-1, -(e.clientY-r.top)/r.height*2+1);
   ray.setFromCamera(ndc, camera);
   if(measureOn){ measureClick(); return; }
+  if(ray.intersectObjects(balDoor.children, false)[0]){ setBalDoor(!balTarget); return; }
   if(ray.intersectObjects(bdoor.children, false)[0]){ tBdoor.checked = !tBdoor.checked; bdTarget = tBdoor.checked ? 1 : 0; }
 });
 
@@ -1366,6 +1463,9 @@ function resize(){
 new ResizeObserver(resize).observe(host); resize();
 const ease = k => k<0.5 ? 4*k*k*k : 1 - Math.pow(-2*k+2,3)/2;
 function tick(now){
+  if(scene.background !== SKY) bgBase = scene.background;
+  scene.background = env.visible && !document.getElementById('t-evening').checked && !tInd.checked ? SKY : bgBase;
+  if(Math.abs(balNow - balTarget) > 0.002){ balNow += (balTarget - balNow) * 0.1; balDoor.rotation.y = -1.75 * balNow; }
   if(fly){
     const k = Math.min(1, (now - fly.start) / fly.ms), e = ease(k);
     camera.position.lerpVectors(fly.p0, fly.p1, e);
@@ -1417,7 +1517,7 @@ function snapTurn(a){
   rig.position.sub(head).applyAxisAngle(UP, a).add(head); rig.rotation.y += a;
 }
 const heading = () => { const d = new THREE.Vector3(); camera.getWorldDirection(d); return Math.atan2(-d.x, -d.z); };
-const UPSTAIRS = V(5.55, 0, 2.5), DOWNSTAIRS = V(4.6, 0, 11.0);
+const UPSTAIRS = V(5.55, 0, 2.5), DOWNSTAIRS = V(3.45, 0, D+T+0.6);   // the X button: front door <-> out on the balcony
 function jumpLevel(){
   const up = (jumpLevel.t = !jumpLevel.t);
   teleport(up ? UPSTAIRS : DOWNSTAIRS);
