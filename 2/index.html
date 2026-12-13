@@ -177,7 +177,7 @@ a{color:var(--oak)}
         <tr><td><span class="sw" style="background:var(--zone-core)"></span>Entry, kitchen, hall<small>As in /14: 2.7 m of oak coat wardrobes left of the front door, the galley kitchen behind them (hob on the north run; dishwasher and sink on the shaft; fridge-freezer and oven columns at the east wall), the 1.25 m hall past the bathroom door.</small></td></tr>
         <tr><td><span class="sw" style="background:var(--zone-bed)"></span>Bedroom + walk-in closet<small>The bedroom is 30 cm longer than in /14, 2.83 × 4.2 m (about 12 m²), so its back wall lines up with the kitchen's back across the hall and with the parvi's railing. Its concealed door opens into the narrow walk-in behind it, which lies under the parvi: 2.28 m clear, a 0.8 m aisle and one oak rack the full 2.83 m width on the south wall, 2.2 m high (double hanging, shelves, long hanging). Everything is in reach, so the rolling ladder is gone.</small></td></tr>
         <tr><td><span class="sw" style="background:var(--zone-live)"></span>Storage room + work niche<small>Under the parvi, 2.1 × 1.05 m: a storage room between the closet and the desk, oak shelves along its back wall, a flush concrete-finish door from the hall. South of it, right at the parvi's edge and open to the living room, a compact 1.9 m × 65 cm oak desk against the storage wall, a 27" screen, a drawer pedestal and a task chair that sits just out under the edge. A light line in the deck's underside lights the desk.</small></td></tr>
-        <tr><td><span class="sw" style="border:1.5px dashed var(--olive)"></span>TV parvi<small>About 15 m²: the full 4.75 m from the west wall to the bathroom wall and 3.5 m from the bedroom's back wall to the bathroom's south line, over the closet, the storage room, the desk and the hall (2.28 m clear under it there). Floor at 2.40 m, 1.60 m to the ceiling: room to sit, not to stand. The 65" TV hangs on the bedroom's back wall over a low oak media box. Facing it, its back to the living-room railing and the windows, a three-seat sofa bed with a chaise of the IKEA Vimle kind in medium grey: 271 × 98 cm, the chaise at the east end 164 cm deep (a 125 cm seat), seat 48 cm high, about 2.9 m from the screen. It pulls out into a 140 × 200 bed reaching 2.41 m from the back, which leaves about 70 cm in front of the media box to walk past: "Open the sofa bed" shows it. The bathroom wall keeps its access hatch and air valves clear. Steel railings towards the living room, towards the front door over the hall, and beside the stair opening.</small></td></tr>
+        <tr><td><span class="sw" style="border:1.5px dashed var(--olive)"></span>TV parvi<small>About 15 m²: the full 4.75 m from the west wall to the bathroom wall and 3.5 m from the bedroom's back wall to the bathroom's south line, over the closet, the storage room, the desk and the hall (2.28 m clear under it there). Floor at 2.40 m, 1.60 m to the ceiling: room to sit, not to stand. The 65" TV hangs on the bedroom's back wall over a low oak media box. Facing it, its back to the living-room railing and the windows, a three-seat sofa bed with a chaise of the IKEA Vimle kind in medium grey: 271 × 98 cm, the chaise at the west end, by the stair, 164 cm deep (a 125 cm seat), seat 48 cm high, about 2.9 m from the screen. It pulls out into a 140 × 200 bed reaching 2.41 m from the back, which leaves about 70 cm in front of the media box to walk past: "Open the sofa bed" shows it. The bathroom wall keeps its access hatch and air valves clear. Steel railings towards the living room, towards the front door over the hall, and beside the stair opening.</small></td></tr>
         <tr><td><span class="sw" style="background:var(--zone-live)"></span>Living room + dining<small>The lounge fills the south-west corner, close to the glass: a 230 cm black leather sofa along the west wall facing east, a 75 × 140 cm glass coffee table, and two leather armchairs opposite it on the far side of the balcony door, all on one big dark rug across most of the glass. The way out to the balcony runs between the coffee table and the armchairs, 1.6 m wide. The desk under the parvi keeps a clear 60 cm behind its chair. The dining table for four, 120 × 80 cm, stands with its short end against the middle of the east wall, two chairs on each side. The open shelving south of the bathroom now has a grey panel on its west side, so the wall runs on to the parvi's edge without a gap; the shelves are 10 cm shallower all along and filled with books up to the top.</small></td></tr>
       </table>
     </section>
@@ -356,7 +356,7 @@ function planSVG(){
   R(DESK.x[0],DESK.z[0],DESK.x[1],DESK.z[1],'plan-fix'); C((DESK.x[0]+DESK.x[1])/2,DESK.z[1]+0.3,0.25,'plan-thin');
   Tx((DESK.x[0]+DESK.x[1])/2,DESK.z[0]+0.42,'desk','plan-ts'); Tx(STAIR_W/2,STAIR_Z1+0.25,'stair','plan-ts');
   s.push(`<path d="M0 ${P0} H${PX1} V${PE.z0} H${BATH_X} V${P1} H${STAIR_W} V${STAIR_TOP} H0 Z" class="plan-parvi"/>`);
-  Tx(3.0,P0+0.45,'parvi','plan-tp'); R(SB.x0,SB.zb-SB.d,SB.x0+SB.w,SB.zb,'plan-parvi'); R(SB.x0+SB.w-0.95,SB.zb-SB.chaise,SB.x0+SB.w,SB.zb-SB.d,'plan-parvi'); R(TVX-0.7,CW1[1],TVX+0.7,CW1[1]+0.32,'plan-parvi'); Tx(SB.x0+1.0,SB.zb-0.35,'sofa bed','plan-tp'); Tx(TVX,CW1[1]+0.6,'TV','plan-tp');
+  Tx(3.0,P0+0.45,'parvi','plan-tp'); R(SB.x0,SB.zb-SB.d,SB.x0+SB.w,SB.zb,'plan-parvi'); R(SB.x0,SB.zb-SB.chaise,SB.x0+0.95,SB.zb-SB.d,'plan-parvi'); R(TVX-0.7,CW1[1],TVX+0.7,CW1[1]+0.32,'plan-parvi'); Tx(SB.x0+1.7,SB.zb-0.35,'sofa bed','plan-tp'); Tx(TVX,CW1[1]+0.6,'TV','plan-tp');
   Tx(W+0.16,DOOR1+0.5,'entry','plan-ts','start');
   L(0,-0.55,W,-0.55,'plan-thin'); Tx(W/2,-0.65,'6.90');
   L(-0.55,0,-0.55,D,'plan-thin');
@@ -1110,21 +1110,21 @@ rod(V(STAIR_W-0.04, stairTop(STAIR_Z1-0.05), STAIR_Z1-0.05), V(STAIR_W-0.04, sta
   frameTV(F, TVX, y+0.85, 65);
   B(TVX-0.7, TVX+0.7, y, y+0.32, 0, 0.32, mat.oak, F.g); B(TVX-0.7, TVX+0.7, y+0.32, y+0.33, 0, 0.32, mat.black, F.g);
   { const grey = M({color:'#8a8c8d', roughness:0.95}); grey.color.convertSRGBToLinear();
-    const x0 = SB.x0, x1 = x0 + SB.w, zb = SB.zb, zf = zb - SB.d, aw = 0.15, mw = (SB.w - 2*aw)/3, cz = zb - SB.chaise, cx0 = x1 - aw - mw;
-    B(x0+0.4, x1-0.6, y, y+0.012, P0+0.4, cz-0.15, mat.rugDark, P, {cast:false});
+    const x0 = SB.x0, x1 = x0 + SB.w, zb = SB.zb, zf = zb - SB.d, aw = 0.15, mw = (SB.w - 2*aw)/3, cz = zb - SB.chaise, cx0 = x0 + aw, cx1 = x0 + aw + mw;   // chaise at the west end
+    B(x0+0.6, x1-0.4, y, y+0.012, P0+0.4, cz-0.15, mat.rugDark, P, {cast:false});
     B(x0+aw, x1-aw, y, y+0.68, zb-0.2, zb, grey, P);                                       // back
-    B(x0, x0+aw, y, y+0.62, zf, zb, grey, P); B(x1-aw, x1, y, y+0.62, cz, zb, grey, P);    // arms (the chaise side runs the chaise's depth)
-    B(x0+aw, cx0, y+0.03, y+0.3, zf, zb-0.2, grey, P); B(cx0, x1-aw, y+0.03, y+0.3, cz, zb-0.2, grey, P);   // base
-    [[x0+0.04, zf+0.04], [x0+0.04, zb-0.07], [x1-0.07, cz+0.04], [x1-0.07, zb-0.07]].forEach(([x, z]) => B(x, x+0.03, y, y+0.03, z, z+0.03, mat.black, P));
-    B(cx0+0.005, x1-aw-0.005, y+0.3, y+0.48, cz+0.005, zb-0.41, grey, P);                   // chaise cushion
-    B(cx0+0.01, x1-aw-0.01, y+0.3, y+0.83, zb-0.4, zb-0.2, grey, P);                        // chaise back cushion
+    B(x0, x0+aw, y, y+0.62, cz, zb, grey, P); B(x1-aw, x1, y, y+0.62, zf, zb, grey, P);    // arms (the chaise side runs the chaise's depth)
+    B(cx1, x1-aw, y+0.03, y+0.3, zf, zb-0.2, grey, P); B(cx0, cx1, y+0.03, y+0.3, cz, zb-0.2, grey, P);   // base
+    [[x0+0.04, cz+0.04], [x0+0.04, zb-0.07], [x1-0.07, zf+0.04], [x1-0.07, zb-0.07]].forEach(([x, z]) => B(x, x+0.03, y, y+0.03, z, z+0.03, mat.black, P));
+    B(cx0+0.005, cx1-0.005, y+0.3, y+0.48, cz+0.005, zb-0.41, grey, P);                   // chaise cushion
+    B(cx0+0.01, cx1-0.01, y+0.3, y+0.83, zb-0.4, zb-0.2, grey, P);                        // chaise back cushion
     const closed = group(P), opened = group(P); opened.visible = false;
-    [0, 1].forEach(k => { const a = x0+aw+k*mw;
+    [1, 2].forEach(k => { const a = x0+aw+k*mw;
       B(a+0.005, a+mw-0.005, y+0.3, y+0.48, zf+0.005, zb-0.41, grey, closed);              // seat cushions
       B(a+0.01, a+mw-0.01, y+0.3, y+0.83, zb-0.4, zb-0.2, grey, closed); });               // back cushions
-    [mat.cognac, mat.throwM].forEach((mm, k) => B(x0+aw+0.2+k*0.9, x0+aw+0.6+k*0.9, y+0.5, y+0.82, zb-0.45, zb-0.32, mm, closed));
+    [mat.cognac, mat.throwM].forEach((mm, k) => B(cx1+0.2+k*0.9, cx1+0.6+k*0.9, y+0.5, y+0.82, zb-0.45, zb-0.32, mm, closed));
     // open: the seat pulls out into a 140 x 200 bed, 53 cm high, reaching 2.41 m from the back; the back cushions come off
-    const bx0 = x0+aw+(2*mw-1.4)/2, bx1 = bx0+1.4, bz0 = zb-SB.open, bz1 = zb-0.41;
+    const bx0 = cx1+(2*mw-1.4)/2, bx1 = bx0+1.4, bz0 = zb-SB.open, bz1 = zb-0.41;
     B(bx0, bx1, y+0.03, y+0.41, bz0, bz1, grey, opened);
     [[bx0+0.03, bz0+0.03], [bx1-0.06, bz0+0.03]].forEach(([x, z]) => B(x, x+0.03, y, y+0.03, z, z+0.03, mat.black, opened));
     B(bx0+0.01, bx1-0.01, y+0.41, y+0.53, bz0+0.01, bz1, mat.white, opened);               // 12 cm mattress
