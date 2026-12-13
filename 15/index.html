@@ -115,11 +115,10 @@ a{color:var(--oak)}
     <header>
       <div class="eyebrow">Vanha talvitie 31 A33 · 6th floor · version 24 · /15 with an L kitchen and a table for four</div>
       <h1>Artus A33 Walk-in Dining</h1>
-      <p class="lede">Version 17 (/7) with a small walk-in closet and a storage room side by side. The bedroom gets 1.2 m shorter and loses its wardrobe wall; behind it, one 1.8 m deep band: a 1.55 × 1.8 m walk-in closet on the west wall, through an open doorway at the foot of the bed, and a 1.2 × 1.8 m storage room on the hall side with its own door. Both use the full 4 m height with rail ladders. The living room starts only 0.7 m further south than in /7, and the sofa is a straight Blok without the chaise, with the footstool kept. The kitchen is an L now: the peninsula and its bar stools are gone, and a table for four stands in front of the window. The balcony door opens outwards onto the 4.8 × 1.36 m balcony, and outside is the courtyard: 16 m down to the deck, about 30 m across to the opposite block, whose top floor is level with this one.</p>
+      <p class="lede">Version 17 (/7) with a walk-in closet and storage room in one, behind the bedroom. The bedroom gets 1.2 m shorter and loses its wardrobe wall; behind it, the whole 2.83 × 1.8 m band is one walk-in closet and storage room with a door from the bedroom and one from the hall: a tall run along one side with a rolling ladder, a shorter one between the doors on the other. The living room starts only 0.7 m further south than in /7, and the sofa is a straight Blok without the chaise, with the footstool kept. The kitchen is an L now: the peninsula and its bar stools are gone, and a table for four stands in front of the window. The balcony door opens outwards onto the 4.8 × 1.36 m balcony, and outside is the courtyard: 16 m down to the deck, about 30 m across to the opposite block, whose top floor is level with this one.</p>
       <div class="stats">
         <div class="stat"><b>~11 m²</b><span>bedroom</span></div>
-        <div class="stat"><b>2.8 m²</b><span>walk-in</span></div>
-        <div class="stat"><b>2.1 m²</b><span>storage</span></div>
+        <div class="stat"><b>5.1 m²</b><span>walk-in + storage</span></div>
         <div class="stat"><b>2.7 m</b><span>coat wardrobes</span></div>
         
       </div>
@@ -137,7 +136,7 @@ a{color:var(--oak)}
         <button type="button" id="v-bedroom" data-view="bedroom">Bedroom</button>
         <button type="button" id="v-wardrobes" data-view="wardrobes">Bedroom → walk-in</button>
         <button type="button" id="v-closet" data-view="closet">Walk-in closet</button>
-        <button type="button" id="v-storage" data-view="storage">Storage room</button>
+        <button type="button" id="v-storage" data-view="storage">Walk-in from the hall</button>
         <button type="button" id="v-lounge" data-view="lounge">Lounge from the window</button>
 <button type="button" id="v-tv" data-view="tv">From the sofa</button>
 <button type="button" id="v-meshwall" data-view="meshwall">Study desk, evening</button>
@@ -152,6 +151,7 @@ a{color:var(--oak)}
       <div class="toggles">
         <label><input type="checkbox" id="t-bdoor"> Open bedroom door</label>
         <label><input type="checkbox" id="t-baldoor"> Open balcony door</label>
+        <label><input type="checkbox" id="t-widoors"> Open the walk-in doors</label>
         <label><input type="checkbox" id="t-env" checked> Courtyard + opposite block</label>
         <label hidden><input type="checkbox" id="t-wr"> Open the wardrobes</label>
         <label><input type="checkbox" id="t-measure"> Measure: click two points</label>
@@ -173,7 +173,7 @@ a{color:var(--oak)}
         <tr><td><span class="sw" style="background:var(--zone-core)"></span>Entry + coat wardrobes<small>You come in through the east wall, by the north-east window. Straight away on the left is a 2.7 m run of dark-wood wardrobes, out to the same front line as the cabinets on the bathroom wall: 60 cm deep, 3.42 m tall to just under the duct, five doors with black bar pulls, and ladder-height top cupboards above 2.4 m. The entry between them and the window wall is 1.15 m wide, the front door's width.</small></td><td class="n">≈ 2.5 m²</td></tr>
         <tr><td><span class="sw" style="background:var(--zone-live)"></span>Study<small>Behind the coat wardrobes, between their back and the bathroom's north shaft, about 2.7 × 2.55 m and open to the hall. A freestanding 266 × 80 cm electric sit-stand desk (one oak top on a heavy-duty two-leg lifting frame) runs along the shaft from the hall's front line to the east wall, so you sit facing south with the hall on your right; two loose drawer pedestals on castors sit under it with 80 cm of legroom between them, so the chair rolls right under the top. One 57" curved screen, the 3D printer at the east end and one task chair. Behind the chair, on the coat wardrobes' back, run tall dark-oak handleless cabinets, 45 cm deep, like the coat wardrobes (top cupboards over 2.4 m); about 1.25 m is left between the cabinets and the desk's front edge. Nothing of the desk is visible from the living room or the kitchen.</small></td><td class="n">≈ 6.5 m²</td></tr></tr>
         <tr><td><span class="sw" style="background:var(--zone-core)"></span>Hall<small>1.25 m wide, centred on the French balcony: 15 cm of wall either side of the glass, the bedroom wall on the west and the line of the kitchen and cabinets on the east. Full height. It leads south past the bathroom door, which sits in a 55 cm niche between two blocks of dark-wood cabinets on the bathroom wall: three doors north of it, two south. The south block runs on to the grey shaft's face, and the 95 cm gap between it and the shaft, south of the bathroom, is open shelving to the living area.</small></td><td class="n">≈ 5 m²</td></tr>
-        <tr><td><span class="sw" style="background:var(--zone-bed)"></span>Bedroom, walk-in closet + storage room<small>The bedroom is the north-west corner, 2.83 × 3.9 m (about 11 m²), with the bed against the north window as before and no wardrobe wall; about 1.6 m stays between the foot of the bed and the closet wall. Behind it one 1.8 m deep band is split side by side. On the west wall, through an open doorway at the foot of the bed, is a 1.55 × 1.8 m walk-in closet: 1.8 m of double hanging on the west wall and shelves on the south wall, with a 0.95 × 1.2 m aisle. Above 2.4 m both racks carry on to just under the 4 m ceiling with three more shelves for seasonal clothes, bags and boxes, reached from a rolling library ladder that hooks on a black steel rail at 3.05 m and slides along the west rack. On the hall side, behind a sliding door from the hall, is a 1.2 × 1.8 m storage room with steel shelving on two walls, nine levels up to 3.9 m, and a steeper hook-on ladder on a rail along the closet-side shelving. The south wall of the band closes the living room and carries the backlit mesh.</small></td></tr>
+        <tr><td><span class="sw" style="background:var(--zone-bed)"></span>Bedroom, walk-in closet + storage room<small>The bedroom is the north-west corner, 2.83 × 3.9 m (about 11 m²), with the bed against the north window as before and no wardrobe wall; about 1.6 m stays between the foot of the bed and the closet wall. Behind it, the full 2.83 × 1.8 m band is one walk-in closet and storage room (about 5.1 m²) with two doors, both opening inwards: one from the bedroom at the very west end of its back wall, folding back against the west wall, and one from the hall, hinged at its north jamb, folding back along the room's north side. The south side is one tall oak run the full 2.83 m, 60 cm deep: 1.2 m of double hanging, 0.8 m of long hanging and 0.8 m of shelves up to 2.4 m, then three more shelves to just under the 4 m ceiling for seasonal clothes, bags and boxes, reached from a rolling library ladder that hooks on a black steel rail at 3.05 m and slides the whole length. The north side, between the two door swings, has a shorter run: 1 m of 40 cm shelves to 2.2 m. The aisle between them is 75 cm, wider at the ends where the doors open.</small></td></tr>
         <tr><td><span class="sw" style="background:var(--zone-live)"></span>Living<small>About 4.2 × 5.5 m of lounge from the storage room wall to the balcony glass, still facing the long west wall. The TV bench is 3.4 m as in /7, with a 65" The Frame centred on the sofa. The sofa is now a straight Kave Home Blok 3-seater without the chaise, modelled at about 240 × 98 × 69 cm (check the exact size of the model you choose); the Blok footstool stays, at the window end of the coffee table. Its back stands about 0.7 m off the end of the dining table. The armchair is gone.</small></td></tr>
         <tr><td><span class="sw" style="background:var(--zone-kit)"></span>Kitchen + dining<small>An L in the south-east corner. The east wall is one composed graphite wall: the sink, 73 cm of worktop, the induction hob with the oven-microwave combi under it, a slatted box over the hob hiding the extractor, upper cabinets bridging the run up to the 3.42 m top of the oak cabinets, and the integrated fridge-freezer column into the window corner. The worktop turns the corner along the bathroom's shaft with the dishwasher and a corner carousel, under one lit oak shelf. The L stops there with an oak end panel; the peninsula and bar stools of /15 are gone. In front of the window stands a 120 × 80 cm oak table on black steel legs with two oak chairs on each long side, under a black dome pendant. Sink and hob are on the same wall with worktop between them. Honed mid-grey stone worktop and splashback, stainless sink.</small></td><td class="n">≈ 10 m²</td></tr></tr>
       </table>
@@ -186,7 +186,7 @@ a{color:var(--oak)}
         <li>The sink is on the east wall about 1 m from the bathroom's south shaft, so the drain runs under the north leg to the shaft; check the fall with EKE. The hood is in the slatted box over the hob, ducted along the upper cabinets to the shaft, or recirculating</li>
         <li>The kitchen costs the 95 cm open shelf niche south of the bathroom, which is walled in behind the north leg. The coat wardrobes stay 2.7 m. Around the table: about 1.0 m from its east end to the east run's fronts, so one person can work at the sink and the hob while the others sit; about 75 cm from the tucked-in north chairs to the dishwasher leg, about 55 cm when someone sits on them; about 80 cm from the south chairs to the glass; and a 70 cm way between the sofa's back and the table's west end to the balcony door. With the chairs tucked in, only their backs stand out from the table, about 10 cm</li>
         <li>The bedroom wall stands just west of the French balcony, so the balcony door and its light belong to the hall, not the bedroom. Moving the wall east past it would leave the hall too narrow to reach the kitchen.</li>
-        <li>The ladders are hook-on library ladders on a steel rail: they lean at about 75° in the closet and 80° in the storage room, so they need a non-slip foot (or locking castors) and should be lifted off and parked flat when not in use. At 1.80 m you reach the top shelf standing on a rung about 1.6 m up.</li>
+        <li>The ladder is a hook-on library ladder on a steel rail: it leans at about 75°, so they need a non-slip foot (or locking castors) and should be lifted off and parked flat when not in use. At 1.80 m you reach the top shelf standing on a rung about 1.6 m up.</li>
         <li>The walk-in closet and the storage room have no windows: both need a light on a door switch or a motion sensor (and light at the top shelves too), and the storage room should get an air gap under its door (or a grille) for ventilation. The closet is open to the bedroom, so it shares the bedroom's air.</li>
         <li>The bedroom is 2.83 m wide, so the wall stands 15 cm clear of the French balcony window. With the bed against the window there is about 47 cm on each side of a 180 bed: enough for slim nightstands, but tight to walk past. A 160 bed would give about 57 cm each side.</li>
         <li>Every mesh sheet in the flat is cut from the same 1500 × 3000 stock of 30 × 30 × 3.0 mm; the desk's piece is cut to its 2.45 m length with the grid turned 5°.</li>
@@ -222,8 +222,8 @@ const WR_X = [0, BW[0]], WR_Z = [5.3, 5.9], WR_H = 3.4, WR_N = 6;   // (old ward
 // bedroom 2.83 x 3.9, then one 1.8 m band split side by side: walk-in closet on the west wall (open doorway from the bedroom),
 // storage room on the hall side (door from the hall)
 const BR_Z1 = 3.9, CW1 = [BR_Z1, BR_Z1+0.1], BAND = [CW1[1], 5.8], PW = [1.55, 1.65];
-const CL = {x:[0, PW[0]], z:BAND}, ST_R = {x:[PW[1], BW[0]], z:BAND};
-const CL_DOOR = [0.65, 1.45], ST_DOOR = [4.5, 5.3];   // tall wardrobes: the bedroom's south wall (as in A21 /9)
+const CL = {x:[0, BW[0]], z:BAND}, ST_R = CL;   // walk-in closet and storage are one room now
+const CL_DOOR = [0.06, 0.86], ST_DOOR = [4.3, 5.1];   // bedroom door at the west end of the back wall; hall door (z)   // tall wardrobes: the bedroom's south wall (as in A21 /9)
 const BED_C = [BW[0]/2, 1.14];                    // headboard on the north wall under the window (sill 0.7 m), bed runs south; 1.26 m to the wardrobes
 const WARD_TOP = 3.42;                            // 13 cm under the duct (its underside is at 3.55)
 const WE_X = [HALL_X, W], WE_Z = [1.15, 1.75];    // coat wardrobes left of the front door, out to the same front line as the bathroom-wall cabinets
@@ -296,7 +296,6 @@ function planSVG(){
   // zones
   R(0,0,BW[0],BR_Z1,'plan-zone','style="fill:var(--zone-bed)" data-view="bedroom"');
   R(CL.x[0],CL.z[0],CL.x[1],CL.z[1],'plan-zone','style="fill:var(--zone-bed)" data-view="closet"');
-  R(ST_R.x[0],ST_R.z[0],ST_R.x[1],ST_R.z[1],'plan-zone','style="fill:var(--zone-core)" data-view="storage"');
   R(HALL_X,0,W,WE_Z[0],'plan-zone','style="fill:var(--zone-core)" data-view="entry"');
   R(HALL_X,WE_Z[1],W,SH_N[2],'plan-zone','style="fill:var(--zone-live)" data-view="desk"');
   R(BW[1],0,HALL_X,GW[1],'plan-zone','style="fill:var(--zone-core)" data-view="hall"');
@@ -308,15 +307,16 @@ function planSVG(){
   R(BATH_X-0.03,BDOOR[0],BATH_X,BDOOR[1],'plan-floor');
   // bedroom wall + door
   R(BW[0],0,BW[1],BEDDOOR[0],'plan-wall'); R(BW[0],BEDDOOR[1],BW[1],ST_DOOR[0],'plan-wall'); R(BW[0],ST_DOOR[1],BW[1],GW[1],'plan-wall');
-  R(0,CW1[0],CL_DOOR[0],CW1[1],'plan-wall'); R(CL_DOOR[1],CW1[0],BW[0],CW1[1],'plan-wall'); R(PW[0],BAND[0],PW[1],BAND[1],'plan-wall');
+  R(0,CW1[0],CL_DOOR[0],CW1[1],'plan-wall'); R(CL_DOOR[1],CW1[0],BW[0],CW1[1],'plan-wall');
   const swing = (hx, hz, a0, r, dir) => { const p = []; for(let k=0;k<=12;k++){ const a = a0 + dir*k*Math.PI/24; p.push(`${(hx+r*Math.cos(a)).toFixed(3)},${(hz+r*Math.sin(a)).toFixed(3)}`); }
     s.push(`<polyline points="${hx},${hz} ${p.join(' ')}" class="plan-door" style="fill:none"/>`); };
   swing(BW[0], BEDDOOR[1], -Math.PI/2, BEDDOOR[1]-BEDDOOR[0], -1);   // opens into the bedroom, hinged south
   // walk-in closet + storage room
   R(0,GW[0],BW[1],GW[1],'plan-wall');
-  R(0,CL.z[0],0.6,CL.z[1],'plan-solid'); R(0.6,CL.z[1]-0.6,CL.x[1],CL.z[1],'plan-solid');
-  R(ST_R.x[0],ST_R.z[0],ST_R.x[0]+0.45,ST_R.z[1],'plan-thin'); R(ST_R.x[0]+0.45,ST_R.z[1]-0.45,ST_R.x[1],ST_R.z[1],'plan-thin');
-  L(BW[1]+0.06, ST_DOOR[0]-0.05, BW[1]+0.06, ST_DOOR[1]+0.75, 'plan-door');   // sliding door on the hall face
+  R(CL.x[0],CL.z[1]-0.6,CL.x[1],CL.z[1],'plan-solid'); R(0.95,CL.z[0],1.95,CL.z[0]+0.4,'plan-thin');
+  swing(CL_DOOR[0], CW1[1], 0, CL_DOOR[1]-CL_DOOR[0], 1);            // bedroom door: opens into the room, folds back to the west wall
+  swing(BW[0], ST_DOOR[0], Math.PI, ST_DOOR[1]-ST_DOOR[0], -1);      // hall door: opens into the room, folds back along its north side
+  Tx(1.42,5.0,'WALK-IN + STORE','plan-ts');
   // coat wardrobes + kitchen
   R(WE_X[0],WE_Z[0],WE_X[1],WE_Z[1],'plan-solid');
   [BC_N, BC_S].forEach(([a,b]) => R(HALL_X,a,BATH_X,b,'plan-solid'));
@@ -329,7 +329,7 @@ function planSVG(){
   // bedroom
   R(BED_C[0]-0.95,0.02,BED_C[0]+0.95,BED_C[1]+1.1,'plan-fix'); [0.03, BW[0]-0.43].forEach(x => R(x,0.02,x+0.4,0.42,'plan-thin'));
   // labels
-  Tx(1.5,3.0,'BEDROOM'); Tx(1.5,3.22,'≈ 11 m²','plan-ts'); Tx(1.05,4.6,'WALK-IN','plan-ts'); Tx(2.35,4.6,'STORE','plan-ts');
+  Tx(1.5,3.0,'BEDROOM'); Tx(1.5,3.22,'≈ 11 m²','plan-ts');
   Tx(5.82,0.75,'ENTRY','plan-ts'); Tx(5.1,3.1,'STUDY','plan-ts');
   Tx(3.9,2.0,'HALL','plan-ts'); Tx((BW[1]+HALL_X)/2,WE_Z[1]+0.6,(HALL_X-BW[1]).toFixed(2),'plan-ts');
   if(LIV_TV){ R(0,TVB_Z[0],TVB_D,TVB_Z[1],'plan-fix'); LIV_P.forEach(m => R(0,m.z[0],0.04,m.z[1],'plan-dark')); L(0.03,LIV_ZC-0.74,0.03,LIV_ZC+0.74,'plan-thin'); }
@@ -580,11 +580,6 @@ B(BW[0], BW[1], 0, H, BEDDOOR[1], ST_DOOR[0], mat.wall);    // on past the close
 B(BW[0], BW[1], DOOR_H, H, ST_DOOR[0], ST_DOOR[1], mat.wall); B(BW[0], BW[1], 0, H, ST_DOOR[1], GW[1], mat.wall);
 // bedroom | walk-in closet: an open doorway at the bed's foot end
 B(0, CL_DOOR[0], 0, H, CW1[0], CW1[1], mat.wall); B(CL_DOOR[1], BW[0], 0, H, CW1[0], CW1[1], mat.wall); B(CL_DOOR[0], CL_DOOR[1], DOOR_H, H, CW1[0], CW1[1], mat.wall);
-B(PW[0], PW[1], 0, H, BAND[0], BAND[1], mat.wall);   // closet | storage room
-// storage room door: a concrete-finish leaf sliding on the hall face (a hinged leaf would hit the ladder inside)
-B(BW[1], BW[1]+0.04, 0.012, DOOR_H-0.003, ST_DOOR[0]-0.02, ST_DOOR[1]+0.02, mat.wall); B(BW[1]+0.005, BW[1]+0.035, DOOR_H+0.02, DOOR_H+0.06, ST_DOOR[0]-0.05, ST_DOOR[1]+0.8, mat.black);
-B(BW[1]+0.04, BW[1]+0.06, 0.95, 1.25, ST_DOOR[1]-0.1, ST_DOOR[1]-0.06, mat.black);
-B(BW[1], BW[1]+0.002, 0.012, DOOR_H, ST_DOOR[0], ST_DOOR[0]+0.004, mat.black, scene, {cast:false}); B(BW[1], BW[1]+0.002, 0.012, DOOR_H, ST_DOOR[1]-0.004, ST_DOOR[1], mat.black, scene, {cast:false});
 B(BW[0], BW[1], DOOR_H, H, BEDDOOR[0], BEDDOOR[1], mat.wall);
 function hinged(px, pz, parent){ const g = group(parent); g.position.set(px, 0, pz); return g; }
 // concrete-finish leaf flush with the hall face, opens INTO the bedroom, hinged at its south end, so open it folds back across the
@@ -702,48 +697,49 @@ function railLadder(along, c, a0, a1, railY, at, out, w = 0.42){
     rod(P3(at-w/2, y, o), P3(at+w/2, y, o), 0.014, mat.oak); }                           // rungs
   [-w/2, w/2].forEach(d => cyl(0.025, 0.025, 0.03, mat.black, along === 'z' ? c+out : at+d, 0.015, along === 'z' ? at+d : c+out));   // rubber feet / castors
 }
-/* ---------- Walk-in closet, 1.55 x 1.8 m on the west wall: double hanging along the west wall, shelves on the south wall ---------- */
+/* ---------- Walk-in closet + storage in one room, 2.83 x 1.8 m behind the bedroom ----------
+   Two doors, both opening inwards: from the bedroom at the very west end of its back wall (the leaf folds back against the
+   west wall, kept clear), and from the hall (hinged at its north jamb, the leaf folds back along the north side, kept clear).
+   South side: one tall run the full 2.83 m, 60 cm deep: double hanging, shelves, drawers, and on up to just under the ceiling,
+   with a rolling library ladder on a rail along it. North side, between the two door swings: a shorter, shallower 1 m of shelves. */
 (function(){
-  const [x0, x1] = CL.x, [z0, z1] = CL.z, top = 2.4, NCs = {cast:false};
-  function rail(a, b, y, len, k, alongX, c){
-    if(alongX) rod(V(a, y, c), V(b, y, c), 0.012, mat.chrome); else rod(V(c, y, a), V(c, y, b), 0.012, mat.chrome);
+  const [x0, x1] = CL.x, [z0, z1] = CL.z, sz0 = z1-0.6, top = 2.4, tt = H-0.08, NCs = {cast:false};
+  function rail(a, b, y, len, k, c){
+    rod(V(a, y, c), V(b, y, c), 0.012, mat.chrome);
     const m = Math.round((b-a)/0.07);
     for(let i=0;i<m;i++){ const t = a + (i+0.5)*(b-a)/m, drop = len*(0.7+0.3*((i*5+k)%7)/6);
-      if(alongX) B(t-0.018, t+0.018, y-0.04-drop, y-0.04, c-0.22, c+0.22, cloth[(i*3+k)%7]); else B(c-0.22, c+0.22, y-0.04-drop, y-0.04, t-0.018, t+0.018, cloth[(i*3+k)%7]); }
+      B(t-0.018, t+0.018, y-0.04-drop, y-0.04, c-0.22, c+0.22, cloth[(i*3+k)%7]); }
   }
-  B(x0, x0+0.6, top, top+0.03, z0, z1, mat.oak); B(x0, x0+0.6, 0, 0.08, z0, z1, mat.black);
-  [z0, z1-0.02].forEach(z => B(x0+0.02, x0+0.6, 0.08, top, z, z+0.02, mat.oak));
-  rail(z0+0.05, z1-0.62, 2.15, 0.8, 1, false, 0.3); rail(z0+0.05, z1-0.62, 1.1, 0.7, 3, false, 0.3);
-  const sz0 = z1-0.6;
-  B(x0+0.6, x1, top, top+0.03, sz0, z1, mat.oak); B(x0+0.6, x1, 0, 0.08, sz0, z1, mat.black); B(x1-0.02, x1, 0.08, top, sz0, z1, mat.oak);
-  [0.1, 0.45, 0.85, 1.25, 1.65, 2.05].forEach((y, k) => { B(x0+0.6, x1-0.02, y-0.02, y, sz0, z1, mat.oak);
-    for(let x = x0+0.64; x < x1-0.2; x += 0.2) B(x, x+0.16, y, y+0.08+((x*7+k)%3)*0.03, sz0+0.06, z1-0.06, cloth[(Math.round(x*5)+k)%7]); });
-  B(x0+0.6, x0+0.63, top-0.02, top-0.01, z0+0.05, z1-0.62, mat.bulb, scene, NCs);
-  // upper storage from 2.4 m to just under the ceiling: shelves for seasonal clothes, bags and boxes, reached from the ladder
-  const tt = H - 0.08;
-  B(x0, x0+0.6, tt, tt+0.03, z0, z1, mat.oak); [z0, z1-0.02].forEach(z => B(x0+0.02, x0+0.6, top, tt, z, z+0.02, mat.oak));
-  B(x0+0.6, x1, tt, tt+0.03, sz0, z1, mat.oak); B(x1-0.02, x1, top, tt, sz0, z1, mat.oak);
-  [2.85, 3.3, 3.75].forEach((y, k) => { B(x0, x0+0.6, y-0.02, y, z0, z1, mat.oak); B(x0+0.6, x1-0.02, y-0.02, y, sz0, z1, mat.oak);
-    for(let z = z0+0.05; z < z1-0.3; z += 0.36) B(x0+0.06, x0+0.54, y, y+0.26+((z*7+k)%3)*0.03, z, z+0.32, cloth[(Math.round(z*5)+k)%7]);
-    for(let x = x0+0.64; x < x1-0.3; x += 0.36) B(x, x+0.32, y, y+0.24, sz0+0.06, z1-0.06, cloth[(Math.round(x*5)+k+2)%7]); });
-  // rolling ladder on a rail along the west rack, foot 0.55 m out into the aisle
-  railLadder('z', x0+0.6, z0+0.05, z1-0.1, 3.05, z0+0.75, 0.55);
-  lamps.push({pos:V((x0+x1)/2, 2.3, (z0+z1)/2), i:0.45, d:2.5});
+  // south run: plinth, oak carcass ends + dividers, top at 2.4 and at the ceiling
+  B(x0, x1, 0, 0.08, sz0, z1, mat.black);
+  const div = [x0, x0+1.2, x0+2.0, x1-0.02];
+  div.forEach(x => B(x, x+0.02, 0.08, tt, sz0, z1, mat.oak));
+  B(x0, x1, top, top+0.03, sz0, z1, mat.oak); B(x0, x1, tt, tt+0.03, sz0, z1, mat.oak);
+  rail(x0+0.04, x0+1.18, 2.15, 0.8, 1, sz0+0.3); rail(x0+0.04, x0+1.18, 1.1, 0.7, 3, sz0+0.3);          // double hanging
+  rail(x0+1.24, x0+1.98, 2.15, 1.45, 5, sz0+0.3);                                                        // long hanging
+  [0.1, 0.45, 0.85, 1.25, 1.65, 2.05].forEach((y, k) => { B(x0+2.02, x1-0.02, y-0.02, y, sz0, z1, mat.oak);   // shelves
+    for(let x = x0+2.06; x < x1-0.2; x += 0.2) B(x, x+0.16, y, y+0.08+((x*7+k)%3)*0.03, sz0+0.06, z1-0.06, cloth[(Math.round(x*5)+k)%7]); });
+  B(x0+0.02, x1-0.02, top-0.02, top-0.01, sz0+0.02, sz0+0.05, mat.bulb, scene, NCs);
+  [2.85, 3.3, 3.75].forEach((y, k) => { B(x0, x1, y-0.02, y, sz0, z1, mat.oak);                       // upper storage, from the ladder
+    for(let x = x0+0.05; x < x1-0.3; x += 0.36) B(x, x+0.32, y, y+0.24+((x*7+k)%3)*0.03, sz0+0.06, z1-0.06, cloth[(Math.round(x*5)+k+2)%7]); });
+  railLadder('x', sz0, x0+0.05, x1-0.05, 3.05, x0+0.75, -0.5);
+  // north side: 1 m of 40 cm shelves to 2.2 m between the two door swings
+  const nx0 = 0.95, nx1 = 1.95, nz1 = z0+0.4;
+  [nx0, nx1-0.02].forEach(x => B(x, x+0.02, 0, 2.2, z0, nz1, mat.oak));
+  [0.08, 0.5, 0.92, 1.34, 1.76, 2.18].forEach((y, k) => { B(nx0, nx1, y, y+0.02, z0, nz1, mat.oak);
+    if(y < 2.1) for(let x = nx0+0.04; x < nx1-0.3; x += 0.34) B(x, x+0.3, y+0.02, y+0.28, z0+0.04, nz1-0.04, [mat.fabric, mat.leather2, mat.sage, mat.white][(Math.round(x*3)+k)%4]); });
+  lamps.push({pos:V((x0+x1)/2, 2.3, (z0+z1)/2), i:0.5, d:2.6});
 })();
-/* ---------- Storage room, 1.18 x 1.8 m on the hall side: steel shelving on the closet wall and the south wall, boxes ---------- */
-(function(){
-  const [x0, x1] = ST_R.x, [z0, z1] = ST_R.z;
-  const steel = mat.steel, box = [mat.fabric, mat.leather2, mat.sage, mat.white];
-  const shelf = (xa, xb, za, zb, alongX) => { [0.1, 0.55, 1.0, 1.45, 1.9, 2.35, 2.8, 3.25, 3.7].forEach((y, k) => { B(xa, xb, y, y+0.02, za, zb, steel);
-      if(alongX) for(let x = xa+0.04; x < xb-0.3; x += 0.38) B(x, x+0.32, y+0.02, y+0.3, za+0.04, zb-0.04, box[(Math.round(x*3)+k)%4]);
-      else for(let z = za+0.04; z < zb-0.3; z += 0.38) B(xa+0.04, xb-0.04, y+0.02, y+0.3, z, z+0.32, box[(Math.round(z*3)+k)%4]); });
-    [[xa, za], [xa, zb-0.03], [xb-0.03, za], [xb-0.03, zb-0.03]].forEach(([x, z]) => B(x, x+0.03, 0, H-0.1, z, z+0.03, steel)); };
-  shelf(x0, x0+0.45, z0, z1, false);        // on the closet wall, along z
-  shelf(x0+0.45, x1, z1-0.45, z1, true);    // south wall
-  // steeper hook-on ladder on a rail along the closet-wall shelving: the aisle is only 0.73 m, so the foot stands 0.4 m out
-  railLadder('z', x0+0.45, z0+0.05, z1-0.5, 2.95, z0+0.5, 0.4, 0.4);
-  lamps.push({pos:V((x0+x1)/2, 2.3, (z0+z1)/2), i:0.35, d:2.2});
-})();
+// the two doors: concrete-finish leaves, 80 cm, black pulls
+const clDoor = hinged(CL_DOOR[0], CW1[1]);                       // bedroom side, hinged at the west end, opens south into the room
+B(0, CL_DOOR[1]-CL_DOOR[0], 0.012, DOOR_H-0.003, -0.045, 0, mat.wall, clDoor);
+[[-0.07, -0.045], [0, 0.025]].forEach(([a, b]) => B(CL_DOOR[1]-CL_DOOR[0]-0.12, CL_DOOR[1]-CL_DOOR[0]-0.1, 0.9, 1.2, a, b, mat.black, clDoor));
+const stDoor = hinged(BW[0], ST_DOOR[0]);                        // hall side, hinged at the north jamb, opens west into the room
+B(0, 0.045, 0.012, DOOR_H-0.003, 0, ST_DOOR[1]-ST_DOOR[0], mat.wall, stDoor);
+[[-0.025, 0], [0.045, 0.07]].forEach(([a, b]) => B(a, b, 0.9, 1.2, ST_DOOR[1]-ST_DOOR[0]-0.12, ST_DOOR[1]-ST_DOOR[0]-0.1, mat.black, stDoor));
+let wiNow = 0, wiTarget = 0;
+function setWiDoors(on){ wiTarget = on ? 1 : 0; const t = document.getElementById('t-widoors'); if(t) t.checked = on; }
+DOORS.push({g:clDoor, toggle(){ setWiDoors(!wiTarget); }}, {g:stDoor, toggle(){ setWiDoors(!wiTarget); }});
 let wrTarget = 0, wrNow = 0;
 
 /* ---------- Coat wardrobes, immediately left of the front door: 2.7 m, out to the hall's front line, 3.42 m tall ---------- */
@@ -1370,8 +1366,8 @@ const views = {
   doorway:  {p:[4.4, 1.6, 2.9],    t:[0.5, 0.9, 1.4], open:'bed'},
   bedroom:  {p:[2.45, 1.7, 3.4],   t:[1.2, 0.7, 0.5]},
   wardrobes:{p:[2.2, 1.6, 2.4],    t:[0.9, 1.3, 5.2]},
-  closet:   {p:[1.25, 1.65, 3.4],  t:[0.6, 1.1, 5.4]},
-  storage:  {p:[3.7, 1.6, 4.9],    t:[1.9, 1.1, 5.3]},
+  closet:   {p:[0.45, 1.65, 3.3],  t:[1.6, 1.3, 5.6], wi:true},
+  storage:  {p:[3.7, 1.6, 4.7],    t:[1.0, 1.4, 5.4], wi:true},
   meshwall: {p:[4.0, 1.65, 2.45],   t:[6.3, 0.9, 4.3], ind:true},
   living:   {p:[4.0, 2.0, 6.2],     t:[1.6, 0.4, 9.0]},
   tvwall:   {p:[3.75, 1.55, 11.1],   t:[0.6, 0.6, 8.0], ind:true},
@@ -1391,6 +1387,7 @@ function setView(name){
   if(v.open === 'bed'){ tBdoor.checked = true; bdTarget = 1; }
   if(v.open === 'wr'){ tWr.checked = true; wrTarget = 1; }
   if(v.bal) setBalDoor(true);
+  if(v.wi) setWiDoors(true);
   if(v.ind && !tInd.checked){ tInd.checked = true; tInd.dispatchEvent(new Event('change')); }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   fly = {p0:camera.position.clone(), t0:controls.target.clone(), p1:V(...v.p), t1:V(...v.t), start:performance.now(), ms: reduce ? 1 : 1100};
@@ -1401,6 +1398,7 @@ document.getElementById('t-evening').addEventListener('change', e => setEvening(
 tBdoor.addEventListener('change', () => { bdTarget = tBdoor.checked ? 1 : 0; });
 tWr.addEventListener('change', () => { wrTarget = tWr.checked ? 1 : 0; });
 document.getElementById('t-baldoor').addEventListener('change', e => setBalDoor(e.target.checked));
+document.getElementById('t-widoors').addEventListener('change', e => setWiDoors(e.target.checked));
 document.getElementById('views').addEventListener('click', e => { const b = e.target.closest('button[data-view]'); if(b) setView(b.dataset.view); });
 document.getElementById('plan').addEventListener('click', e => { const z = e.target.closest('[data-view]'); if(z) setView(z.dataset.view); });
 
@@ -1422,6 +1420,7 @@ renderer.domElement.addEventListener('pointerup', e => {
   ray.setFromCamera(ndc, camera);
   if(measureOn){ measureClick(); return; }
   if(ray.intersectObjects(balDoor.children, false)[0]){ setBalDoor(!balTarget); return; }
+  if(ray.intersectObjects([...clDoor.children, ...stDoor.children], false)[0]){ setWiDoors(!wiTarget); return; }
   if(ray.intersectObjects(bdoor.children, false)[0]){ tBdoor.checked = !tBdoor.checked; bdTarget = tBdoor.checked ? 1 : 0; }
 });
 
@@ -1465,6 +1464,7 @@ const ease = k => k<0.5 ? 4*k*k*k : 1 - Math.pow(-2*k+2,3)/2;
 function tick(now){
   if(scene.background !== SKY) bgBase = scene.background;
   scene.background = env.visible && !document.getElementById('t-evening').checked && !tInd.checked ? SKY : bgBase;
+  if(Math.abs(wiNow - wiTarget) > 0.002){ wiNow += (wiTarget - wiNow) * 0.1; clDoor.rotation.y = -1.5 * wiNow; stDoor.rotation.y = -1.5 * wiNow; }
   if(Math.abs(balNow - balTarget) > 0.002){ balNow += (balTarget - balNow) * 0.1; balDoor.rotation.y = -1.75 * balNow; }
   if(fly){
     const k = Math.min(1, (now - fly.start) / fly.ms), e = ease(k);
