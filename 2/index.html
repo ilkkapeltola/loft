@@ -115,7 +115,7 @@ a{color:var(--oak)}
     <header>
       <div class="eyebrow">Vanha talvitie 31 A33 · 6th floor · version 23 · /14 with a TV parvi and the living room at the glass</div>
       <h1>Artus A33 TV Parvi</h1>
-      <p class="lede">Version 22 (/14) turned round: the living room moves to the south glass and the TV goes up on a parvi. The parvi is /1's, low on purpose: floor at 2.40 m, 1.60 m above it and a full 2.28 m below. It runs the full width, from the west wall over the hall to the bathroom wall, and the full length of the bathroom block: its living-room edge is in line with the bathroom's south face, and every cabinet on the bathroom wall stops at its underside. It sits over the walk-in closet, which keeps its place behind the bedroom but now stops at 2.2 m, so no ladder; south of the closet, still under the parvi, is a storage room with its door in the hall, and at the parvi's edge a compact open desk facing the living room. /1's solid stair climbs the west wall under an opening in the deck, with storage cupboards built into its side. Up top: a 65" TV on the bedroom's back wall and, facing it with its back to the windows, a three-seat sofa bed with a chaise that pulls out into a guest bed. Down at the glass: a lounge across the middle of the glass, a leather sofa facing the windows with an armchair at each side of the coffee table, and a table for four against the east wall. The kitchen and the bedroom stay as in /14.</p>
+      <p class="lede">Version 22 (/14) turned round: the living room moves to the south glass and the TV goes up on a parvi. The parvi is /1's, low on purpose: floor at 2.40 m, 1.60 m above it and a full 2.28 m below. It runs the full width, from the west wall over the hall to the bathroom wall, and the full length of the bathroom block: its living-room edge is in line with the bathroom's south face, and every cabinet on the bathroom wall stops at its underside. Under it, behind the bedroom, the walk-in closet and the storage room are now one room, about 2.83 × 2.55 m and 2.28 m high, reached only from the bedroom through a door in the middle of its back wall, with cabinets on every wall and shelves in the hollow under the stair; at the parvi's edge a compact open desk faces the living room. /1's solid stair climbs the west wall under an opening in the deck, with storage cupboards built into its side. Up top: a 65" TV on the bedroom's back wall and, facing it with its back to the windows, a three-seat sofa bed with a chaise that pulls out into a guest bed. Down at the glass: a lounge across the middle of the glass, a leather sofa facing the windows with an armchair at each side of the coffee table, and a table for four against the east wall. The kitchen and the bedroom stay as in /14.</p>
       <div class="stats">
         <div class="stat"><b>~15 m²</b><span>TV parvi</span></div>
         <div class="stat"><b>2.28 m</b><span>under it</span></div>
@@ -141,7 +141,7 @@ a{color:var(--oak)}
         <button type="button" id="v-parvi" data-view="parvi">Parvi from the living room</button>
         <button type="button" id="v-stair" data-view="stair">Stair</button>
         <button type="button" id="v-pdesk" data-view="pdesk">Work niche under the parvi</button>
-        <button type="button" id="v-store" data-view="store">Storage room, door open</button>
+        <button type="button" id="v-store" data-view="store">Walk-in, door open</button>
         <button type="button" id="v-balcony" data-view="balcony">Through the lounge to the balcony door</button>
         <button type="button" id="v-sbed" data-view="sbed">Parvi sofa bed, open</button>
         <button type="button" id="v-ptv" data-view="ptv">On the parvi sofa</button>
@@ -151,13 +151,13 @@ a{color:var(--oak)}
       </div>
       <div class="toggles">
         <label><input type="checkbox" id="t-bdoor"> Open bedroom door</label>
-        <label><input type="checkbox" id="t-cdoor"> Open closet door</label>
+        <label><input type="checkbox" id="t-cdoor"> Open walk-in door</label>
         <label><input type="checkbox" id="t-kdoor"> Open bathroom door</label>
         <small style="color:var(--muted);flex-basis:100%">Tip: click a door in the model (or point at it in VR and pull the trigger) to open or close it.</small>
         <label hidden><input type="checkbox" id="t-wr"> Open the wardrobes</label>
         <label><input type="checkbox" id="t-parvi" checked> Parvi</label>
         <label><input type="checkbox" id="t-sbed"> Open the sofa bed</label>
-        <label><input type="checkbox" id="t-stdoor"> Open the store door</label>
+        
         <label><input type="checkbox" id="t-measure"> Measure: click two points</label>
         <label><input type="checkbox" id="t-evening"> Evening light</label>
         <label><input type="checkbox" id="t-indirect"> Evening, indirect</label>
@@ -175,8 +175,8 @@ a{color:var(--oak)}
       <h2>Spaces</h2>
       <table>
         <tr><td><span class="sw" style="background:var(--zone-core)"></span>Entry, kitchen, hall<small>As in /14: 2.7 m of oak coat wardrobes left of the front door, the galley kitchen behind them (hob on the north run; dishwasher and sink on the shaft; fridge-freezer and oven columns at the east wall), the 1.25 m hall past the bathroom door.</small></td></tr>
-        <tr><td><span class="sw" style="background:var(--zone-bed)"></span>Bedroom + walk-in closet<small>The bedroom is 30 cm longer than in /14, 2.83 × 4.2 m (about 12 m²), so its back wall lines up with the kitchen's back across the hall and with the parvi's railing. Its concealed door opens into the narrow walk-in behind it, which lies under the parvi: 2.28 m clear, a 0.8 m aisle and one oak rack the full 2.83 m width on the south wall, 2.2 m high (double hanging, shelves, long hanging). Everything is in reach, so the rolling ladder is gone.</small></td></tr>
-        <tr><td><span class="sw" style="background:var(--zone-live)"></span>Storage room + work niche<small>Under the parvi, 2.1 × 1.05 m: a storage room between the closet and the desk, oak shelves along its back wall, a flush concrete-finish door from the hall. South of it, right at the parvi's edge and open to the living room, a compact 1.9 m × 65 cm oak desk against the storage wall, a 49" curved ultrawide screen, a drawer pedestal and a task chair that sits just out under the edge. A light line in the deck's underside lights the desk.</small></td></tr>
+        <tr><td><span class="sw" style="background:var(--zone-bed)"></span>Bedroom + walk-in closet<small>The bedroom is 2.83 × 4.2 m (about 12 m²), its back wall in line with the kitchen's back across the hall and with the parvi's railing. In the middle of that wall an 80 cm concrete-finish door opens out into the bedroom (there are 2 m between the foot of the bed and the wall) to the walk-in closet and storage room behind it, one room under the parvi of about 2.83 × 2.55 m (6.5 m² of floor, 2.28 m clear). The door opening out leaves every wall inside free for cabinets, all 2.2 m high: 60 cm deep double hanging on the north wall west of the door, long hanging east of it, and on down the east wall double hanging and then shelves; 45 cm storage shelves for boxes and other things along the south wall and the west wall; and open shelves in the hollow under the stair's top flight, each level stopping under the treads. That leaves about 1.4 × 1.5 m of floor in the middle. There is no door from the hall any more.</small></td></tr>
+        <tr><td><span class="sw" style="background:var(--zone-live)"></span>Work niche<small>Under the parvi, at its edge and open to the living room: a compact 1.9 m × 65 cm oak desk against the walk-in's south wall, a 49" curved ultrawide screen, a drawer pedestal and a task chair that sits just out under the edge. A light line in the deck's underside lights the desk.</small></td></tr>
         <tr><td><span class="sw" style="border:1.5px dashed var(--olive)"></span>TV parvi<small>About 15 m²: the full 4.75 m from the west wall to the bathroom wall and 3.5 m from the bedroom's back wall to the bathroom's south line, over the closet, the storage room, the desk and the hall (2.28 m clear under it there). Floor at 2.40 m, 1.60 m to the ceiling: room to sit, not to stand. The 65" TV hangs on the bedroom's back wall over a low oak media box. Facing it, its back to the living-room railing and the windows, a three-seat sofa bed with a chaise of the IKEA Vimle kind in medium grey: 271 × 98 cm, the chaise at the west end, by the stair, 164 cm deep (a 125 cm seat), seat 48 cm high, about 2.9 m from the screen. It pulls out into a 140 × 200 bed reaching 2.41 m from the back, which leaves about 70 cm in front of the media box to walk past: "Open the sofa bed" shows it. The bathroom wall keeps its access hatch and air valves clear. Steel railings towards the living room, towards the front door over the hall, and beside the stair opening.</small></td></tr>
         <tr><td><span class="sw" style="background:var(--zone-live)"></span>Living room + dining<small>The lounge spreads across the middle of the glass: a 230 cm black leather sofa with its back to the room, facing the windows, a 120 × 60 cm glass coffee table in front of it and a leather armchair at each side of the table, the two facing each other, all on one big dark rug. The east armchair stands in front of the balcony door; you get round it to the door, 70 cm clear to the glass. The desk under the parvi keeps a clear 60 cm behind its chair. The dining table for four, 120 × 80 cm, stands with its short end against the middle of the east wall, two chairs on each side. The open shelving south of the bathroom now has a grey panel on its west side, so the wall runs on to the parvi's edge without a gap; the shelves are 10 cm shallower all along and filled with books up to the top.</small></td></tr>
       </table>
@@ -186,7 +186,7 @@ a{color:var(--oak)}
       <h2>Check before building</h2>
       <ul class="notes">
         <li>The parvi floor is at 2.40 m: 2.28 m below and 1.60 m above, the legal maximum for a parvi that isn't counted towards the building's floor area. The ceiling is only given as about 4 m on the sales plan, so measure it before building: a taller room pushes the headroom over 1.60 m and the deck has to go up with it.</li>
-        <li>Separate storage: a 2.1 × 1.05 m storage room (about 2.2 m², 2.28 m high) under the parvi. Its 80 cm door from the hall opens inwards and folds back against the room's south wall ("Open the store door"), so the shelves stop 85 cm short of the hall wall and keep clear of its swing; a 30 cm shelf run along the stair side, plus two push-latch cupboards in the stair's side by the desk. The desk keeps only what it needs: 65 cm of depth, the chair half out under the parvi's edge.</li>
+        <li>Storage: the walk-in closet and the storage room are one room behind the bedroom, so clothes and everything else share its cabinets and the hollow under the stair; two push-latch cupboards in the stair's side by the desk take the rest. The desk keeps only what it needs: 65 cm of depth, the chair half out under the parvi's edge.</li>
         <li>The stair is /1's: 84 cm wide, 12 risers of 20 cm and 23 cm goings, solid, climbing north along the west wall under an opening in the deck, so there's full height over every step. The bottom two steps stand out in the living room; at the top you step onto the deck over the closet and turn east, where the headroom drops to 1.60 m.</li>
         <li>The hall now runs under the parvi from the kitchen to the living room, 2.28 m high, like the passage in /1; the bathroom door (2.05 m) fits under it. All the cabinets on the bathroom wall are cut to 2.26 m under the deck, so they lose their top cupboards.</li>
         <li>The stair no longer climbs over the walk-in, so its rack runs the full 2.83 m, at 2.2 m high instead of /14's floor-to-ceiling.</li>
@@ -223,7 +223,7 @@ const WR_X = [0, BW[0]], WR_Z = [5.3, 5.9], WR_H = 3.4, WR_N = 6;   // (old ward
 // bedroom 2.83 x 3.9, then a narrow walk-in closet the full width: 0.8 m aisle + 0.6 m racks on the living-room-side wall only
 const BR_Z1 = SH_N[2] - 0.1, CW1 = [BR_Z1, BR_Z1+0.1], BAND = [CW1[1], CW1[1]+1.4], PW = [0, 0];   // bedroom 2.83 x 4.2: its back wall in line with the kitchen's back
 const CL = {x:[0, BW[0]], z:BAND}, ST_R = {x:[0, 0], z:BAND};
-const CL_DOOR = [0.1, 0.9], ST_DOOR = [4.5, 5.3];   // closet doorway 10 cm off the west wall   // tall wardrobes: the bedroom's south wall (as in A21 /9)
+const CL_DOOR = [1.0, 1.8], ST_DOOR = [4.5, 5.3];   // walk-in door in the middle of the bedroom's back wall   // closet doorway 10 cm off the west wall   // tall wardrobes: the bedroom's south wall (as in A21 /9)
 const BED_C = [BW[0]/2, 1.14];                    // headboard on the north wall under the window (sill 0.7 m), bed runs south; 1.26 m to the wardrobes
 const WARD_TOP = 3.42;                            // 13 cm under the duct (its underside is at 3.55)
 const WE_X = [HALL_X, W], WE_Z = [1.15, 1.75];    // coat wardrobes left of the front door, out to the same front line as the bathroom-wall cabinets
@@ -306,7 +306,7 @@ function planSVG(){
   L(W+T,DOOR1,W+T+DOOR1-DOOR0,DOOR1,'plan-door');
   // zones
   R(0,0,BW[0],BR_Z1,'plan-zone','style="fill:var(--zone-bed)" data-view="bedroom"');
-  R(CL.x[0],CL.z[0],CL.x[1],CL.z[1],'plan-zone','style="fill:var(--zone-bed)" data-view="closet"');
+  R(CL.x[0],CL.z[0],CL.x[1],SW[0],'plan-zone','style="fill:var(--zone-bed)" data-view="closet"');
   R(HALL_X,0,W,WE_Z[0],'plan-zone','style="fill:var(--zone-core)" data-view="entry"');
   R(HALL_X,WE_Z[1],W,SH_N[2],'plan-zone','style="fill:var(--zone-kit)" data-view="kitchen"');
   R(BW[1],0,HALL_X,GW[1],'plan-zone','style="fill:var(--zone-core)" data-view="hall"');
@@ -324,12 +324,14 @@ function planSVG(){
   const swing = (hx, hz, a0, r, dir) => { const p = []; for(let k=0;k<=12;k++){ const a = a0 + dir*k*Math.PI/24; p.push(`${(hx+r*Math.cos(a)).toFixed(3)},${(hz+r*Math.sin(a)).toFixed(3)}`); }
     s.push(`<polyline points="${hx},${hz} ${p.join(' ')}" class="plan-door" style="fill:none"/>`); };
   swing(BW[0], BEDDOOR[1], -Math.PI/2, BEDDOOR[1]-BEDDOOR[0], -1);   // opens into the bedroom, hinged south
-  swing(CL_DOOR[0], CW1[1], 0, CL_DOOR[1]-CL_DOOR[0], 1);            // closet door: opens into the closet, against the west wall
+  swing(CL_DOOR[0], CW1[0], 0, CL_DOOR[1]-CL_DOOR[0], -1);            // closet door: opens into the closet, against the west wall
   // walk-in closet + storage room
-  R(0,GW[0],BW[1],GW[1],'plan-wall'); R(STAIR_W,SW[0],BW[1],SW[1],'plan-wall');
-  R(BW[0],GW[1],BW[1],ST_D[0],'plan-wall'); R(BW[0],ST_D[1],BW[1],SW[1],'plan-wall'); s.push(`<path d="M${BW[0]} ${ST_D[1]} L${BW[0]-(ST_D[1]-ST_D[0])} ${ST_D[1]} A${ST_D[1]-ST_D[0]} ${ST_D[1]-ST_D[0]} 0 0 1 ${BW[0]} ${ST_D[0]}" class="plan-door" style="fill:none"/>`);
-  R(STAIR_W+0.05,GW[1],BW[0]-0.85,GW[1]+0.4,'plan-thin'); R(STAIR_W,GW[1],STAIR_W+0.08,SW[0],'plan-wall'); R(STAIR_W+0.08,GW[1]+0.45,STAIR_W+0.38,SW[0],'plan-thin'); Tx(2.35,GW[1]+0.72,'store','plan-ts');
-  R(CL.x[0],CL.z[1]-0.6,CL.x[1],CL.z[1],'plan-solid'); L(0.05,CL.z[1]-0.65,CL.x[1]-0.05,CL.z[1]-0.65,'plan-door');
+  R(0,SW[0],BW[1],SW[1],'plan-wall');
+  R(BW[0],GW[1],BW[1],SW[1],'plan-wall');
+  { const z0 = CW1[1], z1 = SW[0], ex = BW[0]-0.6;
+    R(0,z0,CL_DOOR[0]-0.05,z0+0.6,'plan-solid'); R(CL_DOOR[1]+0.05,z0,BW[0],z0+0.6,'plan-solid'); R(ex,z0+0.6,BW[0],z1,'plan-solid');
+    R(STAIR_W,z1-0.45,ex,z1,'plan-thin'); R(0,z0+0.6,0.45,STAIR_TOP,'plan-thin'); R(0,STAIR_TOP,STAIR_W,z1-0.45,'plan-thin');
+    Tx(1.55,5.55,'WALK-IN + STORE','plan-ts'); }
   // coat wardrobes + kitchen
   R(WE_X[0],WE_Z[0],WE_X[1],WE_Z[1],'plan-solid');
   [BC_N, BC_S].forEach(([a,b]) => R(HALL_X,a,BATH_X,b,'plan-solid'));
@@ -342,7 +344,7 @@ function planSVG(){
   // bedroom
   R(BED_C[0]-0.95,0.02,BED_C[0]+0.95,BED_C[1]+1.1,'plan-fix'); [0.03, BW[0]-0.43].forEach(x => R(x,0.02,x+0.4,0.42,'plan-thin'));
   // labels
-  Tx(1.5,3.0,'BEDROOM'); Tx(1.5,3.22,'≈ 12 m²','plan-ts'); Tx(1.4,4.8,'WALK-IN','plan-ts');
+  Tx(1.5,3.0,'BEDROOM'); Tx(1.5,3.22,'≈ 12 m²','plan-ts');
   Tx(5.82,0.75,'ENTRY','plan-ts'); Tx(5.25,(KN+KS)/2+0.08,'KITCHEN','plan-ts'); 
   Tx(3.9,2.0,'HALL','plan-ts'); Tx((BW[1]+HALL_X)/2,WE_Z[1]+0.6,(HALL_X-BW[1]).toFixed(2),'plan-ts');
   if(LIV_TV){ R(0,TVB_Z[0],TVB_D,TVB_Z[1],'plan-fix'); LIV_P.forEach(m => R(0,m.z[0],0.04,m.z[1],'plan-dark')); L(0.03,LIV_ZC-0.74,0.03,LIV_ZC+0.74,'plan-thin'); }
@@ -663,9 +665,9 @@ B(BW[0], BW[1], DOOR_H, H, BEDDOOR[0], BEDDOOR[1], mat.wall);   // wall over the
 B(0, CL_DOOR[0], 0, H, CW1[0], CW1[1], mat.wall); B(CL_DOOR[1], BW[0], 0, H, CW1[0], CW1[1], mat.wall); B(CL_DOOR[0], CL_DOOR[1], DOOR_H, H, CW1[0], CW1[1], mat.wall);
 // concealed closet door: frameless concrete-finish leaf flush with the bedroom face, push latch, no handle on the bedroom side;
 // hinged at the west jamb, it opens into the closet and folds back against the west wall (the 0.8 m aisle just takes it)
-const cdoor = group(); cdoor.position.set(CL_DOOR[0], 0, CW1[0]+0.045);
-B(0.002, CL_DOOR[1]-CL_DOOR[0]-0.002, 0.012, DOOR_H-0.003, -0.045, 0, mat.wall, cdoor);
-B(CL_DOOR[1]-CL_DOOR[0]-0.12, CL_DOOR[1]-CL_DOOR[0]-0.1, 0.95, 1.1, 0, 0.02, mat.black, cdoor);   // small pull on the closet side
+const cdoor = group(); cdoor.position.set(CL_DOOR[0], 0, CW1[0]);   // hinged at the west jamb, opens out into the bedroom
+B(0.002, CL_DOOR[1]-CL_DOOR[0]-0.002, 0.012, DOOR_H-0.003, 0, 0.045, mat.wall, cdoor);
+B(CL_DOOR[1]-CL_DOOR[0]-0.12, CL_DOOR[1]-CL_DOOR[0]-0.1, 0.95, 1.1, 0.045, 0.065, mat.black, cdoor);   // small pull on the closet side
 [[CL_DOOR[0], CL_DOOR[0]+0.003, 0, DOOR_H], [CL_DOOR[1]-0.003, CL_DOOR[1], 0, DOOR_H], [CL_DOOR[0], CL_DOOR[1], DOOR_H-0.003, DOOR_H]].forEach(([a, b, y0, y1]) =>
   B(a, b, y0, y1, CW1[0]-0.002, CW1[0], mat.black, scene, {cast:false}));   // 3 mm shadow joints: all that shows from the bedroom
 let cdTarget = 0, cdNow = 0; var DOORS = [];   // DOORS: clickable doors (mouse + VR trigger), filled once the toggles exist
@@ -697,25 +699,6 @@ function railLadder(along, c, a0, a1, railY, at, out, w = 0.42){
     rod(P3(at-w/2, y, o), P3(at+w/2, y, o), 0.014, mat.oak); }                           // rungs
   [-w/2, w/2].forEach(d => cyl(0.025, 0.025, 0.03, mat.black, along === 'z' ? c+out : at+d, 0.015, along === 'z' ? at+d : c+out));   // rubber feet / castors
 }
-/* ---------- Walk-in closet under the parvi: 2.28 m clear, the aisle under the stair landing, one oak rack on the south wall to 2.2 m,
-   no ladder. West of the rack, under the stair's top flights, low shelves (shoes, bags) facing the aisle ---------- */
-(function(){
-  const x0 = CL.x[0], x1 = CL.x[1], z1 = CL.z[1], z0 = z1 - 0.6, top = UNDER - 0.08, NCs = {cast:false}, xa = 1.25, xb = 1.95;
-  function rail(a, b, y, len, k, c){ rod(V(a, y, c), V(b, y, c), 0.012, mat.chrome);
-    const m = Math.round((b-a)/0.07);
-    for(let i=0;i<m;i++){ const t = a + (i+0.5)*(b-a)/m, drop = len*(0.7+0.3*((i*5+k)%7)/6); B(t-0.018, t+0.018, y-0.04-drop, y-0.04, c-0.22, c+0.22, cloth[(i*3+k)%7]); } }
-  B(x0, x1, 0, 0.08, z0, z1, mat.black);
-  [x0, xa-0.01, xb-0.01, x1-0.02].forEach(x => B(x, x+0.02, 0.08, top, z0, z1, mat.oak));
-  B(x0, x1, top, top+0.03, z0, z1, mat.oak);
-  const c = (z0+z1)/2;
-  rail(x0+0.04, xa-0.03, 2.05, 0.8, 1, c); rail(x0+0.04, xa-0.03, 1.05, 0.7, 3, c);            // double hanging, 0.75 m
-  [0.1, 0.45, 0.85, 1.25, 1.65].forEach((y, k) => { B(xa+0.01, xb-0.01, y-0.02, y, z0, z1, mat.oak);   // shelves, 0.6 m
-    for(let x = xa+0.05; x < xb-0.2; x += 0.2) B(x, x+0.16, y, y+0.08+((x*7+k)%3)*0.03, z0+0.06, z1-0.06, cloth[(Math.round(x*5)+k)%7]); });
-  rail(xb+0.03, x1-0.04, 2.05, 1.3, 2, c);                                                     // long hanging, 0.6 m
-  [0.1, 0.32].forEach(y => { B(xb+0.01, x1-0.02, y-0.02, y, z0, z1, mat.oak); for(let x = xb+0.05; x < x1-0.15; x += 0.24) B(x, x+0.11, y, y+0.1, z0+0.1, z1-0.25, mat.leather2); });
-  B(x0+0.05, x1-0.05, top-0.02, top-0.01, z0-0.03, z0, mat.bulb, scene, NCs);                    // LED line under the top
-  lamps.push({pos:V((x0+x1)/2, 2.05, (CL.z[0]+z0)/2), i:0.5, d:3});
-})();
 let wrTarget = 0, wrNow = 0;
 
 /* ---------- Coat wardrobes, immediately left of the front door: 2.7 m, out to the hall's front line, 3.42 m tall ---------- */
@@ -1055,25 +1038,65 @@ function sinclair(x, z, rot){
   B(-hw+0.03, hw-0.03, 0, 0.42, -0.02, 0.1, leatherLB, bk);              // reclined back, top at ~69
   return g;
 }
-B(STAIR_W, BW[1], 0, UNDER, GW[0], GW[1], mat.wall);   // closet | storage room, up to the parvi deck
-B(0, STAIR_W, 0, 2.15, GW[0], GW[1], mat.wall);        // ... and under the top of the stair
 B(STAIR_W, BW[1], 0, UNDER, SW[0], SW[1], mat.wall);   // storage room | desk
-B(STAIR_W, STAIR_W+0.08, 0, UNDER, GW[1], SW[0], mat.wall);   // stair | storage room: closes the store off from the stair
-B(BW[0], BW[1], 0, UNDER, GW[1], ST_D[0], mat.wall); B(BW[0], BW[1], 0, UNDER, ST_D[1], SW[1], mat.wall); B(BW[0], BW[1], DOOR_H, UNDER, ST_D[0], ST_D[1], mat.wall);
-// storage room: oak shelves along its north wall (the closet's back), 40 cm deep, floor to 2.2 m
-// shelves stop 0.85 m short of the hall wall, so the door (80 cm, opening inwards) swings clear; a 30 cm run on the stair side
-(function(){ const x0 = STAIR_W+0.05, x1 = BW[0]-0.85, z0 = GW[1], z1 = GW[1]+0.4;
-  [0.1, 0.5, 0.9, 1.3].forEach(y => B(STAIR_W+0.08, STAIR_W+0.38, y, y+0.02, z1+0.05, SW[0]-0.02, mat.oak));
-  [x0, (x0+x1)/2-0.01, x1-0.02].forEach(x => B(x, x+0.02, 0, 2.2, z0, z1, mat.oak));
-  [0.1, 0.5, 0.9, 1.3, 1.7, 2.18].forEach((y, k) => { B(x0, x1, y, y+0.02, z0, z1, mat.oak);
-    if(y < 2) for(let x = x0+0.06; x < x1-0.35; x += 0.42) B(x, x+0.36, y+0.02, y+0.26+(k%2)*0.04, z0+0.04, z1-0.03, [mat.rugJute, mat.leather2, mat.art][(k+Math.round(x*7))%3]); });
-  lamps.push({pos:V((x0+x1)/2, 2.0, (GW[1]+SW[0])/2), i:0.3, d:2}); })();
+B(BW[0], BW[1], 0, UNDER, GW[0], SW[1], mat.wall);   // hall wall, closed: the walk-in is reached from the bedroom only
+/* ---------- Walk-in closet + storage in one room under the parvi: 2.83 x 2.55 m, 2.28 m clear, one door from the bedroom ----------
+   The door sits in the middle of the bedroom's back wall and opens into the bedroom, so every wall inside can carry cabinets:
+   hanging on the north wall either side of the door and down the east wall, shelves along the west wall and the south wall, and open
+   shelves in the hollow under the stair's top flight (the treads over the room are slabs only). */
+(function(){
+  const X0 = 0, X1 = BW[0], Z0 = CW1[1], Z1 = SW[0], top = UNDER - 0.08, NCs = {cast:false};
+  const bx = [mat.rugJute, mat.leather2, mat.art, mat.white, mat.sage];
+  function rail(a, b, y, len, k, c, alongX){
+    if(alongX) rod(V(a, y, c), V(b, y, c), 0.012, mat.chrome); else rod(V(c, y, a), V(c, y, b), 0.012, mat.chrome);
+    const m = Math.round((b-a)/0.07);
+    for(let i=0;i<m;i++){ const t = a + (i+0.5)*(b-a)/m, drop = len*(0.7+0.3*((i*5+k)%7)/6);
+      if(alongX) B(t-0.018, t+0.018, y-0.04-drop, y-0.04, c-0.22, c+0.22, cloth[(i*3+k)%7]); else B(c-0.22, c+0.22, y-0.04-drop, y-0.04, t-0.018, t+0.018, cloth[(i*3+k)%7]); }
+  }
+  // a carcass: plinth, top, end panels
+  function carcass(x0, x1, z0, z1, ends){
+    B(x0, x1, 0, 0.08, z0, z1, mat.black); B(x0, x1, top, top+0.03, z0, z1, mat.oak);
+    ends.forEach(e => e.length === 2 ? B(e[0], e[0]+0.02, 0.08, top, z0, z1, mat.oak) : B(x0, x1, 0.08, top, e[0], e[0]+0.02, mat.oak));
+  }
+  function shelvesX(x0, x1, z0, z1, ys, k0){ ys.forEach((y, k) => { B(x0, x1, y-0.02, y, z0, z1, mat.oak);
+    if(y < top-0.2) for(let x = x0+0.04; x < x1-0.3; x += 0.36) B(x, x+0.32, y, y+0.24+((k+k0)%3)*0.03, z0+0.04, z1-0.04, bx[(Math.round(x*7)+k+k0)%5]); }); }
+  function shelvesZ(x0, x1, z0, z1, ys, k0){ ys.forEach((y, k) => { B(x0, x1, y-0.02, y, z0, z1, mat.oak);
+    if(y < top-0.2) for(let z = z0+0.04; z < z1-0.3; z += 0.36) B(x0+0.04, x1-0.04, y, y+0.24+((k+k0)%3)*0.03, z, z+0.32, bx[(Math.round(z*7)+k+k0)%5]); }); }
+  const ND = 0.6, dw = CL_DOOR[0]-0.05, de = CL_DOOR[1]+0.05;
+  // north wall, west of the door: double hanging, 0.95 m
+  carcass(X0, dw, Z0, Z0+ND, [[X0, 0], [dw-0.02, 0]]);
+  rail(X0+0.04, dw-0.04, 2.05, 0.8, 1, Z0+ND/2, true); rail(X0+0.04, dw-0.04, 1.05, 0.7, 3, Z0+ND/2, true);
+  // north wall, east of the door, and on down the east wall: long hanging, then shelves
+  const EX = X1 - ND;
+  carcass(de, X1, Z0, Z0+ND, [[de, 0]]);
+  rail(de+0.04, X1-0.04, 2.05, 1.3, 2, Z0+ND/2, true);
+  carcass(EX, X1, Z0+ND, Z1, [[Z1-0.02]]);
+  rail(Z0+ND+0.02, Z0+ND+0.9, 2.05, 0.8, 4, EX+ND/2, false); rail(Z0+ND+0.02, Z0+ND+0.9, 1.05, 0.7, 5, EX+ND/2, false);
+  B(EX, X1, 0.08, top, Z0+ND+0.92, Z0+ND+0.94, mat.oak);
+  [0.1, 0.45, 0.85, 1.25, 1.65].forEach((y, k) => { B(EX, X1-0.01, y-0.02, y, Z0+ND+0.94, Z1-0.02, mat.oak);
+    for(let z = Z0+ND+0.98; z < Z1-0.2; z += 0.2) B(EX+0.06, X1-0.06, y, y+0.08+((z*7+k)%3)*0.03, z, z+0.16, cloth[(Math.round(z*5)+k)%7]); });
+  // south wall: 45 cm storage shelves from the stair to the east run
+  carcass(STAIR_W, EX, Z1-0.45, Z1, [[STAIR_W, 0]]);
+  shelvesX(STAIR_W+0.02, EX, Z1-0.45, Z1, [0.1, 0.5, 0.9, 1.3, 1.7, 2.18], 0);
+  // west wall between the north run and the stair: 45 cm shelves (shoes, bags)
+  carcass(X0, X0+0.45, Z0+ND, STAIR_TOP, [[Z0+ND], [STAIR_TOP-0.02]]);
+  shelvesZ(X0, X0+0.45, Z0+ND+0.02, STAIR_TOP-0.02, [0.1, 0.45, 0.8, 1.15, 1.5, 1.85, 2.18], 1);
+  // under the stair's top flight: open shelves in the hollow, each level stopping under the treads
+  const under = z => (Math.floor((STAIR_Z1 - z) / RUN + 1e-6) + 1) * RISE - 0.08;   // tread underside over z
+  B(X0, STAIR_W, 0, 0.08, STAIR_TOP, Z1-0.45, mat.black);
+  [0.1, 0.55, 1.0, 1.45, 1.9].forEach((y, k) => { for(let z = STAIR_TOP; z < Z1-0.45-0.01; z += RUN){ const zb = Math.min(z+RUN, Z1-0.45);
+      if(under(zb-0.01) - y < 0.3) continue; B(X0+0.02, STAIR_W-0.02, y-0.02, y, z, zb, mat.oak);
+      B(X0+0.08, STAIR_W-0.08, y, y+0.22+(k%2)*0.04, z+0.02, zb-0.02, bx[(k+Math.round(z*9))%5]); } });
+  B(EX-0.03, EX, top-0.02, top-0.01, Z0+ND, Z1-0.05, mat.bulb, scene, NCs);   // LED lines under the tops
+  B(X0+0.05, X1-0.05, top-0.02, top-0.01, Z0+ND, Z0+ND+0.03, mat.bulb, scene, NCs);
+  lamps.push({pos:V(1.5, 2.05, (Z0+Z1)/2), i:0.55, d:3.2});
+})();
 /* ---------- Stair (from /1) and the low parvi over the closet and the work niche ---------- */
 // solid stair along the west wall: concrete-grey blocks with oak treads; its east face under the deck is a run of push-latch oak
 // cupboards (the house's only separate storage), the top flights over the closet are open shelving on the aisle side (built with the closet)
 for(let i=0;i<TREADS;i++){
   const z1 = STAIR_Z1 - i*RUN, z0 = z1 - RUN, h = (i+1)*RISE;
-  const y0 = z1 <= CL.z[1] + 0.001 ? h - 0.06 : 0;                  // over the closet shelves only the tread slab
+  const y0 = z1 <= SW[0] - 0.15 ? h - 0.06 : 0;   // over the walk-in only the tread slab: shelves in the hollow                  // over the closet shelves only the tread slab
   B(0, STAIR_W, y0, h-0.03, z0, z1, mat.terrazzo); B(0, STAIR_W+0.01, h-0.03, h, z0-0.01, z1, mat.oak);
 }
 const stairTop = z => RISE * (STAIR_Z1 - z) / RUN + 0.9;
@@ -1136,13 +1159,6 @@ rod(V(STAIR_W-0.04, stairTop(STAIR_Z1-0.05), STAIR_Z1-0.05), V(STAIR_W-0.04, sta
   { const hatchM = M({color:'#dedfdb', roughness:0.7}), white = M({color:'#f1f1ee', roughness:0.6});
     B(BATH_X-0.006, BATH_X, 2.92, 3.79, 5.05, 5.72, hatchM, scene, {cast:false});
     [6.95, 7.2].forEach(z => B(BATH_X-0.1, BATH_X, 3.6, 3.78, z-0.06, z+0.06, white)); }
-  // the store door: opens into the storage room, hinged at its south jamb, and folds back against the room's south wall
-  const stdoor = group(); stdoor.position.set(BW[0]+0.01, 0, ST_D[1]-0.003);
-  B(0, 0.045, 0.01, DOOR_H-0.004, -(ST_D[1]-ST_D[0]-0.006), 0, mat.wall, stdoor);
-  B(-0.06, 0, 1.0, 1.02, -(ST_D[1]-ST_D[0])+0.08, -(ST_D[1]-ST_D[0])+0.2, mat.steel, stdoor);       // pull on the store side
-  let stT = 0, stN = 0; (function anim(){ stN += (stT - stN) * 0.12; stdoor.rotation.y = stN * Math.PI/2 * 0.97; requestAnimationFrame(anim); })();
-  window.toggleStore = on => { stT = on ? 1 : 0; const tg = document.getElementById('t-stdoor'); if(tg) tg.checked = on; };
-  DOORS.push({g:stdoor, toggle(){ toggleStore(!stT); }});
   // work niche under the deck: oak top on black steel legs against the closet wall, open to the living room; light from the deck's underside
   const [dx0, dx1] = DESK.x, [dz0, dz1] = DESK.z, t = DESK.top;
   B(dx0, dx1, t-0.03, t, dz0, dz1, mat.oak);
@@ -1424,7 +1440,7 @@ const views = {
   doorway:  {p:[4.4, 1.6, 2.9],    t:[0.5, 0.9, 1.4], open:'bed'},
   bedroom:  {p:[2.45, 1.7, 3.4],   t:[1.2, 0.7, 0.5]},
   wardrobes:{p:[2.2, 1.6, 2.4],    t:[1.0, 1.6, 5.2]},
-  closet:   {p:[0.35, 1.6, 4.45],  t:[2.6, 1.3, 5.3]},
+  closet:   {p:[2.1, 1.65, 5.1],   t:[0.3, 0.9, 6.0]},
   bath:     {p:[3.4, 1.6, 6.3],    t:[6.6, 1.1, 6.0], open:'k'},
   bath2:    {p:[6.2, 1.65, 7.15],  t:[5.2, 1.1, 4.9], open:'k'},
   living:   {p:[5.0, 1.7, 8.0],    t:[2.4, 0.6, 10.3]},
@@ -1433,7 +1449,7 @@ const views = {
   parvi:    {p:[4.0, 1.9, 10.6],   t:[1.4, 2.3, 5.6]},
   stair:    {p:[2.6, 1.6, 9.0],    t:[0.4, 1.3, 5.8]},
   pdesk:    {p:[2.6, 1.45, 9.0],   t:[1.6, 0.9, 6.8]},
-  store:    {p:[3.9, 1.55, 7.3],   t:[2.0, 1.0, 6.1], store:true},
+  store:    {p:[1.4, 1.6, 3.0],   t:[1.4, 1.1, 6.2], cd:true},
   ptv:      {p:[2.2, PF+1.0, 7.3], t:[TVX, PF+0.85, 4.3]},
   sbed:     {p:[3.9, PF+1.25, 4.7], t:[1.8, PF+0.3, 6.6], sbed:true},
   fromparvi:{p:[2.6, PF+1.0, 7.4],  t:[4.2, 0.4, 10.6]},
@@ -1445,12 +1461,11 @@ const tBdoor = document.getElementById('t-bdoor'), tWr = document.getElementById
 function setParvi(on){ parvi.visible = on; document.getElementById('t-parvi').checked = on; }
 document.getElementById('t-parvi').addEventListener('change', e => setParvi(e.target.checked));
 document.getElementById('t-sbed').addEventListener('change', e => setSofaBed(e.target.checked));
-document.getElementById('t-stdoor').addEventListener('change', e => toggleStore(e.target.checked));
 function setView(name){
   const v = views[name]; if(!v) return;
   if(v.open === 'bed'){ tBdoor.checked = true; bdTarget = 1; }
   if(v.sbed) setSofaBed(true);
-  if(v.store) toggleStore(true);
+  if(v.cd){ cdTarget = 1; document.getElementById('t-cdoor').checked = true; }
   if(v.open === 'k'){ document.getElementById('t-kdoor').checked = true; kdTarget = 1; }
   if(v.open === 'wr'){ tWr.checked = true; wrTarget = 1; }
   if(v.ind && !tInd.checked){ tInd.checked = true; tInd.dispatchEvent(new Event('change')); }
@@ -1539,7 +1554,7 @@ function tick(now){
     if(k >= 1) fly = null;
   }
   if(Math.abs(bdNow - bdTarget) > 0.002){ bdNow += (bdTarget - bdNow) * 0.1; bdoor.rotation.y = Math.PI/2 * bdNow; }
-  if(Math.abs(cdNow - cdTarget) > 0.002){ cdNow += (cdTarget - cdNow) * 0.1; cdoor.rotation.y = -Math.PI/2 * cdNow; }
+  if(Math.abs(cdNow - cdTarget) > 0.002){ cdNow += (cdTarget - cdNow) * 0.1; cdoor.rotation.y = Math.PI/2 * 0.97 * cdNow; }
   if(Math.abs(kdNow - kdTarget) > 0.002){ kdNow += (kdTarget - kdNow) * 0.1; kdoor.rotation.y = -Math.PI/2 * kdNow; }
   if(Math.abs(wrNow - wrTarget) > 0.002){ wrNow += (wrTarget - wrNow) * 0.1; wrDoors.forEach(d => d.g.rotation.y = d.sg * 1.75 * wrNow); }
   if(mItems.length) measureLabels();      // labels follow last frame's camera
